@@ -1,12 +1,13 @@
 """The desk with a reader that reads perfectly, and with one that makes mistakes. No language model."""
 
+import re
 from pathlib import Path
 
 import pytest
 from langchain_core.messages import AIMessage
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
-from questions import DEV, TEST, TODAY, TRUTH, right_answer
+from questions import DEV, TEST, TEST2, TODAY, TRUTH, right_answer
 
 from doc_desk.ask import Wanted, ask
 from doc_desk.desk import Sorted, build, read_pdf
@@ -33,7 +34,9 @@ def form_of(file: str) -> dict:
         value = MONEY.get(v["what"], "{:g}").format(v["value"])
         unit = {"payment_days": " days", "notice_months": " month", "discount_percent": " percent"}
         on_page = words(v["value"]) if v["what"] == "end_date" else value + unit.get(v["what"], "")
-        at = text.index(on_page) if v["what"] != "price" else text.index(on_page, text.lower().index(v["item"]))
+        at = text.find(on_page, text.lower().index(v["item"]))
+        if at < 0 or v["what"] != "price":  # "4.40 EUR for one lamp cable", and 4 months is not in 24 months
+            at = re.search(rf"(?<!\d){re.escape(on_page)}", text).start()
         quote = text[max(0, at - 40) : at + len(on_page) + 12]
         values.append(v | {"value": value, "quote": quote[quote.index(" ") + 1 :].rsplit(" ", 1)[0]})
     return {
@@ -106,7 +109,7 @@ def test_every_planted_fault_is_found_and_nothing_else(full):
 
 
 def test_the_ledger_answers_every_question(full):
-    for question in DEV + TEST:
+    for question in DEV + TEST + TEST2:
         _, _, supplier, what, item, day = question
         if what:
             day = "9999-12-31" if what == "end_date" else day

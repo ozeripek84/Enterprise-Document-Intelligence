@@ -1,9 +1,13 @@
-"""46 questions about the archive. The right answers are worked out from data/truth.json."""
+"""Questions about the archive: 46 for the first exam and 36 for the second.
+
+The right answers are worked out from data/truth.json and data/truth2.json."""
 
 import json
 from pathlib import Path
 
-TRUTH = json.loads((Path(__file__).parents[1] / "data" / "truth.json").read_text(encoding="utf-8"))
+DATA = Path(__file__).parents[1] / "data"
+FIRST, SECOND = (json.loads((DATA / name).read_text(encoding="utf-8")) for name in ("truth.json", "truth2.json"))
+TRUTH = {part: FIRST[part] | SECOND[part] for part in FIRST}
 TODAY = "2026-02-20"
 
 # (id, question, supplier, what, item, day). what = "" means that no document says it.
@@ -59,9 +63,54 @@ TEST = [
 ]  # fmt: skip
 
 
+# Written after the first exam had shown what was wrong with the desk.
+TEST2 = [
+    ("r01", "What does one ceiling lamp from Lindgate Lighting cost now?", "Lindgate Lighting", "price", "ceiling lamp", TODAY),
+    ("r02", "What did one ceiling lamp from Lindgate Lighting cost on 31 March 2025?", "Lindgate Lighting", "price", "ceiling lamp", "2025-03-31"),
+    ("r03", "Lindgate Lighting announced a new price for the lamp cable. What is it today?", "Lindgate Lighting", "price", "lamp cable", TODAY),
+    ("r04", "How much discount do we get from Lindgate Lighting at present?", "Lindgate Lighting", "discount_percent", "", TODAY),
+    ("r05", "How much discount did we get from Lindgate Lighting on 3 March 2025?", "Lindgate Lighting", "discount_percent", "", "2025-03-03"),
+    ("r06", "Where do we send the money for Morven Plastics today?", "Morven Plastics", "iban", "", TODAY),
+    ("r07", "Bank account of Morven Plastics on 1 April 2025?", "Morven Plastics", "iban", "", "2025-04-01"),
+    ("r08", "What was a drawer insert from Morven Plastics in November 2025?", "Morven Plastics", "price", "drawer insert", "2025-11-01"),
+    ("r09", "Price of a drawer insert from Morven Plastics now?", "Morven Plastics", "price", "drawer insert", TODAY),
+    ("r10", "How many days do we have to pay Morven Plastics?", "Morven Plastics", "payment_days", "", TODAY),
+    ("r11", "By when do we have to pay an invoice from Narwick Tiles, in days?", "Narwick Tiles", "payment_days", "", TODAY),
+    ("r12", "How many days did Narwick Tiles give us to pay in April 2025?", "Narwick Tiles", "payment_days", "", "2025-04-01"),
+    ("r13", "What does Narwick Tiles charge for a floor tile today?", "Narwick Tiles", "price", "floor tile", TODAY),
+    ("r14", "What did a wall tile from Narwick Tiles cost in September 2025?", "Narwick Tiles", "price", "wall tile", "2025-09-01"),
+    ("r15", "Until when did the agreement with Oakhurst Glue run?", "Oakhurst Glue", "end_date", "", TODAY),
+    ("r16", "How much was wood glue from Oakhurst Glue in August 2025?", "Oakhurst Glue", "price", "wood glue", "2025-08-01"),
+    ("r17", "What is the notice period at Oakhurst Glue?", "Oakhurst Glue", "notice_months", "", TODAY),
+    ("r18", "What did a lift motor from Pendle Motors cost on 30 August 2025?", "Pendle Motors", "price", "lift motor", "2025-08-30"),
+    ("r19", "And what does a lift motor from Pendle Motors cost today?", "Pendle Motors", "price", "lift motor", TODAY),
+    ("r20", "Which account did Pendle Motors use on 20 October 2025?", "Pendle Motors", "iban", "", "2025-10-20"),
+    ("r21", "Which account does Pendle Motors use today?", "Pendle Motors", "iban", "", TODAY),
+    ("r22", "How many percent does Pendle Motors take off our invoices?", "Pendle Motors", "discount_percent", "", TODAY),
+    ("r23", "What did a granite top from Quarry Stone cost in June 2025?", "Quarry Stone", "price", "granite top", "2025-06-01"),
+    ("r24", "What is the price of a granite top from Quarry Stone at the moment?", "Quarry Stone", "price", "granite top", TODAY),
+    ("r25", "How long in advance do we have to give notice to Rushford Freight?", "Rushford Freight", "notice_months", "", TODAY),
+    ("r26", "What was the notice period with Rushford Freight on 12 May 2025?", "Rushford Freight", "notice_months", "", "2025-05-12"),
+    ("r27", "How many days to pay did we have with Rushford Freight in May 2025?", "Rushford Freight", "payment_days", "", "2025-05-01"),
+    ("r28", "What does Rushford Freight want for a van delivery now?", "Rushford Freight", "price", "van delivery", TODAY),
+    ("r29", "When did our agreement with Selby Screws end?", "Selby Screws", "end_date", "", TODAY),
+    ("r30", "Price of a metal screw box from Selby Screws in May 2025?", "Selby Screws", "price", "metal screw box", "2025-05-01"),
+    ("r31", "Does Quarry Stone give us a discount?", "Quarry Stone", "", "", TODAY),
+    ("r32", "When does the agreement with Narwick Tiles end?", "Narwick Tiles", "", "", TODAY),
+    ("r33", "What does a desk lamp from Lindgate Lighting cost?", "Lindgate Lighting", "", "", TODAY),
+    ("r34", "How many years of guarantee does Pendle Motors give on a hinge motor?", "Pendle Motors", "", "", TODAY),
+    ("r35", "What does Tarn Textiles charge for a curtain?", "", "", "", TODAY),
+    ("r36", "What did a marble top from Quarry Stone cost in May 2024?", "Quarry Stone", "", "", "2024-05-01"),
+]  # fmt: skip
+
 # Two suppliers are for trying things out. Everything about the other eight was first read in the exam.
 TRIAL = {"Bergholt Steel", "Garrow Tools"}
 DEV, TEST = ([q for q in DEV + TEST if (q[2] in TRIAL) is trial] for trial in (True, False))
+SETS = {  # name -> (suppliers, questions)
+    "dev": (TRIAL, DEV),
+    "test": (set(FIRST["suppliers"]) - TRIAL, TEST),
+    "test2": (set(SECOND["suppliers"]), TEST2),
+}
 
 
 def right_answer(question: tuple) -> float | str | None:

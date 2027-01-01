@@ -9,7 +9,7 @@ import re
 import time
 from pathlib import Path
 
-from questions import DEV, TEST, TODAY, TRIAL, TRUTH, right_answer
+from questions import SETS, TODAY, TRUTH, right_answer
 
 from doc_desk import baseline, config
 from doc_desk.ask import ask
@@ -120,17 +120,16 @@ def one_prompt(llm, papers: list[str], bills: list[str], questions: list[tuple])
 def main() -> None:
     args = argparse.ArgumentParser()
     args.add_argument("--system", choices=("desk", "one_prompt"), required=True)
-    args.add_argument("--set", choices=("dev", "test"), default="dev")
+    args.add_argument("--set", choices=SETS, default="dev")
     args.add_argument("--seed", type=int, default=0)
     args = args.parse_args()
     temperature = REPEAT_TEMPERATURE if args.seed else 0
-    mine = (lambda d: d["supplier"] in TRIAL) if args.set == "dev" else (lambda d: d["supplier"] not in TRIAL)
-    papers = sorted(
-        (f for f, d in TRUTH["documents"].items() if mine(d)), key=lambda f: TRUTH["documents"][f]["signed"]
-    )
-    bills = [f for f, d in TRUTH["invoices"].items() if mine(d)]
+    suppliers, questions = SETS[args.set]
+    signed = {f: d["signed"] for f, d in TRUTH["documents"].items() if d["supplier"] in suppliers}
+    papers = sorted(signed, key=signed.get)
+    bills = [f for f, d in TRUTH["invoices"].items() if d["supplier"] in suppliers]
     system = desk if args.system == "desk" else one_prompt
-    out = system(model(args.seed, temperature), papers, bills, DEV if args.set == "dev" else TEST)
+    out = system(model(args.seed, temperature), papers, bills, questions)
     good = sum(set(i["faults"]) == ({i["fault"]} if i["fault"] else set()) for i in out["invoices"])
     print(f"{args.system}: invoices {good} of {len(bills)}, "
           f"questions {sum(q['ok'] for q in out['questions'])} of {len(out['questions'])}, "
