@@ -190,8 +190,8 @@ def test_code_rewrites_what_a_model_likes_to_write_differently():
     }
     paper = Paper(supplier="A", contract="A-1", signed="1 May 2025", values=[value])
     assert paper.values[0].item == "" and paper.values[0].valid_from == "2025-05-01"
-    bill = {"number": "1", "supplier": "A", "contract": "A-1", "date": "1 May 2025", "lines": [], "net": 10, "discount": -1,
-            "vat": 1, "total": 10, "due": "2025-06-01", "iban": "X"}  # fmt: skip
+    bill = {"number": "1", "supplier": "A", "contract": "A-1", "date": "1 May 2025", "lines": [], "net": 10,
+            "discount": -1, "vat": 1, "total": 10, "due": "2025-06-01", "iban": "X"}  # fmt: skip
     assert Invoice(**bill).discount == 1
     assert day_of("What did it cost on 15 March 2025?", TODAY) == "2025-03-15"
     assert day_of("What did it cost in February 2025?", TODAY) == "2025-02-01"
