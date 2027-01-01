@@ -1,0 +1,164 @@
+"""The desk with a reader that reads perfectly, and with one that makes mistakes. No language model."""
+
+from pathlib import Path
+
+import pytest
+from langchain_core.messages import AIMessage
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.types import Command
+from questions import DEV, TEST, TODAY, TRUTH, right_answer
+
+from doc_desk.ask import Wanted, ask
+from doc_desk.desk import Sorted, build, read_pdf
+from doc_desk.ledger import Ledger
+
+ARCHIVE = Path(__file__).parents[1] / "data" / "archive"
+MONEY = {"price": "{:.2f}", "iban": "{}", "end_date": "{}"}
+
+
+def words(day: str) -> str:
+    from datetime import date
+
+    d = date.fromisoformat(day)
+    return f"{d.day} {d:%B %Y}"
+
+
+def form_of(file: str) -> dict:
+    """What a perfect reader would write for a document."""
+    text = " ".join(read_pdf(ARCHIVE / file).split())
+    if file in TRUTH["invoices"]:
+        return {k: v for k, v in TRUTH["invoices"][file].items() if k != "fault"}
+    doc, values = TRUTH["documents"][file], []
+    for v in doc["values"]:
+        value = MONEY.get(v["what"], "{:g}").format(v["value"])
+        unit = {"payment_days": " days", "notice_months": " month", "discount_percent": " percent"}
+        on_page = words(v["value"]) if v["what"] == "end_date" else value + unit.get(v["what"], "")
+        at = (
+            text.index(on_page)
+            if v["what"] != "price"
+            else text.index(on_page, text.lower().index(v["item"]))
+        )
+        quote = text[max(0, at - 40) : at + len(on_page) + 12]
+        values.append(v | {"value": value, "quote": quote[quote.index(" ") + 1 :].rsplit(" ", 1)[0]})
+    return {
+        "supplier": doc["supplier"],
+        "contract": doc["contract"],
+        "signed": doc["signed"],
+        "values": values,
+    }
+
+
+class Reader:
+    """Plays the model. mistakes: {file: [changed form, ...]} are handed in before the right form."""
+
+    def __init__(self, mistakes=None):
+        self.mistakes, self.file, self.seen = mistakes or {}, "", []
+
+    def with_structured_output(self, schema, include_raw):
+        outer = self
+
+        class Form:
+            def invoke(self, messages):
+                outer.seen.append(messages[-1][1])
+                if schema is Sorted:
+                    known = TRUTH["documents"].get(outer.file)
+                    return {
+                        "parsed": Sorted(kind=known["kind"] if known else "invoice"),
+                        "raw": AIMessage(""),
+                    }
+                left = outer.mistakes.get(outer.file)
+                form = form_of(outer.file) | (left.pop(0) if left else {})
+                return {"parsed": schema(**form), "raw": AIMessage("")}
+
+        return Form()
+
+
+def work(files, reader=None, ledger=None):
+    reader, ledger = reader or Reader(), ledger or Ledger()
+    desk, out = build(reader, ledger), {}
+    for file in files:
+        reader.file = file
+        out[file] = desk.invoke({"file": file})
+    return out, ledger
+
+
+@pytest.fixture(scope="module")
+def full():
+    return work([*sorted(TRUTH["documents"]), *TRUTH["invoices"]])
+
+
+def test_every_planted_fault_is_found_and_nothing_else(full):
+    out, _ = full
+    for file, bill in TRUTH["invoices"].items():
+        got = {f["fault"] for f in out[file]["faults"]}
+        assert got == ({bill["fault"]} if bill["fault"] else set()), file
+
+
+def test_the_ledger_answers_every_question(full):
+    for question in DEV + TEST:
+        _, _, supplier, what, item, day = question
+        if what:
+            day = "9999-12-31" if what == "end_date" else day
+            assert full[1].at(supplier, what, item, day).value == right_answer(question), question
+
+
+def test_an_offer_changes_nothing(full):
+    out, ledger = full
+    offers = [f for f, d in TRUTH["documents"].items() if d["kind"] == "offer"]
+    assert offers and all(out[f]["status"] == "not binding" for f in offers)
+    assert ledger.at("Bergholt Steel", "price", "steel tube", TODAY).value == 12.80
+
+
+def test_a_misread_form_goes_back_with_the_reason():
+    file = "BS-2204_2025-02-10_amendment.pdf"
+    wrong = form_of(file)["values"][0]
+    for change in (
+        {"value": "53.00"},
+        {"valid_from": "2025-04-11"},
+        {"quote": "steel sheet costs 99.00 EUR"},
+        {"item": "gold"},
+    ):
+        reader = Reader({file: [{"values": [wrong | change]}]})
+        out, ledger = work([file], reader)
+        assert out[file]["tries"] == 2 and out[file]["status"] == "filed", change
+        assert "Your last form was wrong" in reader.seen[-1]
+        assert ledger.at("Bergholt Steel", "price", "steel sheet", TODAY).value == 52.0
+
+
+def test_twice_misread_goes_to_a_person_and_changes_nothing():
+    file = "BS-2204_2025-02-10_amendment.pdf"
+    bad = {"supplier": "Somebody else"}
+    out, ledger = work([file], Reader({file: [dict(bad), dict(bad)]}))
+    assert out[file]["status"] == "needs a person" and ledger.suppliers == {}
+
+
+def test_a_person_decides_about_new_values_and_held_invoices():
+    contract, bad = "JC-0078_2024-01-20_contract.pdf", "invoice_001.pdf"
+    for answer, filed in ((False, False), ("yes", False), (True, True)):
+        reader, ledger = Reader(), Ledger()
+        desk = build(reader, ledger, ask_person=True, saver=InMemorySaver())
+        reader.file, thread = contract, {"configurable": {"thread_id": str(answer)}}
+        assert desk.invoke({"file": contract}, thread)["__interrupt__"] and not ledger.suppliers
+        desk.invoke(Command(resume=answer), thread)
+        assert bool(ledger.suppliers) is filed
+        reader.file, thread = bad, {"configurable": {"thread_id": f"bill-{answer}"}}
+        assert desk.invoke({"file": bad}, thread)[
+            "__interrupt__"
+        ]  # no contract with this supplier is known
+        assert desk.invoke(Command(resume=answer), thread)["status"] == (
+            "payable" if answer is True else "held"
+        )
+
+
+def test_only_finance_sees_bank_accounts(full):
+    class Understands:
+        def with_structured_output(self, schema, include_raw):
+            return self
+
+        def invoke(self, messages):
+            want = Wanted(supplier="Dorn Logistics", what="iban", item="", day=TODAY)
+            return {"parsed": want, "raw": AIMessage("")}
+
+    _, ledger = full
+    assert ask("?", ledger, Understands(), TODAY, role="buyer")["value"] is None
+    assert ask("?", ledger, Understands(), TODAY, role="finance")["value"].startswith("XX")

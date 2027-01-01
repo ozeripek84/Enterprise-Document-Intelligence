@@ -1,0 +1,2513 @@
+{
+ "suppliers": {
+  "Bergholt Steel": {
+   "contract": "BS-2204",
+   "timeline": [
+    {
+     "what": "price",
+     "item": "steel sheet",
+     "value": 48.5,
+     "valid_from": "2024-01-15",
+     "kind": "contract"
+    },
+    {
+     "what": "price",
+     "item": "steel tube",
+     "value": 12.8,
+     "valid_from": "2024-01-15",
+     "kind": "contract"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 30,
+     "valid_from": "2024-01-15",
+     "kind": "contract"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 3,
+     "valid_from": "2024-01-15",
+     "kind": "contract"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX920000000041234567",
+     "valid_from": "2024-01-15",
+     "kind": "contract"
+    },
+    {
+     "what": "discount_percent",
+     "item": "",
+     "value": 2,
+     "valid_from": "2024-01-15",
+     "kind": "contract"
+    },
+    {
+     "what": "price",
+     "item": "steel sheet",
+     "value": 52.0,
+     "valid_from": "2025-04-01",
+     "kind": "amendment"
+    }
+   ]
+  },
+  "Calder Glass": {
+   "contract": "CG-1187",
+   "timeline": [
+    {
+     "what": "price",
+     "item": "glass shelf",
+     "value": 23.4,
+     "valid_from": "2024-02-01",
+     "kind": "contract"
+    },
+    {
+     "what": "price",
+     "item": "glass door",
+     "value": 88.0,
+     "valid_from": "2024-02-01",
+     "kind": "contract"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 14,
+     "valid_from": "2024-02-01",
+     "kind": "contract"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 6,
+     "valid_from": "2024-02-01",
+     "kind": "contract"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX570000000042469134",
+     "valid_from": "2024-02-01",
+     "kind": "contract"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 30,
+     "valid_from": "2025-03-01",
+     "kind": "amendment"
+    },
+    {
+     "what": "price",
+     "item": "glass door",
+     "value": 95.0,
+     "valid_from": "2026-01-01",
+     "kind": "amendment"
+    }
+   ]
+  },
+  "Dorn Logistics": {
+   "contract": "DL-0932",
+   "timeline": [
+    {
+     "what": "price",
+     "item": "pallet delivery",
+     "value": 64.0,
+     "valid_from": "2024-03-10",
+     "kind": "contract"
+    },
+    {
+     "what": "price",
+     "item": "express delivery",
+     "value": 115.0,
+     "valid_from": "2024-03-10",
+     "kind": "contract"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 21,
+     "valid_from": "2024-03-10",
+     "kind": "contract"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 2,
+     "valid_from": "2024-03-10",
+     "kind": "contract"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX220000000043703701",
+     "valid_from": "2024-03-10",
+     "kind": "contract"
+    },
+    {
+     "what": "discount_percent",
+     "item": "",
+     "value": 3,
+     "valid_from": "2024-03-10",
+     "kind": "contract"
+    },
+    {
+     "what": "price",
+     "item": "pallet delivery",
+     "value": 69.0,
+     "valid_from": "2025-06-01",
+     "kind": "amendment"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX920000000112962963",
+     "valid_from": "2025-07-15",
+     "kind": "bank letter"
+    }
+   ]
+  },
+  "Eastfold Paint": {
+   "contract": "EP-3310",
+   "timeline": [
+    {
+     "what": "price",
+     "item": "white paint",
+     "value": 31.2,
+     "valid_from": "2024-01-02",
+     "kind": "contract"
+    },
+    {
+     "what": "price",
+     "item": "primer",
+     "value": 19.9,
+     "valid_from": "2024-01-02",
+     "kind": "contract"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 30,
+     "valid_from": "2024-01-02",
+     "kind": "contract"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 3,
+     "valid_from": "2024-01-02",
+     "kind": "contract"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX840000000044938268",
+     "valid_from": "2024-01-02",
+     "kind": "contract"
+    },
+    {
+     "what": "price",
+     "item": "white paint",
+     "value": 33.6,
+     "valid_from": "2025-05-01",
+     "kind": "amendment"
+    },
+    {
+     "what": "price",
+     "item": "white paint",
+     "value": 30.0,
+     "valid_from": "2025-11-01",
+     "kind": "amendment"
+    }
+   ]
+  },
+  "Fennick Timber": {
+   "contract": "FT-2750",
+   "timeline": [
+    {
+     "what": "price",
+     "item": "oak board",
+     "value": 72.0,
+     "valid_from": "2024-04-01",
+     "kind": "contract"
+    },
+    {
+     "what": "price",
+     "item": "pine board",
+     "value": 27.5,
+     "valid_from": "2024-04-01",
+     "kind": "contract"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 45,
+     "valid_from": "2024-04-01",
+     "kind": "contract"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 6,
+     "valid_from": "2024-04-01",
+     "kind": "contract"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX490000000046172835",
+     "valid_from": "2024-04-01",
+     "kind": "contract"
+    },
+    {
+     "what": "discount_percent",
+     "item": "",
+     "value": 4,
+     "valid_from": "2024-04-01",
+     "kind": "contract"
+    },
+    {
+     "what": "discount_percent",
+     "item": "",
+     "value": 6,
+     "valid_from": "2025-07-01",
+     "kind": "amendment"
+    },
+    {
+     "what": "end_date",
+     "item": "",
+     "value": "2026-03-31",
+     "valid_from": "2026-03-31",
+     "kind": "termination"
+    }
+   ]
+  },
+  "Garrow Tools": {
+   "contract": "GT-0615",
+   "timeline": [
+    {
+     "what": "price",
+     "item": "drill set",
+     "value": 139.0,
+     "valid_from": "2024-02-20",
+     "kind": "contract"
+    },
+    {
+     "what": "price",
+     "item": "saw blade",
+     "value": 17.6,
+     "valid_from": "2024-02-20",
+     "kind": "contract"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 30,
+     "valid_from": "2024-02-20",
+     "kind": "contract"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 1,
+     "valid_from": "2024-02-20",
+     "kind": "contract"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX140000000047407402",
+     "valid_from": "2024-02-20",
+     "kind": "contract"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 3,
+     "valid_from": "2025-05-01",
+     "kind": "amendment"
+    }
+   ]
+  },
+  "Hollin Packaging": {
+   "contract": "HP-4402",
+   "timeline": [
+    {
+     "what": "price",
+     "item": "large box",
+     "value": 2.1,
+     "valid_from": "2024-05-06",
+     "kind": "contract"
+    },
+    {
+     "what": "price",
+     "item": "foam sheet",
+     "value": 0.85,
+     "valid_from": "2024-05-06",
+     "kind": "contract"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 14,
+     "valid_from": "2024-05-06",
+     "kind": "contract"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 3,
+     "valid_from": "2024-05-06",
+     "kind": "contract"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX760000000048641969",
+     "valid_from": "2024-05-06",
+     "kind": "contract"
+    },
+    {
+     "what": "discount_percent",
+     "item": "",
+     "value": 5,
+     "valid_from": "2024-05-06",
+     "kind": "contract"
+    },
+    {
+     "what": "price",
+     "item": "large box",
+     "value": 2.25,
+     "valid_from": "2025-09-01",
+     "kind": "amendment"
+    }
+   ]
+  },
+  "Ivers Electric": {
+   "contract": "IE-1920",
+   "timeline": [
+    {
+     "what": "price",
+     "item": "oven cable",
+     "value": 9.4,
+     "valid_from": "2024-03-01",
+     "kind": "contract"
+    },
+    {
+     "what": "price",
+     "item": "socket",
+     "value": 6.7,
+     "valid_from": "2024-03-01",
+     "kind": "contract"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 30,
+     "valid_from": "2024-03-01",
+     "kind": "contract"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 4,
+     "valid_from": "2024-03-01",
+     "kind": "contract"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX410000000049876536",
+     "valid_from": "2024-03-01",
+     "kind": "contract"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX940000000151234568",
+     "valid_from": "2025-06-01",
+     "kind": "bank letter"
+    },
+    {
+     "what": "price",
+     "item": "socket",
+     "value": 7.2,
+     "valid_from": "2026-02-01",
+     "kind": "amendment"
+    }
+   ]
+  },
+  "Jessop Cleaning": {
+   "contract": "JC-0078",
+   "timeline": [
+    {
+     "what": "price",
+     "item": "office cleaning",
+     "value": 210.0,
+     "valid_from": "2024-01-20",
+     "kind": "contract"
+    },
+    {
+     "what": "price",
+     "item": "window cleaning",
+     "value": 145.0,
+     "valid_from": "2024-01-20",
+     "kind": "contract"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 10,
+     "valid_from": "2024-01-20",
+     "kind": "contract"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 2,
+     "valid_from": "2024-01-20",
+     "kind": "contract"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX060000000051111103",
+     "valid_from": "2024-01-20",
+     "kind": "contract"
+    },
+    {
+     "what": "end_date",
+     "item": "",
+     "value": "2025-08-31",
+     "valid_from": "2025-08-31",
+     "kind": "termination"
+    }
+   ]
+  },
+  "Kelmore Handles": {
+   "contract": "KH-5561",
+   "timeline": [
+    {
+     "what": "price",
+     "item": "steel handle",
+     "value": 4.3,
+     "valid_from": "2024-06-03",
+     "kind": "contract"
+    },
+    {
+     "what": "price",
+     "item": "brass handle",
+     "value": 7.9,
+     "valid_from": "2024-06-03",
+     "kind": "contract"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 30,
+     "valid_from": "2024-06-03",
+     "kind": "contract"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 3,
+     "valid_from": "2024-06-03",
+     "kind": "contract"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX680000000052345670",
+     "valid_from": "2024-06-03",
+     "kind": "contract"
+    },
+    {
+     "what": "discount_percent",
+     "item": "",
+     "value": 2,
+     "valid_from": "2024-06-03",
+     "kind": "contract"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 45,
+     "valid_from": "2025-03-15",
+     "kind": "amendment"
+    },
+    {
+     "what": "price",
+     "item": "brass handle",
+     "value": 8.6,
+     "valid_from": "2025-08-01",
+     "kind": "amendment"
+    }
+   ]
+  }
+ },
+ "documents": {
+  "BS-2204_2024-01-15_contract.pdf": {
+   "kind": "contract",
+   "supplier": "Bergholt Steel",
+   "contract": "BS-2204",
+   "signed": "2024-01-15",
+   "values": [
+    {
+     "what": "price",
+     "item": "steel sheet",
+     "value": 48.5,
+     "valid_from": "2024-01-15"
+    },
+    {
+     "what": "price",
+     "item": "steel tube",
+     "value": 12.8,
+     "valid_from": "2024-01-15"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 30,
+     "valid_from": "2024-01-15"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 3,
+     "valid_from": "2024-01-15"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX920000000041234567",
+     "valid_from": "2024-01-15"
+    },
+    {
+     "what": "discount_percent",
+     "item": "",
+     "value": 2,
+     "valid_from": "2024-01-15"
+    }
+   ]
+  },
+  "BS-2204_2025-02-10_amendment.pdf": {
+   "kind": "amendment",
+   "supplier": "Bergholt Steel",
+   "contract": "BS-2204",
+   "signed": "2025-02-10",
+   "values": [
+    {
+     "what": "price",
+     "item": "steel sheet",
+     "value": 52.0,
+     "valid_from": "2025-04-01"
+    }
+   ]
+  },
+  "BS-2204_2025-09-01_offer.pdf": {
+   "kind": "offer",
+   "supplier": "Bergholt Steel",
+   "contract": "BS-2204",
+   "signed": "2025-09-01",
+   "values": [
+    {
+     "what": "price",
+     "item": "steel tube",
+     "value": 14.5,
+     "valid_from": "2025-10-01"
+    }
+   ]
+  },
+  "CG-1187_2024-02-01_contract.pdf": {
+   "kind": "contract",
+   "supplier": "Calder Glass",
+   "contract": "CG-1187",
+   "signed": "2024-02-01",
+   "values": [
+    {
+     "what": "price",
+     "item": "glass shelf",
+     "value": 23.4,
+     "valid_from": "2024-02-01"
+    },
+    {
+     "what": "price",
+     "item": "glass door",
+     "value": 88.0,
+     "valid_from": "2024-02-01"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 14,
+     "valid_from": "2024-02-01"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 6,
+     "valid_from": "2024-02-01"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX570000000042469134",
+     "valid_from": "2024-02-01"
+    }
+   ]
+  },
+  "CG-1187_2025-01-20_amendment.pdf": {
+   "kind": "amendment",
+   "supplier": "Calder Glass",
+   "contract": "CG-1187",
+   "signed": "2025-01-20",
+   "values": [
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 30,
+     "valid_from": "2025-03-01"
+    }
+   ]
+  },
+  "CG-1187_2025-08-15_amendment.pdf": {
+   "kind": "amendment",
+   "supplier": "Calder Glass",
+   "contract": "CG-1187",
+   "signed": "2025-08-15",
+   "values": [
+    {
+     "what": "price",
+     "item": "glass door",
+     "value": 95.0,
+     "valid_from": "2026-01-01"
+    }
+   ]
+  },
+  "DL-0932_2024-03-10_contract.pdf": {
+   "kind": "contract",
+   "supplier": "Dorn Logistics",
+   "contract": "DL-0932",
+   "signed": "2024-03-10",
+   "values": [
+    {
+     "what": "price",
+     "item": "pallet delivery",
+     "value": 64.0,
+     "valid_from": "2024-03-10"
+    },
+    {
+     "what": "price",
+     "item": "express delivery",
+     "value": 115.0,
+     "valid_from": "2024-03-10"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 21,
+     "valid_from": "2024-03-10"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 2,
+     "valid_from": "2024-03-10"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX220000000043703701",
+     "valid_from": "2024-03-10"
+    },
+    {
+     "what": "discount_percent",
+     "item": "",
+     "value": 3,
+     "valid_from": "2024-03-10"
+    }
+   ]
+  },
+  "DL-0932_2025-05-05_amendment.pdf": {
+   "kind": "amendment",
+   "supplier": "Dorn Logistics",
+   "contract": "DL-0932",
+   "signed": "2025-05-05",
+   "values": [
+    {
+     "what": "price",
+     "item": "pallet delivery",
+     "value": 69.0,
+     "valid_from": "2025-06-01"
+    }
+   ]
+  },
+  "DL-0932_2025-07-01_bank-letter.pdf": {
+   "kind": "bank letter",
+   "supplier": "Dorn Logistics",
+   "contract": "DL-0932",
+   "signed": "2025-07-01",
+   "values": [
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX920000000112962963",
+     "valid_from": "2025-07-15"
+    }
+   ]
+  },
+  "EP-3310_2024-01-02_contract.pdf": {
+   "kind": "contract",
+   "supplier": "Eastfold Paint",
+   "contract": "EP-3310",
+   "signed": "2024-01-02",
+   "values": [
+    {
+     "what": "price",
+     "item": "white paint",
+     "value": 31.2,
+     "valid_from": "2024-01-02"
+    },
+    {
+     "what": "price",
+     "item": "primer",
+     "value": 19.9,
+     "valid_from": "2024-01-02"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 30,
+     "valid_from": "2024-01-02"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 3,
+     "valid_from": "2024-01-02"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX840000000044938268",
+     "valid_from": "2024-01-02"
+    }
+   ]
+  },
+  "EP-3310_2025-03-03_amendment.pdf": {
+   "kind": "amendment",
+   "supplier": "Eastfold Paint",
+   "contract": "EP-3310",
+   "signed": "2025-03-03",
+   "values": [
+    {
+     "what": "price",
+     "item": "white paint",
+     "value": 33.6,
+     "valid_from": "2025-05-01"
+    }
+   ]
+  },
+  "EP-3310_2025-10-06_amendment.pdf": {
+   "kind": "amendment",
+   "supplier": "Eastfold Paint",
+   "contract": "EP-3310",
+   "signed": "2025-10-06",
+   "values": [
+    {
+     "what": "price",
+     "item": "white paint",
+     "value": 30.0,
+     "valid_from": "2025-11-01"
+    }
+   ]
+  },
+  "FT-2750_2024-04-01_contract.pdf": {
+   "kind": "contract",
+   "supplier": "Fennick Timber",
+   "contract": "FT-2750",
+   "signed": "2024-04-01",
+   "values": [
+    {
+     "what": "price",
+     "item": "oak board",
+     "value": 72.0,
+     "valid_from": "2024-04-01"
+    },
+    {
+     "what": "price",
+     "item": "pine board",
+     "value": 27.5,
+     "valid_from": "2024-04-01"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 45,
+     "valid_from": "2024-04-01"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 6,
+     "valid_from": "2024-04-01"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX490000000046172835",
+     "valid_from": "2024-04-01"
+    },
+    {
+     "what": "discount_percent",
+     "item": "",
+     "value": 4,
+     "valid_from": "2024-04-01"
+    }
+   ]
+  },
+  "FT-2750_2025-06-12_amendment.pdf": {
+   "kind": "amendment",
+   "supplier": "Fennick Timber",
+   "contract": "FT-2750",
+   "signed": "2025-06-12",
+   "values": [
+    {
+     "what": "discount_percent",
+     "item": "",
+     "value": 6,
+     "valid_from": "2025-07-01"
+    }
+   ]
+  },
+  "FT-2750_2025-09-30_termination.pdf": {
+   "kind": "termination",
+   "supplier": "Fennick Timber",
+   "contract": "FT-2750",
+   "signed": "2025-09-30",
+   "values": [
+    {
+     "what": "end_date",
+     "item": "",
+     "value": "2026-03-31",
+     "valid_from": "2026-03-31"
+    }
+   ]
+  },
+  "GT-0615_2024-02-20_contract.pdf": {
+   "kind": "contract",
+   "supplier": "Garrow Tools",
+   "contract": "GT-0615",
+   "signed": "2024-02-20",
+   "values": [
+    {
+     "what": "price",
+     "item": "drill set",
+     "value": 139.0,
+     "valid_from": "2024-02-20"
+    },
+    {
+     "what": "price",
+     "item": "saw blade",
+     "value": 17.6,
+     "valid_from": "2024-02-20"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 30,
+     "valid_from": "2024-02-20"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 1,
+     "valid_from": "2024-02-20"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX140000000047407402",
+     "valid_from": "2024-02-20"
+    }
+   ]
+  },
+  "GT-0615_2025-04-14_amendment.pdf": {
+   "kind": "amendment",
+   "supplier": "Garrow Tools",
+   "contract": "GT-0615",
+   "signed": "2025-04-14",
+   "values": [
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 3,
+     "valid_from": "2025-05-01"
+    }
+   ]
+  },
+  "HP-4402_2024-05-06_contract.pdf": {
+   "kind": "contract",
+   "supplier": "Hollin Packaging",
+   "contract": "HP-4402",
+   "signed": "2024-05-06",
+   "values": [
+    {
+     "what": "price",
+     "item": "large box",
+     "value": 2.1,
+     "valid_from": "2024-05-06"
+    },
+    {
+     "what": "price",
+     "item": "foam sheet",
+     "value": 0.85,
+     "valid_from": "2024-05-06"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 14,
+     "valid_from": "2024-05-06"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 3,
+     "valid_from": "2024-05-06"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX760000000048641969",
+     "valid_from": "2024-05-06"
+    },
+    {
+     "what": "discount_percent",
+     "item": "",
+     "value": 5,
+     "valid_from": "2024-05-06"
+    }
+   ]
+  },
+  "HP-4402_2025-04-20_offer.pdf": {
+   "kind": "offer",
+   "supplier": "Hollin Packaging",
+   "contract": "HP-4402",
+   "signed": "2025-04-20",
+   "values": [
+    {
+     "what": "price",
+     "item": "large box",
+     "value": 2.45,
+     "valid_from": "2025-06-01"
+    }
+   ]
+  },
+  "HP-4402_2025-08-01_amendment.pdf": {
+   "kind": "amendment",
+   "supplier": "Hollin Packaging",
+   "contract": "HP-4402",
+   "signed": "2025-08-01",
+   "values": [
+    {
+     "what": "price",
+     "item": "large box",
+     "value": 2.25,
+     "valid_from": "2025-09-01"
+    }
+   ]
+  },
+  "IE-1920_2024-03-01_contract.pdf": {
+   "kind": "contract",
+   "supplier": "Ivers Electric",
+   "contract": "IE-1920",
+   "signed": "2024-03-01",
+   "values": [
+    {
+     "what": "price",
+     "item": "oven cable",
+     "value": 9.4,
+     "valid_from": "2024-03-01"
+    },
+    {
+     "what": "price",
+     "item": "socket",
+     "value": 6.7,
+     "valid_from": "2024-03-01"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 30,
+     "valid_from": "2024-03-01"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 4,
+     "valid_from": "2024-03-01"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX410000000049876536",
+     "valid_from": "2024-03-01"
+    }
+   ]
+  },
+  "IE-1920_2025-05-20_bank-letter.pdf": {
+   "kind": "bank letter",
+   "supplier": "Ivers Electric",
+   "contract": "IE-1920",
+   "signed": "2025-05-20",
+   "values": [
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX940000000151234568",
+     "valid_from": "2025-06-01"
+    }
+   ]
+  },
+  "IE-1920_2025-09-09_amendment.pdf": {
+   "kind": "amendment",
+   "supplier": "Ivers Electric",
+   "contract": "IE-1920",
+   "signed": "2025-09-09",
+   "values": [
+    {
+     "what": "price",
+     "item": "socket",
+     "value": 7.2,
+     "valid_from": "2026-02-01"
+    }
+   ]
+  },
+  "JC-0078_2024-01-20_contract.pdf": {
+   "kind": "contract",
+   "supplier": "Jessop Cleaning",
+   "contract": "JC-0078",
+   "signed": "2024-01-20",
+   "values": [
+    {
+     "what": "price",
+     "item": "office cleaning",
+     "value": 210.0,
+     "valid_from": "2024-01-20"
+    },
+    {
+     "what": "price",
+     "item": "window cleaning",
+     "value": 145.0,
+     "valid_from": "2024-01-20"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 10,
+     "valid_from": "2024-01-20"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 2,
+     "valid_from": "2024-01-20"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX060000000051111103",
+     "valid_from": "2024-01-20"
+    }
+   ]
+  },
+  "JC-0078_2025-06-15_termination.pdf": {
+   "kind": "termination",
+   "supplier": "Jessop Cleaning",
+   "contract": "JC-0078",
+   "signed": "2025-06-15",
+   "values": [
+    {
+     "what": "end_date",
+     "item": "",
+     "value": "2025-08-31",
+     "valid_from": "2025-08-31"
+    }
+   ]
+  },
+  "KH-5561_2024-06-03_contract.pdf": {
+   "kind": "contract",
+   "supplier": "Kelmore Handles",
+   "contract": "KH-5561",
+   "signed": "2024-06-03",
+   "values": [
+    {
+     "what": "price",
+     "item": "steel handle",
+     "value": 4.3,
+     "valid_from": "2024-06-03"
+    },
+    {
+     "what": "price",
+     "item": "brass handle",
+     "value": 7.9,
+     "valid_from": "2024-06-03"
+    },
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 30,
+     "valid_from": "2024-06-03"
+    },
+    {
+     "what": "notice_months",
+     "item": "",
+     "value": 3,
+     "valid_from": "2024-06-03"
+    },
+    {
+     "what": "iban",
+     "item": "",
+     "value": "XX680000000052345670",
+     "valid_from": "2024-06-03"
+    },
+    {
+     "what": "discount_percent",
+     "item": "",
+     "value": 2,
+     "valid_from": "2024-06-03"
+    }
+   ]
+  },
+  "KH-5561_2025-02-25_amendment.pdf": {
+   "kind": "amendment",
+   "supplier": "Kelmore Handles",
+   "contract": "KH-5561",
+   "signed": "2025-02-25",
+   "values": [
+    {
+     "what": "payment_days",
+     "item": "",
+     "value": 45,
+     "valid_from": "2025-03-15"
+    }
+   ]
+  },
+  "KH-5561_2025-07-07_amendment.pdf": {
+   "kind": "amendment",
+   "supplier": "Kelmore Handles",
+   "contract": "KH-5561",
+   "signed": "2025-07-07",
+   "values": [
+    {
+     "what": "price",
+     "item": "brass handle",
+     "value": 8.6,
+     "valid_from": "2025-08-01"
+    }
+   ]
+  }
+ },
+ "invoices": {
+  "invoice_001.pdf": {
+   "number": "BS2503-001",
+   "supplier": "Bergholt Steel",
+   "contract": "BS-2204",
+   "date": "2025-03-20",
+   "lines": [
+    {
+     "item": "steel sheet",
+     "count": 25,
+     "price": 48.5,
+     "total": 1212.5
+    },
+    {
+     "item": "steel tube",
+     "count": 12,
+     "price": 12.8,
+     "total": 153.6
+    }
+   ],
+   "net": 1366.1,
+   "discount": 27.32,
+   "vat": 267.76,
+   "total": 1606.54,
+   "due": "2025-04-19",
+   "iban": "XX920000000041234567",
+   "fault": ""
+  },
+  "invoice_002.pdf": {
+   "number": "BS2503-002",
+   "supplier": "Bergholt Steel",
+   "contract": "BS-2204",
+   "date": "2025-03-25",
+   "lines": [
+    {
+     "item": "steel sheet",
+     "count": 10,
+     "price": 52.0,
+     "total": 520.0
+    },
+    {
+     "item": "steel tube",
+     "count": 10,
+     "price": 12.8,
+     "total": 128.0
+    }
+   ],
+   "net": 648.0,
+   "discount": 12.96,
+   "vat": 127.01,
+   "total": 762.05,
+   "due": "2025-04-24",
+   "iban": "XX920000000041234567",
+   "fault": "price"
+  },
+  "invoice_003.pdf": {
+   "number": "BS2504-003",
+   "supplier": "Bergholt Steel",
+   "contract": "BS-2204",
+   "date": "2025-04-08",
+   "lines": [
+    {
+     "item": "steel sheet",
+     "count": 25,
+     "price": 52.0,
+     "total": 1300.0
+    },
+    {
+     "item": "steel tube",
+     "count": 40,
+     "price": 12.8,
+     "total": 512.0
+    }
+   ],
+   "net": 1812.0,
+   "discount": 36.24,
+   "vat": 355.15,
+   "total": 2130.91,
+   "due": "2025-05-08",
+   "iban": "XX920000000041234567",
+   "fault": ""
+  },
+  "invoice_004.pdf": {
+   "number": "BS2511-004",
+   "supplier": "Bergholt Steel",
+   "contract": "BS-2204",
+   "date": "2025-11-04",
+   "lines": [
+    {
+     "item": "steel sheet",
+     "count": 12,
+     "price": 52.0,
+     "total": 624.0
+    },
+    {
+     "item": "steel tube",
+     "count": 40,
+     "price": 14.5,
+     "total": 580.0
+    }
+   ],
+   "net": 1204.0,
+   "discount": 24.08,
+   "vat": 235.98,
+   "total": 1415.9,
+   "due": "2025-12-04",
+   "iban": "XX920000000041234567",
+   "fault": "price"
+  },
+  "invoice_005.pdf": {
+   "number": "BS2511-005",
+   "supplier": "Bergholt Steel",
+   "contract": "BS-2204",
+   "date": "2025-11-20",
+   "lines": [
+    {
+     "item": "steel sheet",
+     "count": 12,
+     "price": 52.0,
+     "total": 624.0
+    },
+    {
+     "item": "steel tube",
+     "count": 25,
+     "price": 12.8,
+     "total": 320.0
+    }
+   ],
+   "net": 944.0,
+   "discount": 18.88,
+   "vat": 185.02,
+   "total": 1110.14,
+   "due": "2025-12-20",
+   "iban": "XX920000000041234567",
+   "fault": ""
+  },
+  "invoice_006.pdf": {
+   "number": "CG2502-006",
+   "supplier": "Calder Glass",
+   "contract": "CG-1187",
+   "date": "2025-02-11",
+   "lines": [
+    {
+     "item": "glass shelf",
+     "count": 40,
+     "price": 23.4,
+     "total": 936.0
+    },
+    {
+     "item": "glass door",
+     "count": 4,
+     "price": 88.0,
+     "total": 352.0
+    }
+   ],
+   "net": 1288.0,
+   "discount": 0.0,
+   "vat": 257.6,
+   "total": 1545.6,
+   "due": "2025-02-25",
+   "iban": "XX570000000042469134",
+   "fault": ""
+  },
+  "invoice_007.pdf": {
+   "number": "CG2504-007",
+   "supplier": "Calder Glass",
+   "contract": "CG-1187",
+   "date": "2025-04-02",
+   "lines": [
+    {
+     "item": "glass shelf",
+     "count": 10,
+     "price": 23.4,
+     "total": 234.0
+    },
+    {
+     "item": "glass door",
+     "count": 4,
+     "price": 88.0,
+     "total": 352.0
+    }
+   ],
+   "net": 586.0,
+   "discount": 0.0,
+   "vat": 117.2,
+   "total": 703.2,
+   "due": "2025-05-02",
+   "iban": "XX570000000042469134",
+   "fault": ""
+  },
+  "invoice_008.pdf": {
+   "number": "CG2509-008",
+   "supplier": "Calder Glass",
+   "contract": "CG-1187",
+   "date": "2025-09-18",
+   "lines": [
+    {
+     "item": "glass shelf",
+     "count": 25,
+     "price": 23.4,
+     "total": 585.0
+    },
+    {
+     "item": "glass door",
+     "count": 10,
+     "price": 95.0,
+     "total": 950.0
+    }
+   ],
+   "net": 1535.0,
+   "discount": 0.0,
+   "vat": 307.0,
+   "total": 1842.0,
+   "due": "2025-10-18",
+   "iban": "XX570000000042469134",
+   "fault": "price"
+  },
+  "invoice_009.pdf": {
+   "number": "CG2601-009",
+   "supplier": "Calder Glass",
+   "contract": "CG-1187",
+   "date": "2026-01-12",
+   "lines": [
+    {
+     "item": "glass shelf",
+     "count": 10,
+     "price": 23.4,
+     "total": 234.0
+    },
+    {
+     "item": "glass door",
+     "count": 12,
+     "price": 95.0,
+     "total": 1140.0
+    }
+   ],
+   "net": 1374.0,
+   "discount": 0.0,
+   "vat": 274.8,
+   "total": 1648.8,
+   "due": "2026-02-11",
+   "iban": "XX570000000042469134",
+   "fault": ""
+  },
+  "invoice_010.pdf": {
+   "number": "CG2601-010",
+   "supplier": "Calder Glass",
+   "contract": "CG-1187",
+   "date": "2026-01-20",
+   "lines": [
+    {
+     "item": "glass shelf",
+     "count": 10,
+     "price": 23.4,
+     "total": 234.0
+    },
+    {
+     "item": "glass door",
+     "count": 12,
+     "price": 95.0,
+     "total": 1140.0
+    }
+   ],
+   "net": 1374.0,
+   "discount": 0.0,
+   "vat": 274.8,
+   "total": 1748.8,
+   "due": "2026-02-19",
+   "iban": "XX570000000042469134",
+   "fault": "sum"
+  },
+  "invoice_011.pdf": {
+   "number": "DL2505-011",
+   "supplier": "Dorn Logistics",
+   "contract": "DL-0932",
+   "date": "2025-05-20",
+   "lines": [
+    {
+     "item": "pallet delivery",
+     "count": 40,
+     "price": 64.0,
+     "total": 2560.0
+    },
+    {
+     "item": "express delivery",
+     "count": 40,
+     "price": 115.0,
+     "total": 4600.0
+    }
+   ],
+   "net": 7160.0,
+   "discount": 214.8,
+   "vat": 1389.04,
+   "total": 8334.24,
+   "due": "2025-06-10",
+   "iban": "XX220000000043703701",
+   "fault": ""
+  },
+  "invoice_012.pdf": {
+   "number": "DL2506-012",
+   "supplier": "Dorn Logistics",
+   "contract": "DL-0932",
+   "date": "2025-06-10",
+   "lines": [
+    {
+     "item": "pallet delivery",
+     "count": 4,
+     "price": 69.0,
+     "total": 276.0
+    },
+    {
+     "item": "express delivery",
+     "count": 4,
+     "price": 115.0,
+     "total": 460.0
+    }
+   ],
+   "net": 736.0,
+   "discount": 22.08,
+   "vat": 142.78,
+   "total": 856.7,
+   "due": "2025-07-01",
+   "iban": "XX220000000043703701",
+   "fault": ""
+  },
+  "invoice_013.pdf": {
+   "number": "DL2508-013",
+   "supplier": "Dorn Logistics",
+   "contract": "DL-0932",
+   "date": "2025-08-05",
+   "lines": [
+    {
+     "item": "pallet delivery",
+     "count": 40,
+     "price": 69.0,
+     "total": 2760.0
+    },
+    {
+     "item": "express delivery",
+     "count": 4,
+     "price": 115.0,
+     "total": 460.0
+    }
+   ],
+   "net": 3220.0,
+   "discount": 96.6,
+   "vat": 624.68,
+   "total": 3748.08,
+   "due": "2025-08-26",
+   "iban": "XX920000000112962963",
+   "fault": ""
+  },
+  "invoice_014.pdf": {
+   "number": "DL2508-014",
+   "supplier": "Dorn Logistics",
+   "contract": "DL-0932",
+   "date": "2025-08-21",
+   "lines": [
+    {
+     "item": "pallet delivery",
+     "count": 25,
+     "price": 69.0,
+     "total": 1725.0
+    },
+    {
+     "item": "express delivery",
+     "count": 12,
+     "price": 115.0,
+     "total": 1380.0
+    }
+   ],
+   "net": 3105.0,
+   "discount": 93.15,
+   "vat": 602.37,
+   "total": 3614.22,
+   "due": "2025-09-11",
+   "iban": "XX980000000066000014",
+   "fault": "account"
+  },
+  "invoice_015.pdf": {
+   "number": "DL2509-015",
+   "supplier": "Dorn Logistics",
+   "contract": "DL-0932",
+   "date": "2025-09-02",
+   "lines": [
+    {
+     "item": "pallet delivery",
+     "count": 10,
+     "price": 69.0,
+     "total": 690.0
+    },
+    {
+     "item": "express delivery",
+     "count": 4,
+     "price": 115.0,
+     "total": 460.0
+    }
+   ],
+   "net": 1150.0,
+   "discount": 0,
+   "vat": 230.0,
+   "total": 1380.0,
+   "due": "2025-09-23",
+   "iban": "XX920000000112962963",
+   "fault": "discount"
+  },
+  "invoice_016.pdf": {
+   "number": "EP2504-016",
+   "supplier": "Eastfold Paint",
+   "contract": "EP-3310",
+   "date": "2025-04-03",
+   "lines": [
+    {
+     "item": "white paint",
+     "count": 12,
+     "price": 31.2,
+     "total": 374.4
+    },
+    {
+     "item": "primer",
+     "count": 25,
+     "price": 19.9,
+     "total": 497.5
+    }
+   ],
+   "net": 871.9,
+   "discount": 0.0,
+   "vat": 174.38,
+   "total": 1046.28,
+   "due": "2025-05-03",
+   "iban": "XX840000000044938268",
+   "fault": ""
+  },
+  "invoice_017.pdf": {
+   "number": "EP2506-017",
+   "supplier": "Eastfold Paint",
+   "contract": "EP-3310",
+   "date": "2025-06-17",
+   "lines": [
+    {
+     "item": "white paint",
+     "count": 10,
+     "price": 33.6,
+     "total": 336.0
+    },
+    {
+     "item": "primer",
+     "count": 40,
+     "price": 19.9,
+     "total": 796.0
+    }
+   ],
+   "net": 1132.0,
+   "discount": 0.0,
+   "vat": 226.4,
+   "total": 1358.4,
+   "due": "2025-07-17",
+   "iban": "XX840000000044938268",
+   "fault": ""
+  },
+  "invoice_018.pdf": {
+   "number": "EP2512-018",
+   "supplier": "Eastfold Paint",
+   "contract": "EP-3310",
+   "date": "2025-12-01",
+   "lines": [
+    {
+     "item": "white paint",
+     "count": 4,
+     "price": 33.6,
+     "total": 134.4
+    },
+    {
+     "item": "primer",
+     "count": 4,
+     "price": 19.9,
+     "total": 79.6
+    }
+   ],
+   "net": 214.0,
+   "discount": 0.0,
+   "vat": 42.8,
+   "total": 256.8,
+   "due": "2025-12-31",
+   "iban": "XX840000000044938268",
+   "fault": "price"
+  },
+  "invoice_019.pdf": {
+   "number": "EP2512-019",
+   "supplier": "Eastfold Paint",
+   "contract": "EP-3310",
+   "date": "2025-12-09",
+   "lines": [
+    {
+     "item": "white paint",
+     "count": 4,
+     "price": 30.0,
+     "total": 120.0
+    },
+    {
+     "item": "primer",
+     "count": 10,
+     "price": 19.9,
+     "total": 199.0
+    }
+   ],
+   "net": 319.0,
+   "discount": 0.0,
+   "vat": 63.8,
+   "total": 382.8,
+   "due": "2026-01-08",
+   "iban": "XX840000000044938268",
+   "fault": ""
+  },
+  "invoice_020.pdf": {
+   "number": "EP2512-020",
+   "supplier": "Eastfold Paint",
+   "contract": "EP-3310",
+   "date": "2025-12-18",
+   "lines": [
+    {
+     "item": "white paint",
+     "count": 10,
+     "price": 30.0,
+     "total": 300.0
+    },
+    {
+     "item": "primer",
+     "count": 4,
+     "price": 19.9,
+     "total": 79.6
+    }
+   ],
+   "net": 379.6,
+   "discount": 0.0,
+   "vat": 75.92,
+   "total": 455.52,
+   "due": "2026-01-07",
+   "iban": "XX840000000044938268",
+   "fault": "due"
+  },
+  "invoice_021.pdf": {
+   "number": "FT2505-021",
+   "supplier": "Fennick Timber",
+   "contract": "FT-2750",
+   "date": "2025-05-14",
+   "lines": [
+    {
+     "item": "oak board",
+     "count": 12,
+     "price": 72.0,
+     "total": 864.0
+    },
+    {
+     "item": "pine board",
+     "count": 12,
+     "price": 27.5,
+     "total": 330.0
+    }
+   ],
+   "net": 1194.0,
+   "discount": 47.76,
+   "vat": 229.25,
+   "total": 1375.49,
+   "due": "2025-06-28",
+   "iban": "XX490000000046172835",
+   "fault": ""
+  },
+  "invoice_022.pdf": {
+   "number": "FT2508-022",
+   "supplier": "Fennick Timber",
+   "contract": "FT-2750",
+   "date": "2025-08-07",
+   "lines": [
+    {
+     "item": "oak board",
+     "count": 10,
+     "price": 72.0,
+     "total": 720.0
+    },
+    {
+     "item": "pine board",
+     "count": 40,
+     "price": 27.5,
+     "total": 1100.0
+    }
+   ],
+   "net": 1820.0,
+   "discount": 109.2,
+   "vat": 342.16,
+   "total": 2052.96,
+   "due": "2025-09-21",
+   "iban": "XX490000000046172835",
+   "fault": ""
+  },
+  "invoice_023.pdf": {
+   "number": "FT2508-023",
+   "supplier": "Fennick Timber",
+   "contract": "FT-2750",
+   "date": "2025-08-19",
+   "lines": [
+    {
+     "item": "oak board",
+     "count": 4,
+     "price": 72.0,
+     "total": 288.0
+    },
+    {
+     "item": "pine board",
+     "count": 40,
+     "price": 27.5,
+     "total": 1100.0
+    }
+   ],
+   "net": 1388.0,
+   "discount": 0,
+   "vat": 277.6,
+   "total": 1665.6,
+   "due": "2025-10-03",
+   "iban": "XX490000000046172835",
+   "fault": "discount"
+  },
+  "invoice_024.pdf": {
+   "number": "FT2602-024",
+   "supplier": "Fennick Timber",
+   "contract": "FT-2750",
+   "date": "2026-02-03",
+   "lines": [
+    {
+     "item": "oak board",
+     "count": 40,
+     "price": 72.0,
+     "total": 2880.0
+    },
+    {
+     "item": "pine board",
+     "count": 10,
+     "price": 27.5,
+     "total": 275.0
+    }
+   ],
+   "net": 3155.0,
+   "discount": 189.3,
+   "vat": 593.14,
+   "total": 3558.84,
+   "due": "2026-03-20",
+   "iban": "XX490000000046172835",
+   "fault": ""
+  },
+  "invoice_025.pdf": {
+   "number": "FT2604-025",
+   "supplier": "Fennick Timber",
+   "contract": "FT-2750",
+   "date": "2026-04-22",
+   "lines": [
+    {
+     "item": "oak board",
+     "count": 25,
+     "price": 72.0,
+     "total": 1800.0
+    },
+    {
+     "item": "pine board",
+     "count": 4,
+     "price": 27.5,
+     "total": 110.0
+    }
+   ],
+   "net": 1910.0,
+   "discount": 114.6,
+   "vat": 359.08,
+   "total": 2154.48,
+   "due": "2026-06-06",
+   "iban": "XX490000000046172835",
+   "fault": "ended"
+  },
+  "invoice_026.pdf": {
+   "number": "GT2503-026",
+   "supplier": "Garrow Tools",
+   "contract": "GT-0615",
+   "date": "2025-03-06",
+   "lines": [
+    {
+     "item": "drill set",
+     "count": 12,
+     "price": 139.0,
+     "total": 1668.0
+    },
+    {
+     "item": "saw blade",
+     "count": 25,
+     "price": 17.6,
+     "total": 440.0
+    }
+   ],
+   "net": 2108.0,
+   "discount": 0.0,
+   "vat": 421.6,
+   "total": 2529.6,
+   "due": "2025-04-05",
+   "iban": "XX140000000047407402",
+   "fault": ""
+  },
+  "invoice_027.pdf": {
+   "number": "GT2506-027",
+   "supplier": "Garrow Tools",
+   "contract": "GT-0615",
+   "date": "2025-06-24",
+   "lines": [
+    {
+     "item": "drill set",
+     "count": 10,
+     "price": 139.0,
+     "total": 1390.0
+    },
+    {
+     "item": "saw blade",
+     "count": 4,
+     "price": 17.6,
+     "total": 70.4
+    }
+   ],
+   "net": 1460.4,
+   "discount": 0.0,
+   "vat": 292.08,
+   "total": 1852.48,
+   "due": "2025-07-24",
+   "iban": "XX140000000047407402",
+   "fault": "sum"
+  },
+  "invoice_028.pdf": {
+   "number": "GT2507-028",
+   "supplier": "Garrow Tools",
+   "contract": "GT-0615",
+   "date": "2025-07-15",
+   "lines": [
+    {
+     "item": "drill set",
+     "count": 4,
+     "price": 139.0,
+     "total": 556.0
+    },
+    {
+     "item": "saw blade",
+     "count": 25,
+     "price": 17.6,
+     "total": 440.0
+    }
+   ],
+   "net": 996.0,
+   "discount": 0.0,
+   "vat": 199.2,
+   "total": 1195.2,
+   "due": "2025-08-14",
+   "iban": "XX140000000047407402",
+   "fault": ""
+  },
+  "invoice_029.pdf": {
+   "number": "GT2510-029",
+   "supplier": "Garrow Tools",
+   "contract": "GT-0615",
+   "date": "2025-10-09",
+   "lines": [
+    {
+     "item": "drill set",
+     "count": 4,
+     "price": 139.0,
+     "total": 556.0
+    },
+    {
+     "item": "saw blade",
+     "count": 25,
+     "price": 17.6,
+     "total": 440.0
+    }
+   ],
+   "net": 996.0,
+   "discount": 0.0,
+   "vat": 199.2,
+   "total": 1195.2,
+   "due": "2025-11-08",
+   "iban": "XX810000000066000029",
+   "fault": "account"
+  },
+  "invoice_030.pdf": {
+   "number": "HP2505-030",
+   "supplier": "Hollin Packaging",
+   "contract": "HP-4402",
+   "date": "2025-05-28",
+   "lines": [
+    {
+     "item": "large box",
+     "count": 25,
+     "price": 2.1,
+     "total": 52.5
+    },
+    {
+     "item": "foam sheet",
+     "count": 10,
+     "price": 0.85,
+     "total": 8.5
+    }
+   ],
+   "net": 61.0,
+   "discount": 3.05,
+   "vat": 11.59,
+   "total": 69.54,
+   "due": "2025-06-11",
+   "iban": "XX760000000048641969",
+   "fault": ""
+  },
+  "invoice_031.pdf": {
+   "number": "HP2506-031",
+   "supplier": "Hollin Packaging",
+   "contract": "HP-4402",
+   "date": "2025-06-26",
+   "lines": [
+    {
+     "item": "large box",
+     "count": 4,
+     "price": 2.45,
+     "total": 9.8
+    },
+    {
+     "item": "foam sheet",
+     "count": 4,
+     "price": 0.85,
+     "total": 3.4
+    }
+   ],
+   "net": 13.2,
+   "discount": 0.66,
+   "vat": 2.51,
+   "total": 15.05,
+   "due": "2025-07-10",
+   "iban": "XX760000000048641969",
+   "fault": "price"
+  },
+  "invoice_032.pdf": {
+   "number": "HP2509-032",
+   "supplier": "Hollin Packaging",
+   "contract": "HP-4402",
+   "date": "2025-09-16",
+   "lines": [
+    {
+     "item": "large box",
+     "count": 10,
+     "price": 2.25,
+     "total": 22.5
+    },
+    {
+     "item": "foam sheet",
+     "count": 4,
+     "price": 0.85,
+     "total": 3.4
+    }
+   ],
+   "net": 25.9,
+   "discount": 1.29,
+   "vat": 4.92,
+   "total": 29.53,
+   "due": "2025-09-30",
+   "iban": "XX760000000048641969",
+   "fault": ""
+  },
+  "invoice_033.pdf": {
+   "number": "HP2510-033",
+   "supplier": "Hollin Packaging",
+   "contract": "HP-4402",
+   "date": "2025-10-02",
+   "lines": [
+    {
+     "item": "large box",
+     "count": 25,
+     "price": 2.25,
+     "total": 56.25
+    },
+    {
+     "item": "foam sheet",
+     "count": 25,
+     "price": 0.85,
+     "total": 21.25
+    }
+   ],
+   "net": 77.5,
+   "discount": 0,
+   "vat": 15.5,
+   "total": 93.0,
+   "due": "2025-10-16",
+   "iban": "XX760000000048641969",
+   "fault": "discount"
+  },
+  "invoice_034.pdf": {
+   "number": "IE2504-034",
+   "supplier": "Ivers Electric",
+   "contract": "IE-1920",
+   "date": "2025-04-16",
+   "lines": [
+    {
+     "item": "oven cable",
+     "count": 25,
+     "price": 9.4,
+     "total": 235.0
+    },
+    {
+     "item": "socket",
+     "count": 40,
+     "price": 6.7,
+     "total": 268.0
+    }
+   ],
+   "net": 503.0,
+   "discount": 0.0,
+   "vat": 100.6,
+   "total": 603.6,
+   "due": "2025-05-16",
+   "iban": "XX410000000049876536",
+   "fault": ""
+  },
+  "invoice_035.pdf": {
+   "number": "IE2507-035",
+   "supplier": "Ivers Electric",
+   "contract": "IE-1920",
+   "date": "2025-07-03",
+   "lines": [
+    {
+     "item": "oven cable",
+     "count": 12,
+     "price": 9.4,
+     "total": 112.8
+    },
+    {
+     "item": "socket",
+     "count": 40,
+     "price": 6.7,
+     "total": 268.0
+    }
+   ],
+   "net": 380.8,
+   "discount": 0.0,
+   "vat": 76.16,
+   "total": 456.96,
+   "due": "2025-08-02",
+   "iban": "XX940000000151234568",
+   "fault": ""
+  },
+  "invoice_036.pdf": {
+   "number": "IE2510-036",
+   "supplier": "Ivers Electric",
+   "contract": "IE-1920",
+   "date": "2025-10-23",
+   "lines": [
+    {
+     "item": "oven cable",
+     "count": 4,
+     "price": 9.4,
+     "total": 37.6
+    },
+    {
+     "item": "socket",
+     "count": 4,
+     "price": 7.2,
+     "total": 28.8
+    }
+   ],
+   "net": 66.4,
+   "discount": 0.0,
+   "vat": 13.28,
+   "total": 79.68,
+   "due": "2025-11-22",
+   "iban": "XX940000000151234568",
+   "fault": "price"
+  },
+  "invoice_037.pdf": {
+   "number": "IE2602-037",
+   "supplier": "Ivers Electric",
+   "contract": "IE-1920",
+   "date": "2026-02-17",
+   "lines": [
+    {
+     "item": "oven cable",
+     "count": 25,
+     "price": 9.4,
+     "total": 235.0
+    },
+    {
+     "item": "socket",
+     "count": 12,
+     "price": 7.2,
+     "total": 86.4
+    }
+   ],
+   "net": 321.4,
+   "discount": 0.0,
+   "vat": 64.28,
+   "total": 385.68,
+   "due": "2026-03-19",
+   "iban": "XX940000000151234568",
+   "fault": ""
+  },
+  "invoice_038.pdf": {
+   "number": "JC2504-038",
+   "supplier": "Jessop Cleaning",
+   "contract": "JC-0078",
+   "date": "2025-04-30",
+   "lines": [
+    {
+     "item": "office cleaning",
+     "count": 10,
+     "price": 210.0,
+     "total": 2100.0
+    },
+    {
+     "item": "window cleaning",
+     "count": 10,
+     "price": 145.0,
+     "total": 1450.0
+    }
+   ],
+   "net": 3550.0,
+   "discount": 0.0,
+   "vat": 710.0,
+   "total": 4260.0,
+   "due": "2025-05-10",
+   "iban": "XX060000000051111103",
+   "fault": ""
+  },
+  "invoice_039.pdf": {
+   "number": "JC2507-039",
+   "supplier": "Jessop Cleaning",
+   "contract": "JC-0078",
+   "date": "2025-07-31",
+   "lines": [
+    {
+     "item": "office cleaning",
+     "count": 4,
+     "price": 210.0,
+     "total": 840.0
+    },
+    {
+     "item": "window cleaning",
+     "count": 4,
+     "price": 145.0,
+     "total": 580.0
+    }
+   ],
+   "net": 1420.0,
+   "discount": 0.0,
+   "vat": 284.0,
+   "total": 1704.0,
+   "due": "2025-08-10",
+   "iban": "XX060000000051111103",
+   "fault": ""
+  },
+  "invoice_040.pdf": {
+   "number": "JC2510-040",
+   "supplier": "Jessop Cleaning",
+   "contract": "JC-0078",
+   "date": "2025-10-15",
+   "lines": [
+    {
+     "item": "office cleaning",
+     "count": 4,
+     "price": 210.0,
+     "total": 840.0
+    },
+    {
+     "item": "window cleaning",
+     "count": 10,
+     "price": 145.0,
+     "total": 1450.0
+    }
+   ],
+   "net": 2290.0,
+   "discount": 0.0,
+   "vat": 458.0,
+   "total": 2748.0,
+   "due": "2025-10-25",
+   "iban": "XX060000000051111103",
+   "fault": "ended"
+  },
+  "invoice_041.pdf": {
+   "number": "KH2502-041",
+   "supplier": "Kelmore Handles",
+   "contract": "KH-5561",
+   "date": "2025-02-27",
+   "lines": [
+    {
+     "item": "steel handle",
+     "count": 25,
+     "price": 4.3,
+     "total": 107.5
+    },
+    {
+     "item": "brass handle",
+     "count": 4,
+     "price": 7.9,
+     "total": 31.6
+    }
+   ],
+   "net": 139.1,
+   "discount": 2.78,
+   "vat": 27.26,
+   "total": 163.58,
+   "due": "2025-03-29",
+   "iban": "XX680000000052345670",
+   "fault": ""
+  },
+  "invoice_042.pdf": {
+   "number": "KH2505-042",
+   "supplier": "Kelmore Handles",
+   "contract": "KH-5561",
+   "date": "2025-05-09",
+   "lines": [
+    {
+     "item": "steel handle",
+     "count": 40,
+     "price": 4.3,
+     "total": 172.0
+    },
+    {
+     "item": "brass handle",
+     "count": 40,
+     "price": 7.9,
+     "total": 316.0
+    }
+   ],
+   "net": 488.0,
+   "discount": 9.76,
+   "vat": 95.65,
+   "total": 573.89,
+   "due": "2025-06-23",
+   "iban": "XX680000000052345670",
+   "fault": ""
+  },
+  "invoice_043.pdf": {
+   "number": "KH2506-043",
+   "supplier": "Kelmore Handles",
+   "contract": "KH-5561",
+   "date": "2025-06-03",
+   "lines": [
+    {
+     "item": "steel handle",
+     "count": 25,
+     "price": 4.3,
+     "total": 107.5
+    },
+    {
+     "item": "brass handle",
+     "count": 40,
+     "price": 7.9,
+     "total": 316.0
+    }
+   ],
+   "net": 423.5,
+   "discount": 8.47,
+   "vat": 83.01,
+   "total": 498.04,
+   "due": "2025-07-08",
+   "iban": "XX680000000052345670",
+   "fault": "due"
+  },
+  "invoice_044.pdf": {
+   "number": "KH2509-044",
+   "supplier": "Kelmore Handles",
+   "contract": "KH-5561",
+   "date": "2025-09-11",
+   "lines": [
+    {
+     "item": "steel handle",
+     "count": 4,
+     "price": 4.3,
+     "total": 17.2
+    },
+    {
+     "item": "brass handle",
+     "count": 10,
+     "price": 8.6,
+     "total": 86.0
+    }
+   ],
+   "net": 103.2,
+   "discount": 2.06,
+   "vat": 20.23,
+   "total": 121.37,
+   "due": "2025-10-26",
+   "iban": "XX680000000052345670",
+   "fault": ""
+  },
+  "invoice_045.pdf": {
+   "number": "KH2511-045",
+   "supplier": "Kelmore Handles",
+   "contract": "KH-5561",
+   "date": "2025-11-27",
+   "lines": [
+    {
+     "item": "steel handle",
+     "count": 10,
+     "price": 4.3,
+     "total": 43.0
+    },
+    {
+     "item": "brass handle",
+     "count": 25,
+     "price": 9.1,
+     "total": 227.5
+    }
+   ],
+   "net": 270.5,
+   "discount": 5.41,
+   "vat": 53.02,
+   "total": 318.11,
+   "due": "2026-01-11",
+   "iban": "XX680000000052345670",
+   "fault": "price"
+  },
+  "invoice_046.pdf": {
+   "number": "BS2504-003",
+   "supplier": "Bergholt Steel",
+   "contract": "BS-2204",
+   "date": "2025-04-08",
+   "lines": [
+    {
+     "item": "steel sheet",
+     "count": 25,
+     "price": 52.0,
+     "total": 1300.0
+    },
+    {
+     "item": "steel tube",
+     "count": 40,
+     "price": 12.8,
+     "total": 512.0
+    }
+   ],
+   "net": 1812.0,
+   "discount": 36.24,
+   "vat": 355.15,
+   "total": 2130.91,
+   "due": "2025-05-08",
+   "iban": "XX920000000041234567",
+   "fault": "duplicate"
+  },
+  "invoice_047.pdf": {
+   "number": "DL2506-012",
+   "supplier": "Dorn Logistics",
+   "contract": "DL-0932",
+   "date": "2025-06-10",
+   "lines": [
+    {
+     "item": "pallet delivery",
+     "count": 4,
+     "price": 69.0,
+     "total": 276.0
+    },
+    {
+     "item": "express delivery",
+     "count": 4,
+     "price": 115.0,
+     "total": 460.0
+    }
+   ],
+   "net": 736.0,
+   "discount": 22.08,
+   "vat": 142.78,
+   "total": 856.7,
+   "due": "2025-07-01",
+   "iban": "XX220000000043703701",
+   "fault": "duplicate"
+  },
+  "invoice_048.pdf": {
+   "number": "FT2508-022",
+   "supplier": "Fennick Timber",
+   "contract": "FT-2750",
+   "date": "2025-08-07",
+   "lines": [
+    {
+     "item": "oak board",
+     "count": 10,
+     "price": 72.0,
+     "total": 720.0
+    },
+    {
+     "item": "pine board",
+     "count": 40,
+     "price": 27.5,
+     "total": 1100.0
+    }
+   ],
+   "net": 1820.0,
+   "discount": 109.2,
+   "vat": 342.16,
+   "total": 2052.96,
+   "due": "2025-09-21",
+   "iban": "XX490000000046172835",
+   "fault": "duplicate"
+  }
+ }
+}
