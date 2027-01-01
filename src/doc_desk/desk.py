@@ -140,7 +140,7 @@ def build(model: BaseChatModel, ledger: Ledger, ask_person: bool = False, saver=
         form = paper.model_dump() | {"values": kept}
         open_ = [why for key, why in refused.items() if key not in proved]
         told = {why.split(" ")[0].strip(":") for why in open_}
-        gaps = [g for g in missing(state["kind"], Paper(**form)) if g.split(":")[0] not in told]
+        gaps = [g for g in missing(state["kind"], Paper(**form), state["text"]) if g.split(":")[0] not in told]
         return {"form": form, "kept": kept, "problems": problems + open_ + gaps, "path": ["check"]}
 
     def file_it(state: State) -> dict:
@@ -182,6 +182,8 @@ def build(model: BaseChatModel, ledger: Ledger, ask_person: bool = False, saver=
         return {"status": "other", "path": ["other"]}
 
     def after_check(state: State) -> str:
+        if state["kind"] == "offer":
+            return "file"  # it binds nobody, so nobody has to correct its form
         if state["problems"]:
             if state["tries"] < config.MAX_TRIES:
                 return "fill"

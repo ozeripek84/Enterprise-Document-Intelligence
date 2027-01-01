@@ -178,6 +178,10 @@ ABOUT = {  # a quote about this thing has one of these words in it
 }
 
 
+UNIT = {"payment_days": "day", "notice_months": "month", "discount_percent": "percent"}
+NUMBER = r"\b[A-Z]{2,}-\d{3,}\b"  # what a contract number looks like
+
+
 def old_value(value: str, quote: str) -> bool:
     """52.00 in "55.00 EUR instead of 52.00 EUR" is the value that is not valid any more."""
     return bool(re.search(rf"(instead of|old account) {re.escape(flat(value))}", flat(quote)))
@@ -186,6 +190,9 @@ def old_value(value: str, quote: str) -> bool:
 def mend(paper: Paper, text: str) -> Paper:
     """Repairs what a small model gets wrong although the page leaves no doubt. Every repair reads the page."""
     page, days, values = flat(text), dates_in(text), []
+    told = set(re.findall(NUMBER, text))
+    if not re.search(r"\d", paper.contract) and len(told) == 1:
+        paper = paper.model_copy(update={"contract": told.pop()})  # the title of the paper landed in this box
     for v in paper.values:
         if not any(word in page for word in ABOUT.get(v.what, ("",))):
             continue  # the page never speaks about a discount, so this box is the tax or an invention
@@ -210,6 +217,8 @@ def problem_of(v: Value, text: str) -> str:
         return f"{name}: {v.value} is not in its quote"
     if not any(word in flat(v.quote) for word in ABOUT.get(v.what, ("",))):
         return f"{name}: its quote is about something else. If the document does not say it, leave the box empty"
+    if v.what in UNIT and not re.search(rf"(?<![\d.]){value:g}[\s-]+{UNIT[v.what]}", flat(v.quote)):
+        return f"{name}: in the quote {value:g} is not a number of {UNIT[v.what]}s"
     if old_value(v.value.split()[0], v.quote):
         return f"{name}: {v.value} is the old value. Write the new one"
     if v.what == "iban" and value.lower() not in page.replace(" ", ""):
@@ -218,6 +227,10 @@ def problem_of(v: Value, text: str) -> str:
         return f"{name}: {value} is not a date in the document. If nobody ended the contract, leave it empty"
     if v.what == "price" and (not v.item.strip() or flat(v.item) not in page):
         return f"price: the article '{v.item}' is not in the document"
+    if v.what == "price":  # the article stands next to its price, with no other number between them
+        item, near = re.escape(flat(v.item)), re.escape(f"{value:,.2f}")
+        if not re.search(rf"{item}\D*{near}|{near}\D*{item}", flat(v.quote)):
+            return f"price: the quote does not say that {v.item} costs {value:.2f} EUR"
     if v.valid_from not in days:
         return f"{name}: valid_from {v.valid_from} is not a date in the document"
     return ""
@@ -237,13 +250,20 @@ def check_head(paper: Paper, text: str) -> list[str]:
     return problems
 
 
-def missing(kind: str, paper: Paper) -> list[str]:
-    """A contract settles at least these four things, and every other paper changes at least one."""
+def missing(kind: str, paper: Paper, text: str) -> list[str]:
+    """What the page must still say: a contract settles at least four things, every other paper changes one."""
     there = {v.what for v in paper.values}
     if kind == "contract":
-        needed = ("price", "payment_days", "notice_months", "iban")
-        return [f"{what}: the box is empty, but a contract says it" for what in needed if what not in there]
-    return [] if there else ["no value was filled in"]
+        needed = ["price", "payment_days", "notice_months", "iban"]
+        needed += ["discount_percent"] if re.search("discount|rebate", flat(text)) else []
+        gaps = [f"{what}: the box is empty, but the contract says it" for what in needed if what not in there]
+        filled = {as_value("price", v.value) for v in paper.values if v.what == "price"}
+        sums = {float(n.replace(",", "")) for n in re.findall(r"(\d[\d,]*(?:\.\d+)?) EUR", text)}
+        return gaps + [f"price: {n:.2f} EUR stands in the contract, but not in the form" for n in sorted(sums - filled)]
+    needed = {"termination": ("end_date", "the last day"), "bank letter": ("iban", "the new account")}
+    if kind in needed and needed[kind][0] not in there:
+        return [f"{needed[kind][0]}: the box is empty, but this paper says {needed[kind][1]}"]
+    return [] if there else ["no value was filled in, but this paper changes at least one. Which box is it about?"]
 
 
 def check_invoice(bill: Invoice, text: str) -> list[str]:
@@ -262,7 +282,11 @@ def check_invoice(bill: Invoice, text: str) -> list[str]:
     for name in ("net", "discount", "vat", "total"):
         value = getattr(bill, name)
         if value not in numbers and not (name == "discount" and value == 0 and "discount" not in page):
-            problems.append(f"{name}: {value} is not in the document")
+            rate = name == "vat" and re.search(rf"\b{value:g}(\.0+)?\s*(%|percent)", text)
+            hint = (
+                f"{value:g} percent is the rate. Write the amount in EUR" if rate else f"{value} is not in the document"
+            )
+            problems.append(f"{name}: {hint}")
     if not bill.lines:
         problems.append("there are no lines")
     for line in bill.lines:

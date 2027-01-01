@@ -56,7 +56,7 @@ def desk(llm, papers: list[str], bills: list[str], questions: list[tuple]) -> di
             "file": file, "kind": want["kind"], "kind_read": got["kind"], "status": got["status"], "tries": got["tries"],
             "problems": got["problems"], "form": got["form"], **score, "tokens": got["tokens"],
             "seconds": round(time.perf_counter() - started, 1)})  # fmt: skip
-        if got["status"].startswith("filed") or got["status"] == "not binding":
+        if got["form"] and (got["status"].startswith("filed") or got["status"] == "not binding"):
             form = Paper(**got["form"])
             for v in form.values:
                 v.valid_from = form.signed
