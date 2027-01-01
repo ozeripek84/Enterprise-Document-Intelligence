@@ -32,11 +32,18 @@ class Ledger:
         rows = self.suppliers.setdefault(paper.supplier, [])
         self.contracts[paper.contract.upper()] = paper.supplier
         for v in paper.values:
-            value = as_value(v.what, v.value)
-            rows.append(Entry(v.what, v.item.strip().lower(), value, v.valid_from, file, v.quote))
+            item = self.known(paper.supplier, v.item)
+            rows.append(Entry(v.what, item, as_value(v.what, v.value), v.valid_from, file, v.quote))
+
+    def known(self, supplier: str, item: str) -> str:
+        """'One unit of steel sheet' is the steel sheet of the contract, if only one article fits."""
+        item, names = item.strip().lower(), self.items(supplier)
+        fits = [n for n in names if n in item or (item and item in n)]
+        return fits[0] if item not in names and len(fits) == 1 else item
 
     def history(self, supplier: str, what: str, item: str = "") -> list[Entry]:
-        rows = [e for e in self.suppliers.get(supplier, []) if e.what == what and e.item == item.strip().lower()]
+        item = self.known(supplier, item)
+        rows = [e for e in self.suppliers.get(supplier, []) if e.what == what and e.item == item]
         return sorted(rows, key=lambda e: e.valid_from)
 
     def at(self, supplier: str, what: str, item: str, day: str) -> Entry | None:

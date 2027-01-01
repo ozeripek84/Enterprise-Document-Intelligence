@@ -43,8 +43,14 @@ class Box(BaseModel):
     quote: str = Field(description="the sentence or line it stands in, copied exactly. Empty if there is no value")
 
 
+def article(text: str) -> str:
+    """Only the name: '12 x drill set at 139.00 EUR' and 'Drill set, 12 units, 139.00 EUR each' are both a drill set."""
+    text = re.sub(r"^\s*(?:\d+|one|an?)\s*(?:x|×|units? of|pieces? of)\s+", "", text, flags=re.I)
+    return re.split(r",|\s+at\s+\d", text)[0].strip()
+
+
 class Price(Box):
-    item: str = Field(description="the name of the article, without its price")
+    item: Annotated[str, AfterValidator(article)] = Field(description="the name of the article, without its price")
 
 
 class PaperForm(BaseModel):
@@ -103,12 +109,6 @@ class Paper(BaseModel):
     contract: str
     signed: Day
     values: list[Value]
-
-
-def article(text: str) -> str:
-    """Only the name: '12 x drill set at 139.00 EUR' and 'Drill set, 12 units, 139.00 EUR each' are both a drill set."""
-    text = re.sub(r"^\s*\d+\s*(?:x|×|units? of)\s+", "", text, flags=re.I)
-    return re.split(r",|\s+at\s+\d", text)[0].strip()
 
 
 class Line(BaseModel):

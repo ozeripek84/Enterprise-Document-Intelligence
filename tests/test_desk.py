@@ -211,7 +211,7 @@ def test_code_rewrites_what_a_model_likes_to_write_differently():
 def test_an_article_is_only_its_name_and_an_empty_entry_is_dropped():
     from doc_desk.forms import article
 
-    for text in ("12 x drill set at 139.00 EUR", "drill set, 12 units, 139.00 EUR each", "drill set"):
+    for text in ("12 x drill set at 139.00 EUR", "drill set, 12 units, 139.00 EUR each", "one unit of drill set"):
         assert article(text) == "drill set"
     file = "JC-0078_2024-01-20_contract.pdf"
     form = form_of(file)
@@ -305,3 +305,9 @@ def test_a_rate_is_not_an_amount():
     for file in ("invoice_020.pdf", "invoice_001.pdf"):  # the second one is dated 20 March
         out, _ = work([file], Reader({file: [{"vat": 20.0}]}))
         assert out[file]["tries"] == 2 and not out[file]["problems"]
+
+
+def test_a_longer_name_means_the_article_of_the_contract():
+    ledger = work(["BS-2204_2024-01-15_contract.pdf"])[1]
+    assert ledger.at("Bergholt Steel", "price", "the new steel sheet", TODAY).value == 48.5
+    assert ledger.at("Bergholt Steel", "price", "steel", TODAY) is None  # two articles fit, so it is not clear
