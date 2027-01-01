@@ -128,7 +128,7 @@ def test_a_misread_form_goes_back_with_the_reason():
     wrong = form_of(file)["values"][0]
     for change in (
         {"value": "53.00"},
-        {"valid_from": "2025-04-11"},
+        {"valid_from": "2025-04-11", "quote": "costs 52.00 EUR instead of 48.50 EUR"},
         {"quote": "steel sheet costs 99.00 EUR"},
         {"item": "gold"},
     ):
@@ -252,14 +252,46 @@ def test_a_wrong_tick_is_corrected_by_the_models_own_words(full):
     assert ask("How much is a saw blade?", full[1], Ticks(), TODAY)["value"] == 17.6
 
 
-def test_a_value_needs_a_quote_about_the_same_thing():
-    file = "JC-0078_2024-01-20_contract.pdf"
+TAX = {"what": "discount_percent", "item": "", "value": "20", "quote": "Value added tax of 20 percent is added."}
+
+
+def test_the_tax_is_never_filed_as_a_discount():
+    for file, tries in (("JC-0078_2024-01-20_contract.pdf", 1), ("BS-2204_2024-01-15_contract.pdf", 2)):
+        form = form_of(file)  # the page of the first one never speaks about a discount, so no second look is needed
+        rest = [v for v in form["values"] if v["what"] != "discount_percent"]
+        out, _ = work([file], Reader({file: [{"values": [*rest, TAX | {"valid_from": form["signed"]}]}]}))
+        assert out[file]["tries"] == tries and out[file]["status"] == "filed"
+        found = [float(v["value"]) for v in out[file]["form"]["values"] if v["what"] == "discount_percent"]
+        assert found == ([] if tries == 1 else [2.0])
+
+
+def test_what_is_proved_is_kept_and_the_rest_waits_for_a_person():
+    file, bill = "BS-2204_2024-01-15_contract.pdf", "invoice_001.pdf"
     form = form_of(file)
-    tax = {"what": "discount_percent", "item": "", "value": "20", "valid_from": "2024-01-20",
-           "quote": "Value added tax of 20 percent is added."}  # fmt: skip
-    out, _ = work([file], Reader({file: [{"values": [*form["values"], tax]}]}))
-    assert out[file]["tries"] == 2 and out[file]["status"] == "filed"
-    assert not any(v["what"] == "discount_percent" for v in out[file]["form"]["values"])
+    days = [v for v in form["values"] if v["what"] == "payment_days"]
+    rest = [v for v in form["values"] if v["what"] != "payment_days"]
+    out, _ = work([file], Reader({file: [{"values": rest}, {"values": days}]}))  # each form brings a part
+    assert out[file]["status"] == "filed" and len(out[file]["form"]["values"]) == len(form["values"])
+
+    out, ledger = work([file, bill], Reader({file: [{"values": rest}, {"values": rest}]}))
+    assert out[file]["status"] == "filed in part" and out[file]["problems"]
+    assert ledger.at("Bergholt Steel", "price", "steel sheet", "2025-01-01").value == 48.5
+    assert out[bill]["faults"] == [] and out[bill]["status"] == "held" and out[bill]["waiting"] == file
+
+
+def test_an_unreadable_letter_stops_the_invoices_of_its_supplier():
+    contract, letter, bill = "BS-2204_2024-01-15_contract.pdf", "BS-2204_2025-02-10_amendment.pdf", "invoice_001.pdf"
+    bad = {"contract": "BS-9999"}
+    out, _ = work([contract, letter, bill], Reader({letter: [dict(bad), dict(bad)]}))
+    assert out[letter]["status"] == "needs a person" and out[bill]["status"] == "held"
+
+
+def test_a_contract_without_a_notice_period_is_not_finished():
+    file = "GT-0615_2024-02-20_contract.pdf"
+    rest = [v for v in form_of(file)["values"] if v["what"] != "notice_months"]
+    reader = Reader({file: [{"values": rest}]})
+    out, _ = work([file], reader)
+    assert out[file]["tries"] == 2 and "notice_months: the box is empty" in reader.seen[-1]
 
 
 def test_the_old_value_is_not_the_new_one():

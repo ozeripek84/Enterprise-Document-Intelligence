@@ -56,6 +56,13 @@ UNIT = {
     "iban": "account {}",
     "end_date": "ends on {}",
 }
+SAYS = {  # words of a question that leave no doubt
+    "payment_days": r"time to pay|days to pay|payment term|pay (an|the|its|their) invoice",
+    "notice_months": r"notice",
+    "discount_percent": r"discount|rebate",
+    "iban": r"bank account|account number|iban",
+    "price": r"how much (is|are|was|were|does|do|did)|price|cost",
+}
 SECRET = {"iban": {"finance"}}  # who may see what; everybody else gets a refusal before anything is looked up
 
 
@@ -75,6 +82,8 @@ def ask(question: str, ledger: Ledger, model: BaseChatModel, today: str, role: s
     }
     if want and (named := want.wish.strip().lower().replace(" ", "_")) in UNIT:
         want.what = named  # its own words name a box of the list, and sometimes it ticks another one
+    elif want and want.what == "something else":
+        want.what = next((what for what, words in SAYS.items() if re.search(words, question, re.I)), want.what)
     supplier = next((s for s in ledger.suppliers if want and s.lower() == want.supplier.strip().lower()), None)
     if not supplier or want.what not in UNIT:
         return result | {"answer": "I cannot find that in the contracts."}

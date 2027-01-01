@@ -24,6 +24,7 @@ class Ledger:
     suppliers: dict[str, list[Entry]] = field(default_factory=dict)
     contracts: dict[str, str] = field(default_factory=dict)  # contract number -> supplier
     bills: dict[str, str] = field(default_factory=dict)  # invoice number -> file
+    open: dict[str, str] = field(default_factory=dict)  # supplier -> a paper that a person has to finish
 
     def add(self, kind: str, paper: Paper, file: str) -> None:
         if kind not in BINDING:

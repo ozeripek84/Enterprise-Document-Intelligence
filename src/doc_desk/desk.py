@@ -18,7 +18,18 @@ from pydantic import BaseModel
 from pypdf import PdfReader
 
 from doc_desk import config
-from doc_desk.forms import Invoice, Kind, Paper, PaperForm, check_invoice, check_paper
+from doc_desk.forms import (
+    Invoice,
+    Kind,
+    Paper,
+    PaperForm,
+    check_head,
+    check_invoice,
+    flat,
+    mend,
+    missing,
+    problem_of,
+)
 from doc_desk.ledger import BINDING, Ledger, audit
 
 
@@ -31,10 +42,12 @@ class State(TypedDict, total=False):
     text: str
     kind: str
     form: dict
+    kept: list[dict]  # the values that the page has proved so far
     problems: list[str]
     tries: int
     faults: list[dict]
-    status: str  # filed | not binding | payable | held | rejected | needs a person | other
+    waiting: str  # a paper of this supplier that a person has to finish first
+    status: str  # filed | filed in part | not binding | payable | held | rejected | needs a person | other
     tokens: Annotated[int, operator.add]
     path: Annotated[list[str], operator.add]
 
@@ -82,7 +95,7 @@ def build(model: BaseChatModel, ledger: Ledger, ask_person: bool = False, saver=
 
     def read(state: State) -> dict:
         text = state.get("text") or read_pdf(config.ARCHIVE / state["file"])
-        return {"text": text, "tries": 0, "problems": [], "faults": [], "path": ["read"]}
+        return {"text": text, "tries": 0, "problems": [], "kept": [], "faults": [], "waiting": "", "path": ["read"]}
 
     def sort(state: State) -> dict:
         found, used = call(Sorted, SORT, state["text"])
@@ -109,8 +122,26 @@ def build(model: BaseChatModel, ledger: Ledger, ask_person: bool = False, saver=
         elif state["kind"] == "invoice":
             problems = check_invoice(Invoice(**state["form"]), state["text"])
         else:
-            problems = check_paper(Paper(**state["form"]), state["text"])
+            return check_paper(state)
         return {"problems": problems, "path": ["check"]}
+
+    def check_paper(state: State) -> dict:
+        """Keeps every value that the page proves. A second form only has to bring what is still open."""
+        paper = mend(Paper(**state["form"]), state["text"])
+        problems, proved = check_head(paper, state["text"]), {(v["what"], v["item"].lower()): v for v in state["kept"]}
+        refused = {}
+        for v in paper.values:
+            key = (v.what, v.item.lower())
+            if why := problem_of(v, state["text"]):
+                refused[key] = why
+            else:
+                proved[key] = v.model_dump()
+        kept = list(proved.values())
+        form = paper.model_dump() | {"values": kept}
+        open_ = [why for key, why in refused.items() if key not in proved]
+        told = {why.split(" ")[0].strip(":") for why in open_}
+        gaps = [g for g in missing(state["kind"], Paper(**form)) if g.split(":")[0] not in told]
+        return {"form": form, "kept": kept, "problems": problems + open_ + gaps, "path": ["check"]}
 
     def file_it(state: State) -> dict:
         """A new value changes what will be paid from now on, so a person confirms it."""
@@ -119,20 +150,32 @@ def build(model: BaseChatModel, ledger: Ledger, ask_person: bool = False, saver=
         if ask_person and interrupt({"new values": state["form"]["values"], "file": state["file"]}) is not True:
             return {"status": "rejected", "path": ["file"]}
         ledger.add(state["kind"], Paper(**state["form"]), state["file"])
-        return {"status": "filed", "path": ["file"]}
+        if state["problems"]:
+            ledger.open.setdefault(state["form"]["supplier"].lower(), state["file"])
+        return {"status": "filed in part" if state["problems"] else "filed", "path": ["file"]}
 
     def audit_it(state: State) -> dict:
         bill = Invoice(**state["form"])
         faults = audit(bill, state["file"], ledger)
         ledger.bills.setdefault(bill.number, state["file"])
-        return {"faults": faults, "status": "held" if faults else "payable", "path": ["audit"]}
+        waiting = ledger.open.get(bill.supplier.lower(), "")
+        status = "held" if faults or waiting else "payable"
+        return {"faults": faults, "waiting": waiting, "status": status, "path": ["audit"]}
 
     def release(state: State) -> dict:
         """A held invoice is paid only if a person says so."""
-        yes = ask_person and interrupt({"held": state["file"], "because": [f["text"] for f in state["faults"]]})
+        because = [f["text"] for f in state["faults"]]
+        if state["waiting"]:
+            because.append(f"{state['waiting']} is not finished, a person has to look at it first.")
+        yes = ask_person and interrupt({"held": state["file"], "because": because})
         return {"status": "payable" if yes is True else "held", "path": ["release"]}
 
     def person(state: State) -> dict:
+        """Nobody knows what this paper changes, so the invoices of a supplier that it names have to wait."""
+        if state["kind"] != "invoice":
+            for supplier in ledger.suppliers:
+                if flat(supplier) in flat(state["text"]):
+                    ledger.open.setdefault(supplier.lower(), state["file"])
         return {"status": "needs a person", "path": ["person"]}
 
     def other(state: State) -> dict:
@@ -140,7 +183,12 @@ def build(model: BaseChatModel, ledger: Ledger, ask_person: bool = False, saver=
 
     def after_check(state: State) -> str:
         if state["problems"]:
-            return "fill" if state["tries"] < config.MAX_TRIES else "person"
+            if state["tries"] < config.MAX_TRIES:
+                return "fill"
+            in_part = (
+                state["kind"] in BINDING and state["kept"] and not check_head(Paper(**state["form"]), state["text"])
+            )
+            return "file" if in_part else "person"
         return "audit" if state["kind"] == "invoice" else "file"
 
     g = StateGraph(State)
@@ -152,7 +200,7 @@ def build(model: BaseChatModel, ledger: Ledger, ask_person: bool = False, saver=
     g.add_conditional_edges("sort", lambda s: "other" if s["kind"] == "other" else "fill", ["other", "fill"])
     g.add_edge("fill", "check")
     g.add_conditional_edges("check", after_check, ["fill", "person", "audit", "file"])
-    g.add_conditional_edges("audit", lambda s: "release" if s["faults"] else END, ["release", END])
+    g.add_conditional_edges("audit", lambda s: "release" if s["status"] == "held" else END, ["release", END])
     for last in ("file", "release", "person", "other"):
         g.add_edge(last, END)
     return g.compile(checkpointer=saver)

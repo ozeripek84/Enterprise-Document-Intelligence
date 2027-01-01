@@ -16,8 +16,10 @@ MONTHS = [date(2000, m, 1).strftime("%B") for m in range(1, 13)]
 
 
 def iso(text: str) -> str:
-    """15 January 2024 and January 15, 2024 become 2024-01-15. Anything else stays as it is."""
+    """15 January 2024, January 15, 2024 and 15-01-2024 become 2024-01-15. Anything else stays as it is."""
     names = "|".join(MONTHS)
+    if m := re.fullmatch(r"(\d{1,2})[-./](\d{1,2})[-./](\d{4})", text.strip()):
+        return f"{m[3]}-{int(m[2]):02d}-{int(m[1]):02d}"
     if m := re.fullmatch(rf"(\d{{1,2}})\.? ({names}),? (\d{{4}})", text.strip(), re.I):
         d, month, y = m.groups()
     elif m := re.fullmatch(rf"({names}) (\d{{1,2}}),? (\d{{4}})", text.strip(), re.I):
@@ -52,16 +54,26 @@ class PaperForm(BaseModel):
     contract: str = Field(description="contract number, for example AB-1234")
     signed: Day = Field(description="day of signature, or the date of the letter, as YYYY-MM-DD")
     prices: list[Price] = Field(description="one entry for each article whose price is set here")
-    payment_days: Box = Field(description="how many days the buyer has to pay an invoice, for example 30")
-    notice_months: Box = Field(description="the notice period in months, for example 3")
-    discount_percent: Box = Field(description="the discount in percent, for example 2. The tax is no discount")
-    iban: Box = Field(description="the bank account to which the buyer pays")
-    end_date: Box = Field(description="the last day of a contract that was ended, as YYYY-MM-DD")
+    payment_days: Box | None = Field(
+        description="how many days the buyer has to pay an invoice, for example 30. null if it is not said"
+    )
+    notice_months: Box | None = Field(
+        description="the notice period in months, for example 3. null if the document does not say it"
+    )
+    discount_percent: Box | None = Field(
+        description="the discount in percent, for example 2. The tax is no discount. null if it is not said"
+    )
+    iban: Box | None = Field(
+        description="the bank account to which the buyer pays. null if the document does not say it"
+    )
+    end_date: Box | None = Field(
+        description="the last day of a contract that was ended, as YYYY-MM-DD. null if the document does not say it"
+    )
 
     def paper(self) -> "Paper":
         """The same as a list of values, without the empty boxes."""
         rows = [("price", p.item, p) for p in self.prices]
-        rows += [(w, "", getattr(self, w)) for w in get_args(What) if w != "price"]
+        rows += [(w, "", box) for w in get_args(What) if w != "price" and (box := getattr(self, w))]
         values = [
             Value(what=what, item=item, value=box.value, valid_from=box.valid_from, quote=box.quote)
             for what, item, box in rows
@@ -171,42 +183,67 @@ def old_value(value: str, quote: str) -> bool:
     return bool(re.search(rf"(instead of|old account) {re.escape(flat(value))}", flat(quote)))
 
 
-def check_paper(paper: Paper, text: str) -> list[str]:
-    """Every box must stand on the page. A model that reads badly is caught here, not at the bank."""
-    page, days, problems = flat(text), dates_in(text), []
+def mend(paper: Paper, text: str) -> Paper:
+    """Repairs what a small model gets wrong although the page leaves no doubt. Every repair reads the page."""
+    page, days, values = flat(text), dates_in(text), []
+    for v in paper.values:
+        if not any(word in page for word in ABOUT.get(v.what, ("",))):
+            continue  # the page never speaks about a discount, so this box is the tax or an invention
+        if v.what == "end_date" and v.value not in dates_in(v.quote):
+            continue  # a contract ends on a day that is written down
+        if v.valid_from not in days:
+            told = dates_in(v.quote) or days  # the date in its own sentence, or the only one of the whole page
+            v.valid_from = next(iter(told)) if len(told) == 1 else v.valid_from
+        values.append(v)
+    return paper.model_copy(update={"values": values})
+
+
+def problem_of(v: Value, text: str) -> str:
+    """Why a value cannot be filed, or an empty text."""
+    page, days = flat(text), dates_in(text)
+    name, value = f"{v.what} {v.item}".strip(), as_value(v.what, v.value)
+    if value is None:
+        return f"{name}: '{v.value}' is not a value"
+    if len(flat(v.quote)) < 6 or flat(v.quote) not in page:
+        return f"{name}: the quote is not in the document"
+    if isinstance(value, float) and value not in numbers_in(v.quote):
+        return f"{name}: {v.value} is not in its quote"
+    if not any(word in flat(v.quote) for word in ABOUT.get(v.what, ("",))):
+        return f"{name}: its quote is about something else. If the document does not say it, leave the box empty"
+    if old_value(v.value.split()[0], v.quote):
+        return f"{name}: {v.value} is the old value. Write the new one"
+    if v.what == "iban" and value.lower() not in page.replace(" ", ""):
+        return f"{name}: the account is not in the document"
+    if v.what == "end_date" and value not in days:
+        return f"{name}: {value} is not a date in the document. If nobody ended the contract, leave it empty"
+    if v.what == "price" and (not v.item.strip() or flat(v.item) not in page):
+        return f"price: the article '{v.item}' is not in the document"
+    if v.valid_from not in days:
+        return f"{name}: valid_from {v.valid_from} is not a date in the document"
+    return ""
+
+
+def check_head(paper: Paper, text: str) -> list[str]:
+    """Without the right supplier, contract number and date nothing can be filed."""
+    page, problems = flat(text), []
     if flat(paper.supplier) not in page or not paper.supplier.strip():
         problems.append(f"supplier '{paper.supplier}' is not in the document")
     elif flat(paper.supplier) == flat(config.US):
         problems.append(f"supplier: {config.US} is the buyer. The supplier is the other company")
     if flat(paper.contract) not in page or not re.search(r"\d", paper.contract):
         problems.append(f"contract number '{paper.contract}' is not in the document")
-    if paper.signed not in days:
+    if paper.signed not in dates_in(text):
         problems.append(f"signed: {paper.signed} is not a date in the document")
-    for v in paper.values:
-        name, value = f"{v.what} {v.item}".strip(), as_value(v.what, v.value)
-        if value is None:
-            problems.append(f"{name}: '{v.value}' is not a value")
-        elif len(flat(v.quote)) < 6 or flat(v.quote) not in page:
-            problems.append(f"{name}: the quote is not in the document")
-        elif isinstance(value, float) and value not in numbers_in(v.quote):
-            problems.append(f"{name}: {v.value} is not in its quote")
-        elif not any(word in flat(v.quote) for word in ABOUT.get(v.what, ("",))):
-            problems.append(
-                f"{name}: its quote is about something else. If the document does not say it, leave the box empty"
-            )
-        elif old_value(v.value.split()[0], v.quote):
-            problems.append(f"{name}: {v.value} is the old value. Write the new one")
-        elif v.what == "iban" and value.lower() not in page.replace(" ", ""):
-            problems.append(f"{name}: the account is not in the document")
-        elif v.what == "end_date" and value not in days:
-            problems.append(
-                f"{name}: {value} is not a date in the document. If nobody ended the contract, leave it empty"
-            )
-        elif v.what == "price" and (not v.item.strip() or flat(v.item) not in page):
-            problems.append(f"price: the article '{v.item}' is not in the document")
-        if v.valid_from not in days:
-            problems.append(f"{name}: valid_from {v.valid_from} is not a date in the document")
     return problems
+
+
+def missing(kind: str, paper: Paper) -> list[str]:
+    """A contract settles at least these four things, and every other paper changes at least one."""
+    there = {v.what for v in paper.values}
+    if kind == "contract":
+        needed = ("price", "payment_days", "notice_months", "iban")
+        return [f"{what}: the box is empty, but a contract says it" for what in needed if what not in there]
+    return [] if there else ["no value was filled in"]
 
 
 def check_invoice(bill: Invoice, text: str) -> list[str]:
