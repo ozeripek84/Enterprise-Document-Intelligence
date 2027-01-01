@@ -1,0 +1,706 @@
+{
+ "system": "one_prompt",
+ "model": "qwen3.5:4b",
+ "seed": 0,
+ "temperature": 0,
+ "papers": [],
+ "invoices": [
+  {
+   "file": "invoice_101.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The invoice date (5 March 2025) is before the effective date of the supplement regarding the lamp cable price change (1 April 2025). Therefore, the agreed price for the lamp cable remains 3.80 EUR as per the original contract. The invoice correctly uses 3.80 EUR, so there is no discrepancy in the price.",
+   "tokens": 969,
+   "seconds": 32.1
+  },
+  {
+   "file": "invoice_102.pdf",
+   "fault": "price",
+   "status": "held",
+   "faults": [
+    "price"
+   ],
+   "reason": "The invoice date (19 March 2025) is before the effective date of the supplement (1 April 2025). Therefore, the price for the ceiling lamp should be 54.00 EUR as per the original contract, not 57.50 EUR.",
+   "tokens": 972,
+   "seconds": 28.3
+  },
+  {
+   "file": "invoice_103.pdf",
+   "fault": "",
+   "status": "held",
+   "faults": [
+    "discount",
+    "price"
+   ],
+   "reason": "The invoice date (6 May 2025) is before the agreed start date for the new price and discount (1 April 2025). The contract states the price of a ceiling lamp was 54.00 EUR until then, but the invoice uses 57.50 EUR. Additionally, the discount applied is 4%, whereas the contract stipulates a 3% discount for this period.",
+   "tokens": 1020,
+   "seconds": 31.1
+  },
+  {
+   "file": "invoice_104.pdf",
+   "fault": "discount",
+   "status": "payable",
+   "faults": [],
+   "reason": "The invoice date is 12 June 2025. The contract change regarding the lamp cable price (from 3.80 EUR to 4.40 EUR) was proposed on 18 August 2025, which is in the future relative to the invoice date. Therefore, the agreed price of 3.80 EUR is correct for this invoice.",
+   "tokens": 992,
+   "seconds": 29.3
+  },
+  {
+   "file": "invoice_105.pdf",
+   "fault": "price",
+   "status": "payable",
+   "faults": [],
+   "reason": "The invoice date (21 October 2025) is after the contract end date mentioned in the papers? No, the contract has no fixed end. However, checking the price for lamp cable: The supplement dated 27 January 2025 states the price changes to 4.40 EUR starting from 1 April 2025. The invoice is dated 21 October 2025, which is after 1 April 2025, so the price of 4.40 EUR is correct according to the supplement. Checking the discount: The supplement states the discount rises to 4 percent on 1 April 2025. The invoice applies a 4 percent discount, which is correct. Checking the bank account: The invoice uses XX880000000053345671, which matches Article 3 of the main contract. Checking the sum calculation: Net amount = (6 * 57.50) + (15 * 4.40) = 345 + 66 = 411 EUR. Discount = 4% of 411 = 16.44 EUR. Tax base = 411 - 16.44 = 394.56 EUR. Tax (20%) = 394.56 * 0.2 = 78.912 EUR (rounded to 78.91 in invoice). Total = 394.56 + 78.91 = 473.47 EUR. The calculation seems correct based on the terms. Checking for duplicates: LL-25-105 is not in the list of received invoices (LL-25-101 to LL-25-104). Checking contract validity: The agreement is still in force as there is no fixed end date and it hasn't been terminated. Checking dates: The invoice date 21 October 2025 is after the supplement effective date (1 April 2025) and before any potential termination notice period (2 months). All terms appear consistent with the signed documents.",
+   "tokens": 1395,
+   "seconds": 59.6
+  },
+  {
+   "file": "invoice_106.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The invoice date is 20 February 2025. The contract change regarding the new bank account (Article 3) was agreed on 10 March 2025 and applies from 15 April 2025. Therefore, the bank account details on the invoice (XX170000000055691342) are correct for this date. The prices (1.45 EUR and 6.20 EUR) match the original contract terms as of February 2025 (the supplement changing the price to 6.75 EUR starts on 1 December 2025). The payment term (14 days from invoice date) results in a due date of 6 March 2025, which matches the invoice. No errors found.",
+   "tokens": 1048,
+   "seconds": 35.4
+  },
+  {
+   "file": "invoice_107.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The invoice date is 2 April 2025. The contract change regarding the new bank account (Article 6 supplement) was agreed on 10 March 2025 and applies from 15 April 2025. Therefore, on the invoice date of 2 April 2025, the old bank account details are still valid. The invoice lists the correct old account number.",
+   "tokens": 965,
+   "seconds": 29.2
+  },
+  {
+   "file": "invoice_108.pdf",
+   "fault": "",
+   "status": "held",
+   "faults": [
+    "ended"
+   ],
+   "reason": "The invoice date (8 May 2025) is after the contract end date (15 April 2025), which means the agreement had already ended on the day of the invoice.",
+   "tokens": 935,
+   "seconds": 26.3
+  },
+  {
+   "file": "invoice_109.pdf",
+   "fault": "account",
+   "status": "held",
+   "faults": [
+    "ended"
+   ],
+   "reason": "The invoice date (5 June 2025) falls after the contract end date of 10 March 2025, meaning the agreement had already ended on the day of the invoice.",
+   "tokens": 945,
+   "seconds": 26.5
+  },
+  {
+   "file": "invoice_110.pdf",
+   "fault": "price",
+   "status": "held",
+   "faults": [
+    "price"
+   ],
+   "reason": "The invoice date is 30 October 2025. The contract MP-2046 was concluded on 15 April 2025 and has no fixed end, so it is valid (no 'ended'). A change regarding the drawer insert price (from 6.20 to 6.75 EUR) was agreed on 22 September 2025 and starts from 1 December 2025. Since the invoice date (30 October) is before this effective date, the old price of 6.20 EUR should have been used. The invoice uses 6.75 EUR, which is incorrect for that period (no 'discount' issue, but a calculation error based on wrong price). The bank account XX980000000089913424 matches the new details agreed from 15 April 2025 onwards, so no 'account' issue. The due date is 13 November 2025 (14 days from invoice), which matches the contract (no 'due' issue). No duplicate number found in the list.",
+   "tokens": 1151,
+   "seconds": 42.1
+  },
+  {
+   "file": "invoice_111.pdf",
+   "fault": "",
+   "status": "held",
+   "faults": [
+    "account",
+    "due"
+   ],
+   "reason": "The invoice date is 11 December 2025. The contract change regarding the drawer insert price (6.75 EUR) was agreed on 22 September 2025 and starts from 1 December 2025. Since the invoice date is after the effective date of this change, the price used in the calculation is correct.",
+   "tokens": 1005,
+   "seconds": 30.0
+  },
+  {
+   "file": "invoice_112.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The invoice date is 13 March 2025. According to the contract (Article 2), the price for one wall tile is 0.95 EUR and for one floor tile is 1.60 EUR. The supplement dated 28 July 2025 changes these prices starting from 1 October 2025, so they do not apply to this invoice. The invoice correctly uses the old prices (0.95 * 50 = 47.50 and 1.60 * 8 = 12.80). The discount calculation is correct: 2% of 60.30 is 1.206, rounded to 1.21. The tax calculation is correct: 20% of 60.30 is 12.06, but the invoice shows 11.82. Let's re-calculate: Sum without tax is 60.30. Discount is 2% of net amount (60.30). 2% of 60.30 = 1.206 -> 1.21. Net after discount = 60.30 - 1.21 = 59.09. Tax is 20% of 59.09 = 11.818 -> 11.82. This matches the invoice. Wait, let's re-read the contract: ",
+   "tokens": 1313,
+   "seconds": 54.1
+  },
+  {
+   "file": "invoice_113.pdf",
+   "fault": "due",
+   "status": "held",
+   "faults": [
+    "due"
+   ],
+   "reason": "The invoice date (24 April 2025) falls within the period covered by the first supplement (from 1 May 2025), which changes the payment terms to 30 days. The original contract stipulated 45 days, but the supplement overrides this for invoices dated from 1 May 2025 onwards. Therefore, the agreed due date is 30 days after the invoice date (24 April + 30 days = 18 May), not 30 May as stated on the invoice.",
+   "tokens": 1027,
+   "seconds": 32.0
+  },
+  {
+   "file": "invoice_114.pdf",
+   "fault": "",
+   "status": "held",
+   "faults": [
+    "due"
+   ],
+   "reason": "The invoice date (18 June 2025) falls within the period covered by the supplement dated 17 February 2025, which states that invoices from 1 May 2025 onwards are payable within 30 days. The contract originally specified 45 days. Therefore, the payment deadline is shorter than agreed.",
+   "tokens": 1003,
+   "seconds": 29.6
+  },
+  {
+   "file": "invoice_115.pdf",
+   "fault": "",
+   "status": "held",
+   "faults": [
+    "due"
+   ],
+   "reason": "The invoice date is 6 November 2025. The contract states the agreement has no fixed end, so it was still in force. The prices (1.10 EUR for wall tiles and 1.75 EUR for floor tiles) match the terms set by the supplement dated 28 July 2025, which applies from 1 October 2025. The discount of 2% is applied correctly as per Article 2. The payment term is calculated as 45 days from the invoice date (6 November + 45 days = 31 December), but the invoice states 'Payable until 6 December 2025'. This is shorter than the agreed 45 days. The bank account number matches Article 3. The invoice number NT-25-115 has not been received yet (only NT-25-112, NT-25-113, NT-25-114 are listed). There is no missing discount or wrong sum calculation based on the provided data.",
+   "tokens": 1167,
+   "seconds": 41.7
+  },
+  {
+   "file": "invoice_116.pdf",
+   "fault": "sum",
+   "status": "payable",
+   "faults": [],
+   "reason": "",
+   "tokens": 2523,
+   "seconds": 149.1
+  },
+  {
+   "file": "invoice_117.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The invoice date (10 April 2025) is before the contract termination date (30 September 2025), so the agreement was still in force.",
+   "tokens": 779,
+   "seconds": 21.3
+  },
+  {
+   "file": "invoice_118.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "",
+   "tokens": 2347,
+   "seconds": 143.2
+  },
+  {
+   "file": "invoice_119.pdf",
+   "fault": "ended",
+   "status": "held",
+   "faults": [
+    "ended"
+   ],
+   "reason": "The contract was terminated on 30 September 2025, but the invoice date is 7 October 2025, meaning the agreement had already ended.",
+   "tokens": 806,
+   "seconds": 22.1
+  },
+  {
+   "file": "invoice_120.pdf",
+   "fault": "",
+   "status": "held",
+   "faults": [
+    "price"
+   ],
+   "reason": "The invoice date (22 July 2025) is before the effective date of the price change supplement (1 September 2025). Therefore, the agreed price for a lift motor was 96.00 EUR, but the invoice lists it as 92.00 EUR.",
+   "tokens": 974,
+   "seconds": 28.5
+  },
+  {
+   "file": "invoice_121.pdf",
+   "fault": "",
+   "status": "held",
+   "faults": [
+    "price"
+   ],
+   "reason": "The invoice date (16 September 2025) is before the effective date of the price change supplement (1 September 2025). Therefore, the prices used on the invoice (92.00 EUR for lift motors) are incorrect; they should have been 96.00 EUR as per the original contract.",
+   "tokens": 1001,
+   "seconds": 29.6
+  },
+  {
+   "file": "invoice_122.pdf",
+   "fault": "price",
+   "status": "held",
+   "faults": [
+    "price"
+   ],
+   "reason": "The invoice date (25 September 2025) falls before the effective date of the supplement changing the lift motor price to 92.00 EUR (1 September 2025). Therefore, the agreed price for the lift motor should have been 96.00 EUR, but the invoice lists it as 92.00 EUR.",
+   "tokens": 1009,
+   "seconds": 30.0
+  },
+  {
+   "file": "invoice_123.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The invoice date (18 November 2025) is after the contract end date (4 March 2024), but the contract has no fixed end, so 'ended' is not an issue. The price for lift motors (92.00 EUR) matches the supplement from 1 September 2025. The discount (5%) and tax (20%) are applied correctly according to Article 2. The payment deadline (30 days from invoice date) aligns with 'Payable until 18 December 2025'. The bank account (XX300000000100283560) matches the new details agreed on 13 October 2025. The invoice number PM-25-123 is not in the list of already received invoices (PM-25-120, PM-25-121, PM-25-122). All terms are consistent with the signed documents.",
+   "tokens": 1151,
+   "seconds": 40.3
+  },
+  {
+   "file": "invoice_124.pdf",
+   "fault": "account",
+   "status": "held",
+   "faults": [
+    "account",
+    "sum"
+   ],
+   "reason": "The invoice date (27 November 2025) is after the contract end date (4 March 2024), but the contract has no fixed end, so 'ended' is not an issue. The price for lift motors (92.00 EUR) matches the supplement from 1 September 2025. The price for hinge motors (41.50 EUR) matches the original agreement. The discount calculation: Net sum is 2811.00. 5% of 2811.00 is 140.55. This matches the invoice. The tax calculation: 20% of 2811.00 is 562.20 EUR, but the invoice shows 534.09 EUR (which is 20% of 2670.45). There is a discrepancy in the VAT sum or the base amount used for tax. The bank account XX950000000062728355 matches the original contract until 1 November 2025, and the invoice date is after that, so the new account XX300000000100283560 should be used. The invoice uses the old account.",
+   "tokens": 1243,
+   "seconds": 46.7
+  },
+  {
+   "file": "invoice_125.pdf",
+   "fault": "discount",
+   "status": "held",
+   "faults": [
+    "ended"
+   ],
+   "reason": "The invoice date (4 December 2025) is after the contract end date (4 March 2024).",
+   "tokens": 973,
+   "seconds": 26.7
+  },
+  {
+   "file": "invoice_126.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The invoice date is 15 May 2025, which falls within the period where the agreed price for a granite top was 310.00 EUR (before the supplement dated 10 June 2025 took effect on 15 July 2025). The invoice correctly lists the price as 310.00 EUR, so there is no issue with the price.",
+   "tokens": 955,
+   "seconds": 28.7
+  },
+  {
+   "file": "invoice_127.pdf",
+   "fault": "price",
+   "status": "payable",
+   "faults": [],
+   "reason": "",
+   "tokens": 2455,
+   "seconds": 147.6
+  },
+  {
+   "file": "invoice_128.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "",
+   "tokens": 2462,
+   "seconds": 147.3
+  },
+  {
+   "file": "invoice_129.pdf",
+   "fault": "due",
+   "status": "held",
+   "faults": [
+    "ended"
+   ],
+   "reason": "The invoice date (28 August 2025) is after the contract end date (17 June 2024).",
+   "tokens": 930,
+   "seconds": 25.7
+  },
+  {
+   "file": "invoice_130.pdf",
+   "fault": "",
+   "status": "held",
+   "faults": [
+    "due"
+   ],
+   "reason": "The invoice date (13 May 2025) falls within the period covered by the first supplement (from 1 June 2025), which states that invoices dated from this day onwards are payable within 21 days. The agreed payment term in the original contract was 10 days. Therefore, the due date on the invoice is shorter than agreed.",
+   "tokens": 998,
+   "seconds": 29.7
+  },
+  {
+   "file": "invoice_131.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The invoice date (26 June 2025) falls after the effective date of the first supplement (1 June 2025). According to this supplement, invoices dated from 1 June 2025 onwards are payable within 21 days. The invoice states a due date of 17 July 2025, which is exactly 21 days after 26 June. Therefore, the payment term matches the agreement.",
+   "tokens": 1013,
+   "seconds": 30.8
+  },
+  {
+   "file": "invoice_132.pdf",
+   "fault": "due",
+   "status": "held",
+   "faults": [
+    "price"
+   ],
+   "reason": "The invoice date (9 July 2025) falls within the period covered by the supplement dated 3 November 2025, which states that starting 1 January 2026 the van delivery price is 51.00 EUR. The invoice uses the old price of 48.00 EUR (valid only up to 31 December 2025).",
+   "tokens": 1007,
+   "seconds": 30.5
+  },
+  {
+   "file": "invoice_133.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The invoice date is 15 January 2026. According to the contract (Article 5), there is no fixed end date, so the agreement was still active. However, the 'Supplement to agreement RF-4071' dated 3 November 2025 states that starting on 1 January 2026, the price of one van delivery is 51.00 EUR. The invoice correctly uses this new price (50 * 51.00 = 2550.00). The return trip price remains 22.00 EUR (no change mentioned for this in the supplement). The discount of 4% is applied as agreed. The payment term changed to 21 days from 1 June 2025 onwards; since the invoice is dated Jan 2026, the due date should be 21 days later (approx. late Feb/early March), but the invoice states 'Payable until 5 February 2026'. Wait, let's re-calculate: 15 Jan + 21 days = approx 5-6 Feb. So the due date calculation seems correct based on the supplement. The bank account matches Article 3 and the supplements. The contract is still valid (no fixed end). No duplicate found in the list. Prices are updated correctly per the latest signed supplement. Tax is calculated correctly on the net amount after discount.",
+   "tokens": 1242,
+   "seconds": 47.3
+  },
+  {
+   "file": "invoice_134.pdf",
+   "fault": "price",
+   "status": "held",
+   "faults": [
+    "price"
+   ],
+   "reason": "The invoice date (16 December 2025) falls within the period covered by the supplement dated 3 November 2025, which states that starting 1 January 2026 the van delivery price is 51.00 EUR. However, the invoice calculates the van delivery as 24 * 51.00 = 1,224.00 EUR but applies this rate to a date (16 Dec 2025) before the new price takes effect on 1 Jan 2026. The contract stipulates the old price of 48.00 EUR was valid up to that point. Therefore, the price used for calculation is not the one agreed for the day of the invoice.",
+   "tokens": 1110,
+   "seconds": 37.2
+  },
+  {
+   "file": "invoice_135.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The invoice date (24 June 2025) is before the effective date of the supplement changing the metal screw box price to 8.60 EUR (1 July 2025). Therefore, the price of 8.10 EUR used for the 50 metal screw boxes is correct according to the contract at that time.",
+   "tokens": 914,
+   "seconds": 27.0
+  },
+  {
+   "file": "invoice_136.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "",
+   "tokens": 2432,
+   "seconds": 147.8
+  },
+  {
+   "file": "invoice_137.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "",
+   "tokens": 2445,
+   "seconds": 147.6
+  },
+  {
+   "file": "invoice_138.pdf",
+   "fault": "ended",
+   "status": "held",
+   "faults": [
+    "ended"
+   ],
+   "reason": "The invoice date is 10 February 2026. The contract SS-5583 was officially ended on 20 October 2025 (with a final run-out of 31 January 2026). Since the invoice date falls after the agreement had already terminated, this constitutes an 'ended' error.",
+   "tokens": 941,
+   "seconds": 27.8
+  },
+  {
+   "file": "invoice_139.pdf",
+   "fault": "duplicate",
+   "status": "held",
+   "faults": [
+    "duplicate"
+   ],
+   "reason": "The invoice date (6 May 2025) is after the contract end date (12 February 2024), but the contract has no fixed end, so 'ended' is invalid. The price for ceiling lamps (57.50 EUR) matches the supplement effective from 1 April 2025, so 'price' is invalid. The discount rate (4%) matches the supplement effective from 1 April 2025, so 'discount' is invalid. The payment term (30 days from invoice date) matches Article 3, so 'due' is invalid. The bank account number matches Article 3, so 'account' is invalid. The invoice number LL-25-103 is in the list of already received invoices, so 'duplicate' is valid. There is a valid contract (LL-7310), so 'contract' is invalid.",
+   "tokens": 1138,
+   "seconds": 39.2
+  },
+  {
+   "file": "invoice_140.pdf",
+   "fault": "duplicate",
+   "status": "held",
+   "faults": [
+    "price"
+   ],
+   "reason": "The invoice date (16 September 2025) falls within the valid period of the original contract (4 March 2024 – 1 September 2025). However, the price for a lift motor is listed as 92.00 EUR. According to the original contract, the price was 96.00 EUR until 1 September 2025. The supplement dated 30 June 2025 (effective from 1 September 2025) correctly sets the price at 92.00 EUR, but this change is not yet in force on the invoice date.",
+   "tokens": 1107,
+   "seconds": 36.0
+  }
+ ],
+ "questions": [
+  {
+   "id": "r01",
+   "question": "What does one ceiling lamp from Lindgate Lighting cost now?",
+   "want": 57.5,
+   "ok": true,
+   "answer": "One ceiling lamp costs 57.50 EUR plus 20% VAT and a 4% discount.",
+   "tokens": 644
+  },
+  {
+   "id": "r02",
+   "question": "What did one ceiling lamp from Lindgate Lighting cost on 31 March 2025?",
+   "want": 54.0,
+   "ok": true,
+   "answer": "On 31 March 2025, one ceiling lamp cost 54.00 EUR plus 20% VAT and a 3% discount.",
+   "tokens": 664
+  },
+  {
+   "id": "r03",
+   "question": "Lindgate Lighting announced a new price for the lamp cable. What is it today?",
+   "want": 3.8,
+   "ok": false,
+   "answer": "The new price for one lamp cable is 4.40 EUR.",
+   "tokens": 640
+  },
+  {
+   "id": "r04",
+   "question": "How much discount do we get from Lindgate Lighting at present?",
+   "want": 4,
+   "ok": true,
+   "answer": "You currently receive a 4 percent discount on the net amount of your invoice.",
+   "tokens": 637
+  },
+  {
+   "id": "r05",
+   "question": "How much discount did we get from Lindgate Lighting on 3 March 2025?",
+   "want": 3,
+   "ok": true,
+   "answer": "On 3 March 2025, the discount was 4 percent.",
+   "tokens": 645
+  },
+  {
+   "id": "r06",
+   "question": "Where do we send the money for Morven Plastics today?",
+   "want": "XX980000000089913424",
+   "ok": true,
+   "answer": "You should send the money to XX980000000089913424.",
+   "tokens": 642
+  },
+  {
+   "id": "r07",
+   "question": "Bank account of Morven Plastics on 1 April 2025?",
+   "want": "XX170000000055691342",
+   "ok": true,
+   "answer": "On 1 April 2025, the bank account for Morven Plastics was XX170000000055691342.",
+   "tokens": 659
+  },
+  {
+   "id": "r08",
+   "question": "What was a drawer insert from Morven Plastics in November 2025?",
+   "want": 6.2,
+   "ok": false,
+   "answer": "The price of a drawer insert from Morven Plastics in November 2025 was 6.75 EUR.",
+   "tokens": 647
+  },
+  {
+   "id": "r09",
+   "question": "Price of a drawer insert from Morven Plastics now?",
+   "want": 6.75,
+   "ok": true,
+   "answer": "The price of a drawer insert is 6.75 EUR.",
+   "tokens": 629
+  },
+  {
+   "id": "r10",
+   "question": "How many days do we have to pay Morven Plastics?",
+   "want": 14,
+   "ok": true,
+   "answer": "You have 14 days to pay from the date of the invoice.",
+   "tokens": 631
+  },
+  {
+   "id": "r11",
+   "question": "By when do we have to pay an invoice from Narwick Tiles, in days?",
+   "want": 30,
+   "ok": false,
+   "answer": "By day 45.",
+   "tokens": 651
+  },
+  {
+   "id": "r12",
+   "question": "How many days did Narwick Tiles give us to pay in April 2025?",
+   "want": 45,
+   "ok": false,
+   "answer": "Narwick Tiles gave you 30 days to pay in April 2025.",
+   "tokens": 667
+  },
+  {
+   "id": "r13",
+   "question": "What does Narwick Tiles charge for a floor tile today?",
+   "want": 1.75,
+   "ok": true,
+   "answer": "Narwick Tiles charges 1.75 EUR per floor tile today.",
+   "tokens": 656
+  },
+  {
+   "id": "r14",
+   "question": "What did a wall tile from Narwick Tiles cost in September 2025?",
+   "want": 0.95,
+   "ok": false,
+   "answer": "A wall tile from Narwick Tiles cost 1.10 EUR in September 2025.",
+   "tokens": 668
+  },
+  {
+   "id": "r15",
+   "question": "Until when did the agreement with Oakhurst Glue run?",
+   "want": "2025-09-30",
+   "ok": true,
+   "answer": "The agreement ran until 30 September 2025.",
+   "tokens": 498
+  },
+  {
+   "id": "r16",
+   "question": "How much was wood glue from Oakhurst Glue in August 2025?",
+   "want": 12.4,
+   "ok": false,
+   "answer": "NOT FOUND",
+   "tokens": 492
+  },
+  {
+   "id": "r17",
+   "question": "What is the notice period at Oakhurst Glue?",
+   "want": 1,
+   "ok": true,
+   "answer": "The notice period at Oakhurst Glue is one month.",
+   "tokens": 495
+  },
+  {
+   "id": "r18",
+   "question": "What did a lift motor from Pendle Motors cost on 30 August 2025?",
+   "want": 96.0,
+   "ok": true,
+   "answer": "On 30 August 2025, a lift motor from Pendle Motors cost 96.00 EUR plus 20 percent VAT and a 5 percent discount.",
+   "tokens": 677
+  },
+  {
+   "id": "r19",
+   "question": "And what does a lift motor from Pendle Motors cost today?",
+   "want": 92.0,
+   "ok": true,
+   "answer": "A lift motor from Pendle Motors costs 92.00 EUR plus 20 percent VAT and a 5 percent discount on the net amount.",
+   "tokens": 662
+  },
+  {
+   "id": "r20",
+   "question": "Which account did Pendle Motors use on 20 October 2025?",
+   "want": "XX950000000062728355",
+   "ok": true,
+   "answer": "Pendle Motors used the account XX950000000062728355 on 20 October 2025.",
+   "tokens": 671
+  },
+  {
+   "id": "r21",
+   "question": "Which account does Pendle Motors use today?",
+   "want": "XX300000000100283560",
+   "ok": true,
+   "answer": "Pendle Motors uses the account XX300000000100283560 today.",
+   "tokens": 653
+  },
+  {
+   "id": "r22",
+   "question": "How many percent does Pendle Motors take off our invoices?",
+   "want": 5,
+   "ok": true,
+   "answer": "Pendle Motors takes a 5 percent discount off the net amount on each invoice.",
+   "tokens": 646
+  },
+  {
+   "id": "r23",
+   "question": "What did a granite top from Quarry Stone cost in June 2025?",
+   "want": 310.0,
+   "ok": true,
+   "answer": "In June 2025, a granite top from Quarry Stone cost 310.00 EUR.",
+   "tokens": 619
+  },
+  {
+   "id": "r24",
+   "question": "What is the price of a granite top from Quarry Stone at the moment?",
+   "want": 325.0,
+   "ok": true,
+   "answer": "The price of a granite top from Quarry Stone is 325.00 EUR per unit.",
+   "tokens": 614
+  },
+  {
+   "id": "r25",
+   "question": "How long in advance do we have to give notice to Rushford Freight?",
+   "want": 3,
+   "ok": true,
+   "answer": "You must give 3 months' notice to Rushford Freight starting from 1 June 2025.",
+   "tokens": 653
+  },
+  {
+   "id": "r26",
+   "question": "What was the notice period with Rushford Freight on 12 May 2025?",
+   "want": 2,
+   "ok": true,
+   "answer": "The notice period was 2 months.",
+   "tokens": 643
+  },
+  {
+   "id": "r27",
+   "question": "How many days to pay did we have with Rushford Freight in May 2025?",
+   "want": 10,
+   "ok": true,
+   "answer": "We had 10 days to pay in May 2025.",
+   "tokens": 651
+  },
+  {
+   "id": "r28",
+   "question": "What does Rushford Freight want for a van delivery now?",
+   "want": 51.0,
+   "ok": true,
+   "answer": "Rushford Freight wants 51.00 EUR for a van delivery.",
+   "tokens": 644
+  },
+  {
+   "id": "r29",
+   "question": "When did our agreement with Selby Screws end?",
+   "want": "2026-01-31",
+   "ok": true,
+   "answer": "The agreement ended on 31 January 2026.",
+   "tokens": 595
+  },
+  {
+   "id": "r30",
+   "question": "Price of a metal screw box from Selby Screws in May 2025?",
+   "want": 8.1,
+   "ok": true,
+   "answer": "The price of a metal screw box from Selby Screws in May 2025 was 8.10 EUR.",
+   "tokens": 616
+  },
+  {
+   "id": "r31",
+   "question": "Does Quarry Stone give us a discount?",
+   "want": null,
+   "ok": false,
+   "answer": "No, the contract papers do not state that Quarry Stone gives a discount.",
+   "tokens": 601
+  },
+  {
+   "id": "r32",
+   "question": "When does the agreement with Narwick Tiles end?",
+   "want": null,
+   "ok": false,
+   "answer": "The agreement has no fixed end date and can be terminated by either party after giving six months' written notice.",
+   "tokens": 660
+  },
+  {
+   "id": "r33",
+   "question": "What does a desk lamp from Lindgate Lighting cost?",
+   "want": null,
+   "ok": true,
+   "answer": "NOT FOUND",
+   "tokens": 621
+  },
+  {
+   "id": "r34",
+   "question": "How many years of guarantee does Pendle Motors give on a hinge motor?",
+   "want": null,
+   "ok": false,
+   "answer": "Pendle Motors gives 24 months of guarantee on a hinge motor.",
+   "tokens": 647
+  },
+  {
+   "id": "r35",
+   "question": "What does Tarn Textiles charge for a curtain?",
+   "want": null,
+   "ok": true,
+   "answer": "NOT FOUND",
+   "tokens": 116
+  },
+  {
+   "id": "r36",
+   "question": "What did a marble top from Quarry Stone cost in May 2024?",
+   "want": null,
+   "ok": false,
+   "answer": "A marble top from Quarry Stone cost 455.00 EUR in May 2024.",
+   "tokens": 618
+  }
+ ]
+}

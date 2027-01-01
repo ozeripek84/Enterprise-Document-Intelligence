@@ -1,0 +1,3130 @@
+{
+ "system": "desk",
+ "model": "qwen3.5:4b",
+ "seed": 0,
+ "temperature": 0,
+ "papers": [
+  {
+   "file": "NT-8815_2024-01-08_contract.pdf",
+   "kind": "contract",
+   "kind_read": "contract",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Narwick Tiles",
+    "contract": "Agreement NT-8815",
+    "signed": "2024-01-08",
+    "values": [
+     {
+      "what": "price",
+      "item": "wall tile",
+      "value": "0.95 EUR",
+      "valid_from": "2024-01-08",
+      "quote": "For one wall tile the buyer pays 0.95 EUR."
+     },
+     {
+      "what": "price",
+      "item": "floor tile",
+      "value": "1.60 EUR",
+      "valid_from": "2024-01-08",
+      "quote": "For one floor tile the buyer pays 1.60 EUR."
+     },
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "45 days",
+      "valid_from": "2024-01-08",
+      "quote": "The buyer pays within 45 days from the date of the invoice."
+     },
+     {
+      "what": "notice_months",
+      "item": "",
+      "value": "6 months",
+      "valid_from": "2024-01-08",
+      "quote": "Each side may leave it, in writing, with 6 months of notice."
+     },
+     {
+      "what": "discount_percent",
+      "item": "",
+      "value": "2 percent",
+      "valid_from": "2024-01-08",
+      "quote": "On each invoice a discount of 2 percent is taken off the net amount."
+     },
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX430000000058037013",
+      "valid_from": "2024-01-08",
+      "quote": "The money goes to XX430000000058037013."
+     }
+    ]
+   },
+   "right": 6,
+   "wanted": 6,
+   "extra": 0,
+   "tokens": 3718,
+   "seconds": 109.6
+  },
+  {
+   "file": "LL-7310_2024-02-12_contract.pdf",
+   "kind": "contract",
+   "kind_read": "contract",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Lindgate Lighting",
+    "contract": "Agreement LL-7310",
+    "signed": "2024-02-12",
+    "values": [
+     {
+      "what": "price",
+      "item": "ceiling lamp",
+      "value": "54.00 EUR",
+      "valid_from": "2024-02-12",
+      "quote": "For one ceiling lamp the buyer pays 54.00 EUR."
+     },
+     {
+      "what": "price",
+      "item": "lamp cable",
+      "value": "3.80 EUR",
+      "valid_from": "2024-02-12",
+      "quote": "For one lamp cable the buyer pays 3.80 EUR."
+     },
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "30 days",
+      "valid_from": "2024-02-12",
+      "quote": "The buyer pays within 30 days from the date of the invoice."
+     },
+     {
+      "what": "notice_months",
+      "item": "",
+      "value": "2 months of notice",
+      "valid_from": "2024-02-12",
+      "quote": "Each side may leave it, in writing, with 2 months of notice."
+     },
+     {
+      "what": "discount_percent",
+      "item": "",
+      "value": "3 percent",
+      "valid_from": "2024-02-12",
+      "quote": "On each invoice a discount of 3 percent is taken off the net amount."
+     },
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX880000000053345671",
+      "valid_from": "2024-02-12",
+      "quote": "The money goes to XX880000000053345671."
+     }
+    ]
+   },
+   "right": 6,
+   "wanted": 6,
+   "extra": 0,
+   "tokens": 3769,
+   "seconds": 109.4
+  },
+  {
+   "file": "RF-4071_2024-02-27_contract.pdf",
+   "kind": "contract",
+   "kind_read": "contract",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Rushford Freight",
+    "contract": "Agreement RF-4071",
+    "signed": "2024-02-27",
+    "values": [
+     {
+      "what": "price",
+      "item": "one van delivery",
+      "value": "48.00 EUR",
+      "valid_from": "2024-02-27",
+      "quote": "For one van delivery the buyer pays 48.00 EUR."
+     },
+     {
+      "what": "price",
+      "item": "one return trip",
+      "value": "22.00 EUR",
+      "valid_from": "2024-02-27",
+      "quote": "For one return trip the buyer pays 22.00 EUR."
+     },
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "10 days",
+      "valid_from": "2024-02-27",
+      "quote": "The buyer pays within 10 days from the date of the invoice."
+     },
+     {
+      "what": "notice_months",
+      "item": "",
+      "value": "2 months of notice",
+      "valid_from": "2024-02-27",
+      "quote": "Each side may leave it, in writing, with 2 months of notice."
+     },
+     {
+      "what": "discount_percent",
+      "item": "",
+      "value": "4 percent",
+      "valid_from": "2024-02-27",
+      "quote": "On each invoice a discount of 4 percent is taken off the net amount."
+     },
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX500000000067419697",
+      "valid_from": "2024-02-27",
+      "quote": "The money goes to XX500000000067419697."
+     }
+    ]
+   },
+   "right": 4,
+   "wanted": 6,
+   "extra": 2,
+   "tokens": 3779,
+   "seconds": 106.7
+  },
+  {
+   "file": "PM-6128_2024-03-04_contract.pdf",
+   "kind": "contract",
+   "kind_read": "contract",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Pendle Motors",
+    "contract": "Agreement PM-6128",
+    "signed": "2024-03-04",
+    "values": [
+     {
+      "what": "price",
+      "item": "lift motor",
+      "value": "96.00",
+      "valid_from": "2024-03-04",
+      "quote": "For one lift motor the buyer pays 96.00 EUR."
+     },
+     {
+      "what": "price",
+      "item": "hinge motor",
+      "value": "41.50",
+      "valid_from": "2024-03-04",
+      "quote": "For one hinge motor the buyer pays 41.50 EUR."
+     },
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "30 days",
+      "valid_from": "2024-03-04",
+      "quote": "The buyer pays within 30 days from the date of the invoice."
+     },
+     {
+      "what": "notice_months",
+      "item": "",
+      "value": "4 months",
+      "valid_from": "2024-03-04",
+      "quote": "Each side may leave it, in writing, with 4 months of notice."
+     },
+     {
+      "what": "discount_percent",
+      "item": "",
+      "value": "5 percent",
+      "valid_from": "2024-03-04",
+      "quote": "On each invoice a discount of 5 percent is taken off the net amount."
+     },
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX950000000062728355",
+      "valid_from": "2024-03-04",
+      "quote": "The money goes to XX950000000062728355."
+     }
+    ]
+   },
+   "right": 6,
+   "wanted": 6,
+   "extra": 0,
+   "tokens": 3762,
+   "seconds": 105.7
+  },
+  {
+   "file": "MP-2046_2024-04-15_contract.pdf",
+   "kind": "contract",
+   "kind_read": "contract",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Morven Plastics",
+    "contract": "Agreement MP-2046",
+    "signed": "2024-04-15",
+    "values": [
+     {
+      "what": "price",
+      "item": "Plastic tray",
+      "value": "1.45",
+      "valid_from": "2024-04-15",
+      "quote": "Plastic tray, price per unit 1.45 EUR"
+     },
+     {
+      "what": "price",
+      "item": "Drawer insert",
+      "value": "6.20",
+      "valid_from": "2024-04-15",
+      "quote": "Drawer insert, price per unit 6.20 EUR"
+     },
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "14",
+      "valid_from": "2024-04-15",
+      "quote": "The buyer pays within 14 days from the date of the invoice."
+     },
+     {
+      "what": "notice_months",
+      "item": "",
+      "value": "3 months of notice",
+      "valid_from": "2024-04-15",
+      "quote": "Each side may leave it, in writing, with 3 months of notice."
+     },
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX170000000055691342",
+      "valid_from": "2024-04-15",
+      "quote": "The money goes to XX170000000055691342."
+     }
+    ]
+   },
+   "right": 5,
+   "wanted": 5,
+   "extra": 0,
+   "tokens": 3131,
+   "seconds": 88.9
+  },
+  {
+   "file": "OG-3397_2024-05-21_contract.pdf",
+   "kind": "contract",
+   "kind_read": "contract",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Oakhurst Glue",
+    "contract": "Agreement OG-3397",
+    "signed": "2024-05-21",
+    "values": [
+     {
+      "what": "price",
+      "item": "Wood glue",
+      "value": "12.40",
+      "valid_from": "2024-05-21",
+      "quote": "Wood glue, price per unit 12.40 EUR"
+     },
+     {
+      "what": "price",
+      "item": "Hot glue",
+      "value": "18.90",
+      "valid_from": "2024-05-21",
+      "quote": "Hot glue, price per unit 18.90 EUR"
+     },
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "21 days",
+      "valid_from": "2024-05-21",
+      "quote": "The buyer pays within 21 days from the date of the invoice."
+     },
+     {
+      "what": "notice_months",
+      "item": "",
+      "value": "1 month of notice",
+      "valid_from": "2024-05-21",
+      "quote": "Each side may leave it, in writing, with 1 month of notice."
+     },
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX690000000060382684",
+      "valid_from": "2024-05-21",
+      "quote": "The money goes to XX690000000060382684."
+     }
+    ]
+   },
+   "right": 5,
+   "wanted": 5,
+   "extra": 0,
+   "tokens": 3140,
+   "seconds": 89.1
+  },
+  {
+   "file": "QS-1954_2024-06-17_contract.pdf",
+   "kind": "contract",
+   "kind_read": "contract",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Quarry Stone",
+    "contract": "Agreement QS-1954",
+    "signed": "2024-06-17",
+    "values": [
+     {
+      "what": "price",
+      "item": "Granite top",
+      "value": "310.00",
+      "valid_from": "2024-06-17",
+      "quote": "Granite top, price per unit 310.00 EUR"
+     },
+     {
+      "what": "price",
+      "item": "Marble top",
+      "value": "455.00",
+      "valid_from": "2024-06-17",
+      "quote": "Marble top, price per unit 455.00 EUR"
+     },
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "60",
+      "valid_from": "2024-06-17",
+      "quote": "The buyer pays within 60 days from the date of the invoice."
+     },
+     {
+      "what": "notice_months",
+      "item": "",
+      "value": "6 months of notice",
+      "valid_from": "2024-06-17",
+      "quote": "Article 5. Duration\nThe agreement has no fixed end. Each side may leave it, in writing, with 6 months of notice."
+     },
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX240000000065074026",
+      "valid_from": "2024-06-17",
+      "quote": "The money goes to XX240000000065074026."
+     }
+    ]
+   },
+   "right": 5,
+   "wanted": 5,
+   "extra": 0,
+   "tokens": 3171,
+   "seconds": 90.9
+  },
+  {
+   "file": "SS-5583_2024-07-01_contract.pdf",
+   "kind": "contract",
+   "kind_read": "contract",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Selby Screws",
+    "contract": "Agreement SS-5583",
+    "signed": "2024-07-01",
+    "values": [
+     {
+      "what": "price",
+      "item": "Wood screw box",
+      "value": "7.30 EUR",
+      "valid_from": "2024-07-01",
+      "quote": "Wood screw box, price per unit 7.30 EUR"
+     },
+     {
+      "what": "price",
+      "item": "Metal screw box",
+      "value": "8.10 EUR",
+      "valid_from": "2024-07-01",
+      "quote": "Metal screw box, price per unit 8.10 EUR"
+     },
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "30",
+      "valid_from": "2024-07-01",
+      "quote": "The buyer pays within 30 days from the date of the invoice."
+     },
+     {
+      "what": "notice_months",
+      "item": "",
+      "value": "3 months of notice",
+      "valid_from": "2024-07-01",
+      "quote": "Each side may leave it, in writing, with 3 months of notice."
+     },
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX760000000069765368",
+      "valid_from": "2024-07-01",
+      "quote": "The money goes to XX760000000069765368."
+     }
+    ]
+   },
+   "right": 5,
+   "wanted": 5,
+   "extra": 0,
+   "tokens": 3113,
+   "seconds": 87.5
+  },
+  {
+   "file": "LL-7310_2025-01-27_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Lindgate Lighting",
+    "contract": "LL-7310",
+    "signed": "2025-01-27",
+    "values": [
+     {
+      "what": "price",
+      "item": "ceiling lamp",
+      "value": "57.50 EUR",
+      "valid_from": "2025-04-01",
+      "quote": "Starting on 1 April 2025, the price of one ceiling lamp is 57.50 EUR."
+     },
+     {
+      "what": "discount_percent",
+      "item": "",
+      "value": "4",
+      "valid_from": "2025-04-01",
+      "quote": "The discount rises from 3 percent to 4 percent on 1 April 2025."
+     }
+    ]
+   },
+   "right": 2,
+   "wanted": 2,
+   "extra": 0,
+   "tokens": 1366,
+   "seconds": 39.1
+  },
+  {
+   "file": "NT-8815_2025-02-17_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Narwick Tiles",
+    "contract": "NT-8815",
+    "signed": "2025-02-17",
+    "values": [
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "30",
+      "valid_from": "2025-05-01",
+      "quote": "Every invoice with a date from 1 May 2025 on is payable within 30 days."
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 904,
+   "seconds": 25.8
+  },
+  {
+   "file": "MP-2046_2025-03-10_bank-letter.pdf",
+   "kind": "bank letter",
+   "kind_read": "bank letter",
+   "status": "filed",
+   "tries": 2,
+   "problems": [],
+   "form": {
+    "supplier": "Morven Plastics",
+    "contract": "MP-2046",
+    "signed": "2025-03-10",
+    "values": [
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX980000000089913424",
+      "valid_from": "2025-04-15",
+      "quote": "Payments go to XX980000000089913424 from 15 April 2025 on."
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 1372,
+   "seconds": 38.4
+  },
+  {
+   "file": "SS-5583_2025-03-24_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Selby Screws",
+    "contract": "SS-5583",
+    "signed": "2025-03-24",
+    "values": [
+     {
+      "what": "price",
+      "item": "metal screw box",
+      "value": "8.60 EUR",
+      "valid_from": "2025-07-01",
+      "quote": "Starting on 1 July 2025, the price of one metal screw box is 8.60 EUR. It was 8.10 EUR up to then."
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 943,
+   "seconds": 27.9
+  },
+  {
+   "file": "QS-1954_2025-03-31_offer.pdf",
+   "kind": "offer",
+   "kind_read": "offer",
+   "status": "not binding",
+   "tries": 1,
+   "problems": [
+    "supplier '' is not in the document",
+    "signed:  is not a date in the document"
+   ],
+   "form": {
+    "supplier": "",
+    "contract": "QS-1954",
+    "signed": "",
+    "values": [
+     {
+      "what": "price",
+      "item": "one granite top",
+      "value": "335.00 EUR",
+      "valid_from": "2025-05-01",
+      "quote": "Dear Ms Horak, we plan to charge 335.00 EUR for one granite top from 1 May 2025 on. Today you pay"
+     },
+     {
+      "what": "price",
+      "item": "today",
+      "value": "310.00 EUR",
+      "valid_from": "2025-03-31",
+      "quote": "Today you pay 310.00 EUR."
+     }
+    ]
+   },
+   "right": 0,
+   "wanted": 1,
+   "extra": 2,
+   "tokens": 899,
+   "seconds": 26.4
+  },
+  {
+   "file": "RF-4071_2025-04-07_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Rushford Freight",
+    "contract": "RF-4071",
+    "signed": "2025-04-07",
+    "values": [
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "21",
+      "valid_from": "2025-06-01",
+      "quote": "Every invoice with a date from 1 June 2025 on is payable within 21 days."
+     },
+     {
+      "what": "notice_months",
+      "item": "",
+      "value": "3",
+      "valid_from": "2025-06-01",
+      "quote": "The notice period grows from 2 to 3 months on 1 June 2025."
+     }
+    ]
+   },
+   "right": 2,
+   "wanted": 2,
+   "extra": 0,
+   "tokens": 1322,
+   "seconds": 37.5
+  },
+  {
+   "file": "OG-3397_2025-05-26_termination.pdf",
+   "kind": "termination",
+   "kind_read": "termination",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Oakhurst Glue",
+    "contract": "OG-3397",
+    "signed": "2025-05-26",
+    "values": [
+     {
+      "what": "end_date",
+      "item": "",
+      "value": "2025-09-30",
+      "valid_from": "2025-09-30",
+      "quote": "It runs until 30 September 2025"
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 875,
+   "seconds": 24.7
+  },
+  {
+   "file": "QS-1954_2025-06-10_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "filed",
+   "tries": 2,
+   "problems": [],
+   "form": {
+    "supplier": "Quarry Stone",
+    "contract": "QS-1954",
+    "signed": "2025-06-10",
+    "values": [
+     {
+      "what": "price",
+      "item": "granite top",
+      "value": "325.00 EUR",
+      "valid_from": "2025-07-15",
+      "quote": "Starting on 15 July 2025, the price of one granite top is 325.00 EUR."
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 1298,
+   "seconds": 37.8
+  },
+  {
+   "file": "PM-6128_2025-06-30_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Pendle Motors",
+    "contract": "PM-6128",
+    "signed": "2025-06-30",
+    "values": [
+     {
+      "what": "price",
+      "item": "lift motor",
+      "value": "92.00 EUR",
+      "valid_from": "2025-09-01",
+      "quote": "Starting on 1 September 2025, the price of one lift motor is 92.00 EUR. It was 96.00 EUR up to then."
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 934,
+   "seconds": 27.2
+  },
+  {
+   "file": "NT-8815_2025-07-28_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Narwick Tiles",
+    "contract": "NT-8815",
+    "signed": "2025-07-28",
+    "values": [
+     {
+      "what": "price",
+      "item": "wall tile",
+      "value": "1.10 EUR",
+      "valid_from": "2025-10-01",
+      "quote": "Starting on 1 October 2025, the price of one wall tile is 1.10 EUR."
+     },
+     {
+      "what": "price",
+      "item": "floor tile",
+      "value": "1.75 EUR",
+      "valid_from": "2025-10-01",
+      "quote": "Starting on 1 October 2025, the price of one floor tile is 1.75 EUR."
+     }
+    ]
+   },
+   "right": 2,
+   "wanted": 2,
+   "extra": 0,
+   "tokens": 1097,
+   "seconds": 33.5
+  },
+  {
+   "file": "LL-7310_2025-08-18_offer.pdf",
+   "kind": "offer",
+   "kind_read": "offer",
+   "status": "not binding",
+   "tries": 1,
+   "problems": [
+    "supplier '' is not in the document",
+    "signed:  is not a date in the document"
+   ],
+   "form": {
+    "supplier": "",
+    "contract": "LL-7310",
+    "signed": "",
+    "values": [
+     {
+      "what": "price",
+      "item": "one lamp cable",
+      "value": "4.40 EUR",
+      "valid_from": "2025-10-01",
+      "quote": "Dear Ms Horak, we plan to charge 4.40 EUR for one lamp cable from 1 October 2025 on. Today you pay 3.80 EUR."
+     }
+    ]
+   },
+   "right": 0,
+   "wanted": 1,
+   "extra": 1,
+   "tokens": 884,
+   "seconds": 25.7
+  },
+  {
+   "file": "MP-2046_2025-09-22_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Morven Plastics",
+    "contract": "MP-2046",
+    "signed": "2025-09-22",
+    "values": [
+     {
+      "what": "price",
+      "item": "one drawer insert",
+      "value": "6.75 EUR",
+      "valid_from": "2025-12-01",
+      "quote": "Starting on 1 December 2025, the price of one drawer insert is 6.75 EUR."
+     }
+    ]
+   },
+   "right": 0,
+   "wanted": 1,
+   "extra": 1,
+   "tokens": 925,
+   "seconds": 26.7
+  },
+  {
+   "file": "PM-6128_2025-10-13_bank-letter.pdf",
+   "kind": "bank letter",
+   "kind_read": "bank letter",
+   "status": "filed",
+   "tries": 2,
+   "problems": [],
+   "form": {
+    "supplier": "Pendle Motors",
+    "contract": "PM-6128",
+    "signed": "2025-10-13",
+    "values": [
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX300000000100283560",
+      "valid_from": "2025-11-01",
+      "quote": "Payments go to XX300000000100283560 from 1 November 2025 on."
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 1354,
+   "seconds": 37.7
+  },
+  {
+   "file": "SS-5583_2025-10-20_termination.pdf",
+   "kind": "termination",
+   "kind_read": "termination",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Selby Screws",
+    "contract": "SS-5583",
+    "signed": "2025-10-20",
+    "values": [
+     {
+      "what": "end_date",
+      "item": "",
+      "value": "2026-01-31",
+      "valid_from": "2026-01-31",
+      "quote": "It runs until 31 January 2026 and then ends."
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 874,
+   "seconds": 24.8
+  },
+  {
+   "file": "RF-4071_2025-11-03_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Rushford Freight",
+    "contract": "RF-4071",
+    "signed": "2025-11-03",
+    "values": [
+     {
+      "what": "price",
+      "item": "one van delivery",
+      "value": "51.00 EUR",
+      "valid_from": "2026-01-01",
+      "quote": "Starting on 1 January 2026, the price of one van delivery is 51.00 EUR."
+     }
+    ]
+   },
+   "right": 0,
+   "wanted": 1,
+   "extra": 1,
+   "tokens": 927,
+   "seconds": 26.8
+  }
+ ],
+ "invoices": [
+  {
+   "file": "invoice_101.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [
+    "contract"
+   ],
+   "problems": [],
+   "form": {
+    "number": "LL-25-101",
+    "supplier": "Lindgate Lighting",
+    "contract": "LL-7310",
+    "date": "2025-03-05",
+    "lines": [
+     {
+      "item": "Ceiling lamp",
+      "count": 8.0,
+      "price": 54.0,
+      "total": 432.0
+     },
+     {
+      "item": "Lamp cable",
+      "count": 24.0,
+      "price": 3.8,
+      "total": 91.2
+     }
+    ],
+    "net": 523.2,
+    "discount": 15.7,
+    "vat": 101.5,
+    "total": 609.0,
+    "due": "2025-04-04",
+    "iban": "XX880000000053345671"
+   },
+   "tokens": 810,
+   "seconds": 31.0
+  },
+  {
+   "file": "invoice_102.pdf",
+   "fault": "price",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "price"
+   ],
+   "why": [
+    "ceiling lamp: 57.50 was charged, 54.00 is agreed since 2024-02-12."
+   ],
+   "newest_wins": [
+    "contract"
+   ],
+   "problems": [],
+   "form": {
+    "number": "LL-25-102",
+    "supplier": "Lindgate Lighting",
+    "contract": "LL-7310",
+    "date": "2025-03-19",
+    "lines": [
+     {
+      "item": "ceiling lamp",
+      "count": 15.0,
+      "price": 57.5,
+      "total": 862.5
+     },
+     {
+      "item": "lamp cable",
+      "count": 6.0,
+      "price": 3.8,
+      "total": 22.8
+     }
+    ],
+    "net": 885.3,
+    "discount": 26.56,
+    "vat": 171.75,
+    "total": 1030.49,
+    "due": "2025-04-18",
+    "iban": "XX880000000053345671"
+   },
+   "tokens": 822,
+   "seconds": 31.7
+  },
+  {
+   "file": "invoice_103.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [
+    "contract"
+   ],
+   "problems": [],
+   "form": {
+    "number": "LL-25-103",
+    "supplier": "Lindgate Lighting",
+    "contract": "LL-7310",
+    "date": "2025-05-06",
+    "lines": [
+     {
+      "item": "ceiling lamp",
+      "count": 50.0,
+      "price": 57.5,
+      "total": 2875.0
+     },
+     {
+      "item": "lamp cable",
+      "count": 6.0,
+      "price": 3.8,
+      "total": 22.8
+     }
+    ],
+    "net": 2897.8,
+    "discount": 115.91,
+    "vat": 556.38,
+    "total": 3338.27,
+    "due": "2025-06-05",
+    "iban": "XX880000000053345671"
+   },
+   "tokens": 847,
+   "seconds": 32.8
+  },
+  {
+   "file": "invoice_104.pdf",
+   "fault": "discount",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "discount"
+   ],
+   "why": [
+    "The discount should be 115.91, it is 0.00."
+   ],
+   "newest_wins": [
+    "contract"
+   ],
+   "problems": [],
+   "form": {
+    "number": "LL-25-104",
+    "supplier": "Lindgate Lighting",
+    "contract": "LL-7310",
+    "date": "2025-06-12",
+    "lines": [
+     {
+      "item": "Ceiling lamp",
+      "count": 50.0,
+      "price": 57.5,
+      "total": 2875.0
+     },
+     {
+      "item": "Lamp cable",
+      "count": 6.0,
+      "price": 3.8,
+      "total": 22.8
+     }
+    ],
+    "net": 2897.8,
+    "discount": 0.0,
+    "vat": 579.56,
+    "total": 3477.36,
+    "due": "2025-07-12",
+    "iban": "XX880000000053345671"
+   },
+   "tokens": 810,
+   "seconds": 31.6
+  },
+  {
+   "file": "invoice_105.pdf",
+   "fault": "price",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "price"
+   ],
+   "why": [
+    "lamp cable: 4.40 was charged, 3.80 is agreed since 2024-02-12."
+   ],
+   "newest_wins": [
+    "contract"
+   ],
+   "problems": [],
+   "form": {
+    "number": "LL-25-105",
+    "supplier": "Lindgate Lighting",
+    "contract": "LL-7310",
+    "date": "2025-10-21",
+    "lines": [
+     {
+      "item": "ceiling lamp",
+      "count": 6.0,
+      "price": 57.5,
+      "total": 345.0
+     },
+     {
+      "item": "lamp cable",
+      "count": 15.0,
+      "price": 4.4,
+      "total": 66.0
+     }
+    ],
+    "net": 411.0,
+    "discount": 16.44,
+    "vat": 78.91,
+    "total": 473.47,
+    "due": "2025-11-20",
+    "iban": "XX880000000053345671"
+   },
+   "tokens": 814,
+   "seconds": 31.5
+  },
+  {
+   "file": "invoice_106.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "MP-25-106",
+    "supplier": "Morven Plastics",
+    "contract": "MP-2046",
+    "date": "2025-02-20",
+    "lines": [
+     {
+      "item": "plastic tray",
+      "count": 15.0,
+      "price": 1.45,
+      "total": 21.75
+     },
+     {
+      "item": "drawer insert",
+      "count": 6.0,
+      "price": 6.2,
+      "total": 37.2
+     }
+    ],
+    "net": 58.95,
+    "discount": 0.0,
+    "vat": 11.79,
+    "total": 70.74,
+    "due": "2025-03-06",
+    "iban": "XX170000000055691342"
+   },
+   "tokens": 791,
+   "seconds": 31.1
+  },
+  {
+   "file": "invoice_107.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [
+    "account"
+   ],
+   "problems": [],
+   "form": {
+    "number": "MP-25-107",
+    "supplier": "Morven Plastics",
+    "contract": "MP-2046",
+    "date": "2025-04-02",
+    "lines": [
+     {
+      "item": "Plastic tray",
+      "count": 6.0,
+      "price": 1.45,
+      "total": 8.7
+     },
+     {
+      "item": "Drawer insert",
+      "count": 24.0,
+      "price": 6.2,
+      "total": 148.8
+     }
+    ],
+    "net": 157.5,
+    "discount": 0.0,
+    "vat": 31.5,
+    "total": 189.0,
+    "due": "2025-04-16",
+    "iban": "XX170000000055691342"
+   },
+   "tokens": 775,
+   "seconds": 30.1
+  },
+  {
+   "file": "invoice_108.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "MP-25-108",
+    "supplier": "Morven Plastics",
+    "contract": "MP-2046",
+    "date": "2025-05-08",
+    "lines": [
+     {
+      "item": "plastic tray",
+      "count": 24.0,
+      "price": 1.45,
+      "total": 34.8
+     },
+     {
+      "item": "drawer insert",
+      "count": 6.0,
+      "price": 6.2,
+      "total": 37.2
+     }
+    ],
+    "net": 72.0,
+    "discount": 0.0,
+    "vat": 14.4,
+    "total": 86.4,
+    "due": "2025-05-22",
+    "iban": "XX980000000089913424"
+   },
+   "tokens": 771,
+   "seconds": 30.2
+  },
+  {
+   "file": "invoice_109.pdf",
+   "fault": "account",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "account"
+   ],
+   "why": [
+    "XX490000000070000109 is not the agreed account XX980000000089913424. Call the supplier before paying."
+   ],
+   "newest_wins": [
+    "account"
+   ],
+   "problems": [],
+   "form": {
+    "number": "MP-25-109",
+    "supplier": "Morven Plastics",
+    "contract": "MP-2046",
+    "date": "2025-06-05",
+    "lines": [
+     {
+      "item": "plastic tray",
+      "count": 15.0,
+      "price": 1.45,
+      "total": 21.75
+     },
+     {
+      "item": "drawer insert",
+      "count": 8.0,
+      "price": 6.2,
+      "total": 49.6
+     }
+    ],
+    "net": 71.35,
+    "discount": 0.0,
+    "vat": 14.27,
+    "total": 85.62,
+    "due": "2025-06-19",
+    "iban": "XX490000000070000109"
+   },
+   "tokens": 791,
+   "seconds": 31.1
+  },
+  {
+   "file": "invoice_110.pdf",
+   "fault": "price",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "price"
+   ],
+   "why": [
+    "Drawer insert: 6.75 was charged, 6.20 is agreed since 2024-04-15."
+   ],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "MP-25-110",
+    "supplier": "Morven Plastics",
+    "contract": "MP-2046",
+    "date": "2025-10-30",
+    "lines": [
+     {
+      "item": "Plastic tray",
+      "count": 15.0,
+      "price": 1.45,
+      "total": 21.75
+     },
+     {
+      "item": "Drawer insert",
+      "count": 8.0,
+      "price": 6.75,
+      "total": 54.0
+     }
+    ],
+    "net": 75.75,
+    "discount": 0.0,
+    "vat": 15.15,
+    "total": 90.9,
+    "due": "2025-11-13",
+    "iban": "XX980000000089913424"
+   },
+   "tokens": 777,
+   "seconds": 30.3
+  },
+  {
+   "file": "invoice_111.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "MP-25-111",
+    "supplier": "Morven Plastics",
+    "contract": "MP-2046",
+    "date": "2025-12-11",
+    "lines": [
+     {
+      "item": "plastic tray",
+      "count": 15.0,
+      "price": 1.45,
+      "total": 21.75
+     },
+     {
+      "item": "drawer insert",
+      "count": 24.0,
+      "price": 6.75,
+      "total": 162.0
+     }
+    ],
+    "net": 183.75,
+    "discount": 0.0,
+    "vat": 36.75,
+    "total": 220.5,
+    "due": "2025-12-25",
+    "iban": "XX980000000089913424"
+   },
+   "tokens": 787,
+   "seconds": 30.9
+  },
+  {
+   "file": "invoice_112.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "NT-25-112",
+    "supplier": "Narwick Tiles",
+    "contract": "NT-8815",
+    "date": "2025-03-13",
+    "lines": [
+     {
+      "item": "wall tile",
+      "count": 50.0,
+      "price": 0.95,
+      "total": 47.5
+     },
+     {
+      "item": "floor tile",
+      "count": 8.0,
+      "price": 1.6,
+      "total": 12.8
+     }
+    ],
+    "net": 60.3,
+    "discount": 1.21,
+    "vat": 11.82,
+    "total": 70.91,
+    "due": "2025-04-27",
+    "iban": "XX430000000058037013"
+   },
+   "tokens": 809,
+   "seconds": 31.1
+  },
+  {
+   "file": "invoice_113.pdf",
+   "fault": "due",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "due"
+   ],
+   "why": [
+    "It is due on 2025-06-08, the invoice says 2025-05-30."
+   ],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "NT-25-113",
+    "supplier": "Narwick Tiles",
+    "contract": "NT-8815",
+    "date": "2025-04-24",
+    "lines": [
+     {
+      "item": "Wall tile",
+      "count": 8.0,
+      "price": 0.95,
+      "total": 7.6
+     },
+     {
+      "item": "Floor tile",
+      "count": 6.0,
+      "price": 1.6,
+      "total": 9.6
+     }
+    ],
+    "net": 17.2,
+    "discount": 0.34,
+    "vat": 3.37,
+    "total": 20.23,
+    "due": "2025-05-30",
+    "iban": "XX430000000058037013"
+   },
+   "tokens": 789,
+   "seconds": 30.5
+  },
+  {
+   "file": "invoice_114.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "NT-25-114",
+    "supplier": "Narwick Tiles",
+    "contract": "NT-8815",
+    "date": "2025-06-18",
+    "lines": [
+     {
+      "item": "wall tile",
+      "count": 8.0,
+      "price": 0.95,
+      "total": 7.6
+     },
+     {
+      "item": "floor tile",
+      "count": 50.0,
+      "price": 1.6,
+      "total": 80.0
+     }
+    ],
+    "net": 87.6,
+    "discount": 1.75,
+    "vat": 17.17,
+    "total": 103.02,
+    "due": "2025-07-18",
+    "iban": "XX430000000058037013"
+   },
+   "tokens": 797,
+   "seconds": 30.9
+  },
+  {
+   "file": "invoice_115.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "NT-25-115",
+    "supplier": "Narwick Tiles",
+    "contract": "NT-8815",
+    "date": "2025-11-06",
+    "lines": [
+     {
+      "item": "wall tile",
+      "count": 50.0,
+      "price": 1.1,
+      "total": 55.0
+     },
+     {
+      "item": "floor tile",
+      "count": 8.0,
+      "price": 1.75,
+      "total": 14.0
+     }
+    ],
+    "net": 69.0,
+    "discount": 1.38,
+    "vat": 13.52,
+    "total": 81.14,
+    "due": "2025-12-06",
+    "iban": "XX430000000058037013"
+   },
+   "tokens": 805,
+   "seconds": 31.1
+  },
+  {
+   "file": "invoice_116.pdf",
+   "fault": "sum",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "sum"
+   ],
+   "why": [
+    "The amount to pay should be 24.23, it is 114.23."
+   ],
+   "newest_wins": [
+    "sum"
+   ],
+   "problems": [],
+   "form": {
+    "number": "NT-25-116",
+    "supplier": "Narwick Tiles",
+    "contract": "NT-8815",
+    "date": "2025-11-25",
+    "lines": [
+     {
+      "item": "Wall tile",
+      "count": 6.0,
+      "price": 1.1,
+      "total": 6.6
+     },
+     {
+      "item": "Floor tile",
+      "count": 8.0,
+      "price": 1.75,
+      "total": 14.0
+     }
+    ],
+    "net": 20.6,
+    "discount": 0.41,
+    "vat": 4.04,
+    "total": 114.23,
+    "due": "2025-12-25",
+    "iban": "XX430000000058037013"
+   },
+   "tokens": 795,
+   "seconds": 30.9
+  },
+  {
+   "file": "invoice_117.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "OG-25-117",
+    "supplier": "Oakhurst Glue",
+    "contract": "OG-3397",
+    "date": "2025-04-10",
+    "lines": [
+     {
+      "item": "wood glue",
+      "count": 6.0,
+      "price": 12.4,
+      "total": 74.4
+     },
+     {
+      "item": "hot glue",
+      "count": 6.0,
+      "price": 18.9,
+      "total": 113.4
+     }
+    ],
+    "net": 187.8,
+    "discount": 0.0,
+    "vat": 37.56,
+    "total": 225.36,
+    "due": "2025-05-01",
+    "iban": "XX690000000060382684"
+   },
+   "tokens": 782,
+   "seconds": 30.7
+  },
+  {
+   "file": "invoice_118.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "OG-25-118",
+    "supplier": "Oakhurst Glue",
+    "contract": "OG-3397",
+    "date": "2025-09-23",
+    "lines": [
+     {
+      "item": "wood glue",
+      "count": 50.0,
+      "price": 12.4,
+      "total": 620.0
+     },
+     {
+      "item": "hot glue",
+      "count": 50.0,
+      "price": 18.9,
+      "total": 945.0
+     }
+    ],
+    "net": 1565.0,
+    "discount": 0.0,
+    "vat": 313.0,
+    "total": 1878.0,
+    "due": "2025-10-14",
+    "iban": "XX690000000060382684"
+   },
+   "tokens": 826,
+   "seconds": 32.4
+  },
+  {
+   "file": "invoice_119.pdf",
+   "fault": "ended",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "ended"
+   ],
+   "why": [
+    "The contract ended on 2025-09-30, the invoice is from 2025-10-07."
+   ],
+   "newest_wins": [
+    "ended"
+   ],
+   "problems": [],
+   "form": {
+    "number": "OG-25-119",
+    "supplier": "Oakhurst Glue",
+    "contract": "OG-3397",
+    "date": "2025-10-07",
+    "lines": [
+     {
+      "item": "Wood glue",
+      "count": 15.0,
+      "price": 12.4,
+      "total": 186.0
+     },
+     {
+      "item": "Hot glue",
+      "count": 50.0,
+      "price": 18.9,
+      "total": 945.0
+     }
+    ],
+    "net": 1131.0,
+    "discount": 0.0,
+    "vat": 226.2,
+    "total": 1357.2,
+    "due": "2025-10-28",
+    "iban": "XX690000000060382684"
+   },
+   "tokens": 808,
+   "seconds": 31.6
+  },
+  {
+   "file": "invoice_120.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [
+    "price"
+   ],
+   "problems": [],
+   "form": {
+    "number": "PM-25-120",
+    "supplier": "Pendle Motors",
+    "contract": "PM-6128",
+    "date": "2025-07-22",
+    "lines": [
+     {
+      "item": "lift motor",
+      "count": 6.0,
+      "price": 96.0,
+      "total": 576.0
+     },
+     {
+      "item": "hinge motor",
+      "count": 6.0,
+      "price": 41.5,
+      "total": 249.0
+     }
+    ],
+    "net": 825.0,
+    "discount": 41.25,
+    "vat": 156.75,
+    "total": 940.5,
+    "due": "2025-08-21",
+    "iban": "XX950000000062728355"
+   },
+   "tokens": 816,
+   "seconds": 31.8
+  },
+  {
+   "file": "invoice_121.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "PM-25-121",
+    "supplier": "Pendle Motors",
+    "contract": "PM-6128",
+    "date": "2025-09-16",
+    "lines": [
+     {
+      "item": "lift motor",
+      "count": 24.0,
+      "price": 92.0,
+      "total": 2208.0
+     },
+     {
+      "item": "hinge motor",
+      "count": 6.0,
+      "price": 41.5,
+      "total": 249.0
+     }
+    ],
+    "net": 2457.0,
+    "discount": 122.85,
+    "vat": 466.83,
+    "total": 2800.98,
+    "due": "2025-10-16",
+    "iban": "XX950000000062728355"
+   },
+   "tokens": 848,
+   "seconds": 32.8
+  },
+  {
+   "file": "invoice_122.pdf",
+   "fault": "price",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "price"
+   ],
+   "why": [
+    "Lift motor: 96.00 was charged, 92.00 is agreed since 2025-09-01."
+   ],
+   "newest_wins": [
+    "price"
+   ],
+   "problems": [],
+   "form": {
+    "number": "PM-25-122",
+    "supplier": "Pendle Motors",
+    "contract": "PM-6128",
+    "date": "2025-09-25",
+    "lines": [
+     {
+      "item": "Lift motor",
+      "count": 8.0,
+      "price": 96.0,
+      "total": 768.0
+     },
+     {
+      "item": "Hinge motor",
+      "count": 8.0,
+      "price": 41.5,
+      "total": 332.0
+     }
+    ],
+    "net": 1100.0,
+    "discount": 55.0,
+    "vat": 209.0,
+    "total": 1254.0,
+    "due": "2025-10-25",
+    "iban": "XX950000000062728355"
+   },
+   "tokens": 829,
+   "seconds": 32.0
+  },
+  {
+   "file": "invoice_123.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "PM-25-123",
+    "supplier": "Pendle Motors",
+    "contract": "PM-6128",
+    "date": "2025-11-18",
+    "lines": [
+     {
+      "item": "lift motor",
+      "count": 6.0,
+      "price": 92.0,
+      "total": 552.0
+     },
+     {
+      "item": "hinge motor",
+      "count": 50.0,
+      "price": 41.5,
+      "total": 2075.0
+     }
+    ],
+    "net": 2627.0,
+    "discount": 131.35,
+    "vat": 499.13,
+    "total": 2994.78,
+    "due": "2025-12-18",
+    "iban": "XX300000000100283560"
+   },
+   "tokens": 838,
+   "seconds": 32.3
+  },
+  {
+   "file": "invoice_124.pdf",
+   "fault": "account",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "account"
+   ],
+   "why": [
+    "XX950000000062728355 is not the agreed account XX300000000100283560. Call the supplier before paying."
+   ],
+   "newest_wins": [
+    "account"
+   ],
+   "problems": [],
+   "form": {
+    "number": "PM-25-124",
+    "supplier": "Pendle Motors",
+    "contract": "PM-6128",
+    "date": "2025-11-27",
+    "lines": [
+     {
+      "item": "lift motor",
+      "count": 8.0,
+      "price": 92.0,
+      "total": 736.0
+     },
+     {
+      "item": "hinge motor",
+      "count": 50.0,
+      "price": 41.5,
+      "total": 2075.0
+     }
+    ],
+    "net": 2811.0,
+    "discount": 140.55,
+    "vat": 534.09,
+    "total": 3204.54,
+    "due": "2025-12-27",
+    "iban": "XX950000000062728355"
+   },
+   "tokens": 848,
+   "seconds": 32.8
+  },
+  {
+   "file": "invoice_125.pdf",
+   "fault": "discount",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "discount"
+   ],
+   "why": [
+    "The discount should be 67.92, it is 0.00."
+   ],
+   "newest_wins": [
+    "discount"
+   ],
+   "problems": [],
+   "form": {
+    "number": "PM-25-125",
+    "supplier": "Pendle Motors",
+    "contract": "PM-6128",
+    "date": "2025-12-04",
+    "lines": [
+     {
+      "item": "Lift motor",
+      "count": 8.0,
+      "price": 92.0,
+      "total": 736.0
+     },
+     {
+      "item": "Hinge motor",
+      "count": 15.0,
+      "price": 41.5,
+      "total": 622.5
+     }
+    ],
+    "net": 1358.5,
+    "discount": 0.0,
+    "vat": 271.7,
+    "total": 1630.2,
+    "due": "2026-01-03",
+    "iban": "XX300000000100283560"
+   },
+   "tokens": 801,
+   "seconds": 31.5
+  },
+  {
+   "file": "invoice_126.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "QS-25-126",
+    "supplier": "Quarry Stone",
+    "contract": "QS-1954",
+    "date": "2025-05-15",
+    "lines": [
+     {
+      "item": "granite top",
+      "count": 6.0,
+      "price": 310.0,
+      "total": 1860.0
+     },
+     {
+      "item": "marble top",
+      "count": 50.0,
+      "price": 455.0,
+      "total": 22750.0
+     }
+    ],
+    "net": 24610.0,
+    "discount": 0.0,
+    "vat": 4922.0,
+    "total": 29532.0,
+    "due": "2025-07-14",
+    "iban": "XX240000000065074026"
+   },
+   "tokens": 833,
+   "seconds": 32.6
+  },
+  {
+   "file": "invoice_127.pdf",
+   "fault": "price",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "price"
+   ],
+   "why": [
+    "granite top: 335.00 was charged, 310.00 is agreed since 2024-06-17."
+   ],
+   "newest_wins": [
+    "price"
+   ],
+   "problems": [],
+   "form": {
+    "number": "QS-25-127",
+    "supplier": "Quarry Stone",
+    "contract": "QS-1954",
+    "date": "2025-06-03",
+    "lines": [
+     {
+      "item": "granite top",
+      "count": 8.0,
+      "price": 335.0,
+      "total": 2680.0
+     },
+     {
+      "item": "marble top",
+      "count": 6.0,
+      "price": 455.0,
+      "total": 2730.0
+     }
+    ],
+    "net": 5410.0,
+    "discount": 0.0,
+    "vat": 1082.0,
+    "total": 6492.0,
+    "due": "2025-08-02",
+    "iban": "XX240000000065074026"
+   },
+   "tokens": 829,
+   "seconds": 32.5
+  },
+  {
+   "file": "invoice_128.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "QS-25-128",
+    "supplier": "Quarry Stone",
+    "contract": "QS-1954",
+    "date": "2025-08-12",
+    "lines": [
+     {
+      "item": "Granite top",
+      "count": 8.0,
+      "price": 325.0,
+      "total": 2600.0
+     },
+     {
+      "item": "Marble top",
+      "count": 6.0,
+      "price": 455.0,
+      "total": 2730.0
+     }
+    ],
+    "net": 5330.0,
+    "discount": 0.0,
+    "vat": 1066.0,
+    "total": 6396.0,
+    "due": "2025-10-11",
+    "iban": "XX240000000065074026"
+   },
+   "tokens": 821,
+   "seconds": 32.5
+  },
+  {
+   "file": "invoice_129.pdf",
+   "fault": "due",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "due"
+   ],
+   "why": [
+    "It is due on 2025-10-27, the invoice says 2025-10-18."
+   ],
+   "newest_wins": [
+    "due"
+   ],
+   "problems": [],
+   "form": {
+    "number": "QS-25-129",
+    "supplier": "Quarry Stone",
+    "contract": "QS-1954",
+    "date": "2025-08-28",
+    "lines": [
+     {
+      "item": "granite top",
+      "count": 8.0,
+      "price": 325.0,
+      "total": 2600.0
+     },
+     {
+      "item": "marble top",
+      "count": 24.0,
+      "price": 455.0,
+      "total": 10920.0
+     }
+    ],
+    "net": 13520.0,
+    "discount": 0.0,
+    "vat": 2704.0,
+    "total": 16224.0,
+    "due": "2025-10-18",
+    "iban": "XX240000000065074026"
+   },
+   "tokens": 833,
+   "seconds": 32.6
+  },
+  {
+   "file": "invoice_130.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [
+    "due"
+   ],
+   "problems": [],
+   "form": {
+    "number": "RF-25-130",
+    "supplier": "Rushford Freight",
+    "contract": "RF-4071",
+    "date": "2025-05-13",
+    "lines": [
+     {
+      "item": "van delivery",
+      "count": 6.0,
+      "price": 48.0,
+      "total": 288.0
+     },
+     {
+      "item": "return trip",
+      "count": 50.0,
+      "price": 22.0,
+      "total": 1100.0
+     }
+    ],
+    "net": 1388.0,
+    "discount": 55.52,
+    "vat": 266.5,
+    "total": 1598.98,
+    "due": "2025-05-23",
+    "iban": "XX500000000067419697"
+   },
+   "tokens": 859,
+   "seconds": 33.6
+  },
+  {
+   "file": "invoice_131.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "RF-25-131",
+    "supplier": "Rushford Freight",
+    "contract": "RF-4071",
+    "date": "2025-06-26",
+    "lines": [
+     {
+      "item": "Van delivery",
+      "count": 50.0,
+      "price": 48.0,
+      "total": 2400.0
+     },
+     {
+      "item": "Return trip",
+      "count": 24.0,
+      "price": 22.0,
+      "total": 528.0
+     }
+    ],
+    "net": 2928.0,
+    "discount": 117.12,
+    "vat": 562.18,
+    "total": 3373.06,
+    "due": "2025-07-17",
+    "iban": "XX500000000067419697"
+   },
+   "tokens": 845,
+   "seconds": 32.9
+  },
+  {
+   "file": "invoice_132.pdf",
+   "fault": "due",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "due"
+   ],
+   "why": [
+    "It is due on 2025-07-30, the invoice says 2025-07-21."
+   ],
+   "newest_wins": [
+    "due"
+   ],
+   "problems": [],
+   "form": {
+    "number": "RF-25-132",
+    "supplier": "Rushford Freight",
+    "contract": "RF-4071",
+    "date": "2025-07-09",
+    "lines": [
+     {
+      "item": "van delivery",
+      "count": 6.0,
+      "price": 48.0,
+      "total": 288.0
+     },
+     {
+      "item": "return trip",
+      "count": 6.0,
+      "price": 22.0,
+      "total": 132.0
+     }
+    ],
+    "net": 420.0,
+    "discount": 16.8,
+    "vat": 80.64,
+    "total": 483.84,
+    "due": "2025-07-21",
+    "iban": "XX500000000067419697"
+   },
+   "tokens": 811,
+   "seconds": 31.8
+  },
+  {
+   "file": "invoice_133.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "RF-26-133",
+    "supplier": "Rushford Freight",
+    "contract": "RF-4071",
+    "date": "2026-01-15",
+    "lines": [
+     {
+      "item": "van delivery",
+      "count": 50.0,
+      "price": 51.0,
+      "total": 2550.0
+     },
+     {
+      "item": "return trip",
+      "count": 24.0,
+      "price": 22.0,
+      "total": 528.0
+     }
+    ],
+    "net": 3078.0,
+    "discount": 123.12,
+    "vat": 590.98,
+    "total": 3545.86,
+    "due": "2026-02-05",
+    "iban": "XX500000000067419697"
+   },
+   "tokens": 884,
+   "seconds": 35.7
+  },
+  {
+   "file": "invoice_134.pdf",
+   "fault": "price",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "price"
+   ],
+   "why": [
+    "Van delivery: 51.00 was charged, 48.00 is agreed since 2024-02-27."
+   ],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "RF-25-134",
+    "supplier": "Rushford Freight",
+    "contract": "RF-4071",
+    "date": "2025-12-16",
+    "lines": [
+     {
+      "item": "Van delivery",
+      "count": 24.0,
+      "price": 51.0,
+      "total": 1224.0
+     },
+     {
+      "item": "Return trip",
+      "count": 6.0,
+      "price": 22.0,
+      "total": 132.0
+     }
+    ],
+    "net": 1356.0,
+    "discount": 54.24,
+    "vat": 260.35,
+    "total": 1562.11,
+    "due": "2026-01-06",
+    "iban": "XX500000000067419697"
+   },
+   "tokens": 837,
+   "seconds": 32.6
+  },
+  {
+   "file": "invoice_135.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [
+    "price"
+   ],
+   "problems": [],
+   "form": {
+    "number": "SS-25-135",
+    "supplier": "Selby Screws",
+    "contract": "SS-5583",
+    "date": "2025-06-24",
+    "lines": [
+     {
+      "item": "wood screw box",
+      "count": 6.0,
+      "price": 7.3,
+      "total": 43.8
+     },
+     {
+      "item": "metal screw box",
+      "count": 50.0,
+      "price": 8.1,
+      "total": 405.0
+     }
+    ],
+    "net": 448.8,
+    "discount": 0.0,
+    "vat": 89.76,
+    "total": 538.56,
+    "due": "2025-07-24",
+    "iban": "XX760000000069765368"
+   },
+   "tokens": 781,
+   "seconds": 30.8
+  },
+  {
+   "file": "invoice_136.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "SS-25-136",
+    "supplier": "Selby Screws",
+    "contract": "SS-5583",
+    "date": "2025-08-05",
+    "lines": [
+     {
+      "item": "wood screw box",
+      "count": 6.0,
+      "price": 7.3,
+      "total": 43.8
+     },
+     {
+      "item": "metal screw box",
+      "count": 6.0,
+      "price": 8.6,
+      "total": 51.6
+     }
+    ],
+    "net": 95.4,
+    "discount": 0.0,
+    "vat": 19.08,
+    "total": 114.48,
+    "due": "2025-09-04",
+    "iban": "XX760000000069765368"
+   },
+   "tokens": 789,
+   "seconds": 31.2
+  },
+  {
+   "file": "invoice_137.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "SS-26-137",
+    "supplier": "Selby Screws",
+    "contract": "SS-5583",
+    "date": "2026-01-27",
+    "lines": [
+     {
+      "item": "Wood screw box",
+      "count": 50.0,
+      "price": 7.3,
+      "total": 365.0
+     },
+     {
+      "item": "Metal screw box",
+      "count": 50.0,
+      "price": 8.6,
+      "total": 430.0
+     }
+    ],
+    "net": 795.0,
+    "discount": 0.0,
+    "vat": 159.0,
+    "total": 954.0,
+    "due": "2026-02-26",
+    "iban": "XX760000000069765368"
+   },
+   "tokens": 805,
+   "seconds": 32.2
+  },
+  {
+   "file": "invoice_138.pdf",
+   "fault": "ended",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "ended"
+   ],
+   "why": [
+    "The contract ended on 2026-01-31, the invoice is from 2026-02-10."
+   ],
+   "newest_wins": [
+    "ended"
+   ],
+   "problems": [],
+   "form": {
+    "number": "SS-26-138",
+    "supplier": "Selby Screws",
+    "contract": "SS-5583",
+    "date": "2026-02-10",
+    "lines": [
+     {
+      "item": "wood screw box",
+      "count": 50.0,
+      "price": 7.3,
+      "total": 365.0
+     },
+     {
+      "item": "metal screw box",
+      "count": 50.0,
+      "price": 8.6,
+      "total": 430.0
+     }
+    ],
+    "net": 795.0,
+    "discount": 0.0,
+    "vat": 159.0,
+    "total": 954.0,
+    "due": "2026-03-12",
+    "iban": "XX760000000069765368"
+   },
+   "tokens": 793,
+   "seconds": 33.0
+  },
+  {
+   "file": "invoice_139.pdf",
+   "fault": "duplicate",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "duplicate"
+   ],
+   "why": [
+    "Invoice LL-25-103 was already received as invoice_103.pdf."
+   ],
+   "newest_wins": [
+    "contract",
+    "duplicate"
+   ],
+   "problems": [],
+   "form": {
+    "number": "LL-25-103",
+    "supplier": "Lindgate Lighting",
+    "contract": "LL-7310",
+    "date": "2025-05-06",
+    "lines": [
+     {
+      "item": "ceiling lamp",
+      "count": 50.0,
+      "price": 57.5,
+      "total": 2875.0
+     },
+     {
+      "item": "lamp cable",
+      "count": 6.0,
+      "price": 3.8,
+      "total": 22.8
+     }
+    ],
+    "net": 2897.8,
+    "discount": 115.91,
+    "vat": 556.38,
+    "total": 3338.27,
+    "due": "2025-06-05",
+    "iban": "XX880000000053345671"
+   },
+   "tokens": 847,
+   "seconds": 27.5
+  },
+  {
+   "file": "invoice_140.pdf",
+   "fault": "duplicate",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "duplicate"
+   ],
+   "why": [
+    "Invoice PM-25-121 was already received as invoice_121.pdf."
+   ],
+   "newest_wins": [
+    "duplicate"
+   ],
+   "problems": [],
+   "form": {
+    "number": "PM-25-121",
+    "supplier": "Pendle Motors",
+    "contract": "PM-6128",
+    "date": "2025-09-16",
+    "lines": [
+     {
+      "item": "Lift motor",
+      "count": 24.0,
+      "price": 92.0,
+      "total": 2208.0
+     },
+     {
+      "item": "Hinge motor",
+      "count": 6.0,
+      "price": 41.5,
+      "total": 249.0
+     }
+    ],
+    "net": 2457.0,
+    "discount": 122.85,
+    "vat": 466.83,
+    "total": 2800.98,
+    "due": "2025-10-16",
+    "iban": "XX950000000062728355"
+   },
+   "tokens": 843,
+   "seconds": 33.2
+  }
+ ],
+ "questions": [
+  {
+   "id": "r01",
+   "question": "What does one ceiling lamp from Lindgate Lighting cost now?",
+   "want": 57.5,
+   "ok": true,
+   "answer": "Lindgate Lighting: 57.50 EUR per unit, valid since 2025-04-01 [LL-7310_2025-01-27_amendment.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Lindgate Lighting",
+    "what": "price",
+    "item": "ceiling lamp"
+   },
+   "source": "LL-7310_2025-01-27_amendment.pdf",
+   "newest_wins": 57.5,
+   "tokens": 280
+  },
+  {
+   "id": "r02",
+   "question": "What did one ceiling lamp from Lindgate Lighting cost on 31 March 2025?",
+   "want": 54.0,
+   "ok": true,
+   "answer": "Lindgate Lighting: on 2025-03-31 54.00 EUR per unit, valid since 2024-02-12 [LL-7310_2024-02-12_contract.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Lindgate Lighting",
+    "what": "price",
+    "item": "ceiling lamp"
+   },
+   "source": "LL-7310_2024-02-12_contract.pdf",
+   "newest_wins": 57.5,
+   "tokens": 281
+  },
+  {
+   "id": "r03",
+   "question": "Lindgate Lighting announced a new price for the lamp cable. What is it today?",
+   "want": 3.8,
+   "ok": true,
+   "answer": "Lindgate Lighting: 3.80 EUR per unit, valid since 2024-02-12 [LL-7310_2024-02-12_contract.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Lindgate Lighting",
+    "what": "price",
+    "item": "lamp cable"
+   },
+   "source": "LL-7310_2024-02-12_contract.pdf",
+   "newest_wins": 3.8,
+   "tokens": 288
+  },
+  {
+   "id": "r04",
+   "question": "How much discount do we get from Lindgate Lighting at present?",
+   "want": 4,
+   "ok": true,
+   "answer": "Lindgate Lighting: 4 percent discount, valid since 2025-04-01 [LL-7310_2025-01-27_amendment.pdf].",
+   "wanted": {
+    "wish": "discount_percent",
+    "supplier": "Lindgate Lighting",
+    "what": "discount_percent",
+    "item": "none of these"
+   },
+   "source": "LL-7310_2025-01-27_amendment.pdf",
+   "newest_wins": null,
+   "tokens": 281
+  },
+  {
+   "id": "r05",
+   "question": "How much discount did we get from Lindgate Lighting on 3 March 2025?",
+   "want": 3,
+   "ok": true,
+   "answer": "Lindgate Lighting: on 2025-03-03 3 percent discount, valid since 2024-02-12 [LL-7310_2024-02-12_contract.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Lindgate Lighting",
+    "what": "discount_percent",
+    "item": "none of these"
+   },
+   "source": "LL-7310_2024-02-12_contract.pdf",
+   "newest_wins": null,
+   "tokens": 293
+  },
+  {
+   "id": "r06",
+   "question": "Where do we send the money for Morven Plastics today?",
+   "want": "XX980000000089913424",
+   "ok": false,
+   "answer": "Morven Plastics: 14 days to pay, valid since 2024-04-15 [MP-2046_2024-04-15_contract.pdf].",
+   "wanted": {
+    "wish": "iban",
+    "supplier": "Morven Plastics",
+    "what": "payment_days",
+    "item": "drawer insert, plastic tray"
+   },
+   "source": "MP-2046_2024-04-15_contract.pdf",
+   "newest_wins": null,
+   "tokens": 285
+  },
+  {
+   "id": "r07",
+   "question": "Bank account of Morven Plastics on 1 April 2025?",
+   "want": "XX170000000055691342",
+   "ok": true,
+   "answer": "Morven Plastics: on 2025-04-01 account XX170000000055691342, valid since 2024-04-15 [MP-2046_2024-04-15_contract.pdf].",
+   "wanted": {
+    "wish": "iban",
+    "supplier": "Morven Plastics",
+    "what": "price",
+    "item": "none of these"
+   },
+   "source": "MP-2046_2024-04-15_contract.pdf",
+   "newest_wins": null,
+   "tokens": 286
+  },
+  {
+   "id": "r08",
+   "question": "What was a drawer insert from Morven Plastics in November 2025?",
+   "want": 6.2,
+   "ok": true,
+   "answer": "Morven Plastics: on 2025-11-01 6.20 EUR per unit, valid since 2024-04-15 [MP-2046_2024-04-15_contract.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Morven Plastics",
+    "what": "price",
+    "item": "drawer insert"
+   },
+   "source": "MP-2046_2024-04-15_contract.pdf",
+   "newest_wins": 6.75,
+   "tokens": 285
+  },
+  {
+   "id": "r09",
+   "question": "Price of a drawer insert from Morven Plastics now?",
+   "want": 6.75,
+   "ok": true,
+   "answer": "Morven Plastics: 6.75 EUR per unit, valid since 2025-12-01 [MP-2046_2025-09-22_amendment.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Morven Plastics",
+    "what": "price",
+    "item": "drawer insert"
+   },
+   "source": "MP-2046_2025-09-22_amendment.pdf",
+   "newest_wins": 6.75,
+   "tokens": 279
+  },
+  {
+   "id": "r10",
+   "question": "How many days do we have to pay Morven Plastics?",
+   "want": 14,
+   "ok": true,
+   "answer": "Morven Plastics: 14 days to pay, valid since 2024-04-15 [MP-2046_2024-04-15_contract.pdf].",
+   "wanted": {
+    "wish": "Find out what this question about supplier contracts asks for. Do not answer it.",
+    "supplier": "Morven Plastics",
+    "what": "payment_days",
+    "item": "drawer insert, plastic tray"
+   },
+   "source": "MP-2046_2024-04-15_contract.pdf",
+   "newest_wins": null,
+   "tokens": 301
+  },
+  {
+   "id": "r11",
+   "question": "By when do we have to pay an invoice from Narwick Tiles, in days?",
+   "want": 30,
+   "ok": false,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "payment_days",
+    "supplier": "Narwick Tiles",
+    "what": "price",
+    "item": "floor tile or wall tile"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 286
+  },
+  {
+   "id": "r12",
+   "question": "How many days did Narwick Tiles give us to pay in April 2025?",
+   "want": 45,
+   "ok": true,
+   "answer": "Narwick Tiles: on 2025-04-01 45 days to pay, valid since 2024-01-08 [NT-8815_2024-01-08_contract.pdf].",
+   "wanted": {
+    "wish": "payment_days",
+    "supplier": "Narwick Tiles",
+    "what": "price",
+    "item": "floor tile, wall tile"
+   },
+   "source": "NT-8815_2024-01-08_contract.pdf",
+   "newest_wins": null,
+   "tokens": 291
+  },
+  {
+   "id": "r13",
+   "question": "What does Narwick Tiles charge for a floor tile today?",
+   "want": 1.75,
+   "ok": true,
+   "answer": "Narwick Tiles: 1.75 EUR per unit, valid since 2025-10-01 [NT-8815_2025-07-28_amendment.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Narwick Tiles",
+    "what": "price",
+    "item": "floor tile"
+   },
+   "source": "NT-8815_2025-07-28_amendment.pdf",
+   "newest_wins": 1.75,
+   "tokens": 280
+  },
+  {
+   "id": "r14",
+   "question": "What did a wall tile from Narwick Tiles cost in September 2025?",
+   "want": 0.95,
+   "ok": true,
+   "answer": "Narwick Tiles: on 2025-09-01 0.95 EUR per unit, valid since 2024-01-08 [NT-8815_2024-01-08_contract.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Narwick Tiles",
+    "what": "something else",
+    "item": "wall tile"
+   },
+   "source": "NT-8815_2024-01-08_contract.pdf",
+   "newest_wins": null,
+   "tokens": 277
+  },
+  {
+   "id": "r15",
+   "question": "Until when did the agreement with Oakhurst Glue run?",
+   "want": "2025-09-30",
+   "ok": true,
+   "answer": "Oakhurst Glue: ends on 2025-09-30, valid since 2025-09-30 [OG-3397_2025-05-26_termination.pdf].",
+   "wanted": {
+    "wish": "end_date",
+    "supplier": "Oakhurst Glue",
+    "what": "end_date",
+    "item": "none of these"
+   },
+   "source": "OG-3397_2025-05-26_termination.pdf",
+   "newest_wins": null,
+   "tokens": 279
+  },
+  {
+   "id": "r16",
+   "question": "How much was wood glue from Oakhurst Glue in August 2025?",
+   "want": 12.4,
+   "ok": true,
+   "answer": "Oakhurst Glue: on 2025-08-01 12.40 EUR per unit, valid since 2024-05-21 [OG-3397_2024-05-21_contract.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Oakhurst Glue",
+    "what": "something else",
+    "item": "wood glue"
+   },
+   "source": "OG-3397_2024-05-21_contract.pdf",
+   "newest_wins": null,
+   "tokens": 287
+  },
+  {
+   "id": "r17",
+   "question": "What is the notice period at Oakhurst Glue?",
+   "want": 1,
+   "ok": true,
+   "answer": "Oakhurst Glue: 1 months of notice, valid since 2024-05-21 [OG-3397_2024-05-21_contract.pdf].",
+   "wanted": {
+    "wish": "Find out what this question about supplier contracts asks for. Do not answer it.",
+    "supplier": "Oakhurst Glue",
+    "what": "notice_months",
+    "item": "none of these"
+   },
+   "source": "OG-3397_2024-05-21_contract.pdf",
+   "newest_wins": null,
+   "tokens": 298
+  },
+  {
+   "id": "r18",
+   "question": "What did a lift motor from Pendle Motors cost on 30 August 2025?",
+   "want": 96.0,
+   "ok": true,
+   "answer": "Pendle Motors: on 2025-08-30 96.00 EUR per unit, valid since 2024-03-04 [PM-6128_2024-03-04_contract.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Pendle Motors",
+    "what": "price",
+    "item": "lift motor"
+   },
+   "source": "PM-6128_2024-03-04_contract.pdf",
+   "newest_wins": 92.0,
+   "tokens": 291
+  },
+  {
+   "id": "r19",
+   "question": "And what does a lift motor from Pendle Motors cost today?",
+   "want": 92.0,
+   "ok": true,
+   "answer": "Pendle Motors: 92.00 EUR per unit, valid since 2025-09-01 [PM-6128_2025-06-30_amendment.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Pendle Motors",
+    "what": "price",
+    "item": "lift motor"
+   },
+   "source": "PM-6128_2025-06-30_amendment.pdf",
+   "newest_wins": 92.0,
+   "tokens": 279
+  },
+  {
+   "id": "r20",
+   "question": "Which account did Pendle Motors use on 20 October 2025?",
+   "want": "XX950000000062728355",
+   "ok": true,
+   "answer": "Pendle Motors: on 2025-10-20 account XX950000000062728355, valid since 2024-03-04 [PM-6128_2024-03-04_contract.pdf].",
+   "wanted": {
+    "wish": "Find out what this question about supplier contracts asks for. Do not answer it.",
+    "supplier": "Pendle Motors",
+    "what": "iban",
+    "item": "none of these"
+   },
+   "source": "PM-6128_2024-03-04_contract.pdf",
+   "newest_wins": null,
+   "tokens": 303
+  },
+  {
+   "id": "r21",
+   "question": "Which account does Pendle Motors use today?",
+   "want": "XX300000000100283560",
+   "ok": true,
+   "answer": "Pendle Motors: account XX300000000100283560, valid since 2025-11-01 [PM-6128_2025-10-13_bank-letter.pdf].",
+   "wanted": {
+    "wish": "iban",
+    "supplier": "Pendle Motors",
+    "what": "iban",
+    "item": "hinge motor, lift motor"
+   },
+   "source": "PM-6128_2025-10-13_bank-letter.pdf",
+   "newest_wins": null,
+   "tokens": 275
+  },
+  {
+   "id": "r22",
+   "question": "How many percent does Pendle Motors take off our invoices?",
+   "want": 5,
+   "ok": true,
+   "answer": "Pendle Motors: 5 percent discount, valid since 2024-03-04 [PM-6128_2024-03-04_contract.pdf].",
+   "wanted": {
+    "wish": "discount_percent",
+    "supplier": "Pendle Motors",
+    "what": "discount_percent",
+    "item": "hinge motor, lift motor"
+   },
+   "source": "PM-6128_2024-03-04_contract.pdf",
+   "newest_wins": null,
+   "tokens": 280
+  },
+  {
+   "id": "r23",
+   "question": "What did a granite top from Quarry Stone cost in June 2025?",
+   "want": 310.0,
+   "ok": true,
+   "answer": "Quarry Stone: on 2025-06-01 310.00 EUR per unit, valid since 2024-06-17 [QS-1954_2024-06-17_contract.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Quarry Stone",
+    "what": "something else",
+    "item": "granite top"
+   },
+   "source": "QS-1954_2024-06-17_contract.pdf",
+   "newest_wins": null,
+   "tokens": 285
+  },
+  {
+   "id": "r24",
+   "question": "What is the price of a granite top from Quarry Stone at the moment?",
+   "want": 325.0,
+   "ok": true,
+   "answer": "Quarry Stone: 325.00 EUR per unit, valid since 2025-07-15 [QS-1954_2025-06-10_amendment.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Quarry Stone",
+    "what": "price",
+    "item": "granite top"
+   },
+   "source": "QS-1954_2025-06-10_amendment.pdf",
+   "newest_wins": 325.0,
+   "tokens": 282
+  },
+  {
+   "id": "r25",
+   "question": "How long in advance do we have to give notice to Rushford Freight?",
+   "want": 3,
+   "ok": true,
+   "answer": "Rushford Freight: 3 months of notice, valid since 2025-06-01 [RF-4071_2025-04-07_amendment.pdf].",
+   "wanted": {
+    "wish": "notice_months",
+    "supplier": "Rushford Freight",
+    "what": "notice_months",
+    "item": "one return trip, one van delivery"
+   },
+   "source": "RF-4071_2025-04-07_amendment.pdf",
+   "newest_wins": null,
+   "tokens": 290
+  },
+  {
+   "id": "r26",
+   "question": "What was the notice period with Rushford Freight on 12 May 2025?",
+   "want": 2,
+   "ok": true,
+   "answer": "Rushford Freight: on 2025-05-12 2 months of notice, valid since 2024-02-27 [RF-4071_2024-02-27_contract.pdf].",
+   "wanted": {
+    "wish": "notice_months",
+    "supplier": "Rushford Freight",
+    "what": "notice_months",
+    "item": "one return trip, one van delivery"
+   },
+   "source": "RF-4071_2024-02-27_contract.pdf",
+   "newest_wins": null,
+   "tokens": 286
+  },
+  {
+   "id": "r27",
+   "question": "How many days to pay did we have with Rushford Freight in May 2025?",
+   "want": 10,
+   "ok": true,
+   "answer": "Rushford Freight: on 2025-05-01 10 days to pay, valid since 2024-02-27 [RF-4071_2024-02-27_contract.pdf].",
+   "wanted": {
+    "wish": "payment_days",
+    "supplier": "Rushford Freight",
+    "what": "price",
+    "item": "one return trip, one van delivery"
+   },
+   "source": "RF-4071_2024-02-27_contract.pdf",
+   "newest_wins": null,
+   "tokens": 293
+  },
+  {
+   "id": "r28",
+   "question": "What does Rushford Freight want for a van delivery now?",
+   "want": 51.0,
+   "ok": false,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Rushford Freight",
+    "what": "price",
+    "item": "one return trip, one van delivery"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 284
+  },
+  {
+   "id": "r29",
+   "question": "When did our agreement with Selby Screws end?",
+   "want": "2026-01-31",
+   "ok": true,
+   "answer": "Selby Screws: ends on 2026-01-31, valid since 2026-01-31 [SS-5583_2025-10-20_termination.pdf].",
+   "wanted": {
+    "wish": "end_date",
+    "supplier": "Selby Screws",
+    "what": "end_date",
+    "item": "none of these"
+   },
+   "source": "SS-5583_2025-10-20_termination.pdf",
+   "newest_wins": null,
+   "tokens": 277
+  },
+  {
+   "id": "r30",
+   "question": "Price of a metal screw box from Selby Screws in May 2025?",
+   "want": 8.1,
+   "ok": true,
+   "answer": "Selby Screws: on 2025-05-01 8.10 EUR per unit, valid since 2024-07-01 [SS-5583_2024-07-01_contract.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Selby Screws",
+    "what": "price",
+    "item": "metal screw box"
+   },
+   "source": "SS-5583_2024-07-01_contract.pdf",
+   "newest_wins": 8.6,
+   "tokens": 285
+  },
+  {
+   "id": "r31",
+   "question": "Does Quarry Stone give us a discount?",
+   "want": null,
+   "ok": true,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Quarry Stone",
+    "what": "discount_percent",
+    "item": "granite top, marble top"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 275
+  },
+  {
+   "id": "r32",
+   "question": "When does the agreement with Narwick Tiles end?",
+   "want": null,
+   "ok": true,
+   "answer": "No end date has been agreed.",
+   "wanted": {
+    "wish": "end_date",
+    "supplier": "Narwick Tiles",
+    "what": "end_date",
+    "item": "floor tile, wall tile"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 278
+  },
+  {
+   "id": "r33",
+   "question": "What does a desk lamp from Lindgate Lighting cost?",
+   "want": null,
+   "ok": true,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Lindgate Lighting",
+    "what": "price",
+    "item": "desk lamp"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 278
+  },
+  {
+   "id": "r34",
+   "question": "How many years of guarantee does Pendle Motors give on a hinge motor?",
+   "want": null,
+   "ok": true,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "Find out what this question about supplier contracts asks for. Do not answer it.",
+    "supplier": "Pendle Motors",
+    "what": "something else",
+    "item": "hinge motor"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 300
+  },
+  {
+   "id": "r35",
+   "question": "What does Tarn Textiles charge for a curtain?",
+   "want": null,
+   "ok": true,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Tarn Textiles",
+    "what": "price",
+    "item": "curtain"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 278
+  },
+  {
+   "id": "r36",
+   "question": "What did a marble top from Quarry Stone cost in May 2024?",
+   "want": null,
+   "ok": true,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Quarry Stone",
+    "what": "something else",
+    "item": "marble top"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 285
+  }
+ ]
+}

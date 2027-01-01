@@ -4,9 +4,8 @@ uv run python evals/report.py
 """
 
 import json
-import random
+import math
 import re
-import statistics
 import sys
 from pathlib import Path
 
@@ -48,11 +47,11 @@ def stopped(run: dict) -> int:
     return sum(not b["fault"] and b["status"] != "payable" for b in run["invoices"])
 
 
-def interval(values: list[float]) -> tuple[float, float]:
-    """95 percent bootstrap interval of a mean. The invoices are resampled, not the repeats."""
-    dice = random.Random(0)
-    means = sorted(statistics.fmean(dice.choices(values, k=len(values))) for _ in range(5000))
-    return means[125], means[4874]
+def interval(right: int, n: int) -> tuple[float, float]:
+    """95 percent Wilson interval of a share. It stays honest when everything was right."""
+    z, p = 1.96, right / n
+    middle, width = p + z * z / (2 * n), z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return (middle - width) / (1 + z * z / n), (middle + width) / (1 + z * z / n)
 
 
 def main_table() -> str:
@@ -66,7 +65,7 @@ def main_table() -> str:
     ]
     for system, name in NAMES.items():
         if run := load(system, 0):
-            low, high = interval([float(good(b)) for b in run["invoices"]])
+            low, high = interval(sum(map(good, run["invoices"])), len(bills))
             out.append(
                 f"| {name} | {sum(map(good, run['invoices']))} | {low:.0%} to {high:.0%} | {caught(run)} "
                 f"| {stopped(run)} | {sum(q['ok'] for q in run['questions'])} |"
