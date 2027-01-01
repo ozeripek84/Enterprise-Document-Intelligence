@@ -73,8 +73,8 @@ def ask(question: str, ledger: Ledger, model: BaseChatModel, today: str, role: s
         "source": "",
         "history": [],
     }
-    if want and want.what == "something else" and (named := want.wish.strip().lower().replace(" ", "_")) in UNIT:
-        want.what = named  # its own words name a box of the list, only the wrong box was ticked
+    if want and (named := want.wish.strip().lower().replace(" ", "_")) in UNIT:
+        want.what = named  # its own words name a box of the list, and sometimes it ticks another one
     supplier = next((s for s in ledger.suppliers if want and s.lower() == want.supplier.strip().lower()), None)
     if not supplier or want.what not in UNIT:
         return result | {"answer": "I cannot find that in the contracts."}

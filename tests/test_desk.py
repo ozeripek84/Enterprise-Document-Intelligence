@@ -44,6 +44,20 @@ def form_of(file: str) -> dict:
     }
 
 
+def boxes(form: dict) -> dict:
+    """The list of values as the form with a box for every thing, which the model fills in."""
+    empty = {"value": "", "valid_from": "", "quote": ""}
+    out = {k: v for k, v in form.items() if k != "values"} | {"prices": []}
+    out |= dict.fromkeys(("payment_days", "notice_months", "discount_percent", "iban", "end_date"), empty)
+    for v in form["values"]:
+        box = {k: v[k] for k in empty}
+        if v["what"] == "price":
+            out["prices"].append(box | {"item": v["item"]})
+        else:
+            out[v["what"]] = box
+    return out
+
+
 class Reader:
     """Plays the model. mistakes: {file: [changed form, ...]} are handed in before the right form."""
 
@@ -64,6 +78,7 @@ class Reader:
                     }
                 left = outer.mistakes.get(outer.file)
                 form = form_of(outer.file) | (left.pop(0) if left else {})
+                form = boxes(form) if "values" in form else form
                 return {"parsed": schema(**form), "raw": AIMessage("")}
 
         return Form()
@@ -169,19 +184,19 @@ def test_the_grader_reads_free_text_as_a_person_would():
 
 def test_code_rewrites_what_a_model_likes_to_write_differently():
     from doc_desk.ask import day_of
-    from doc_desk.forms import Invoice, Paper, iso
+    from doc_desk.forms import Invoice, PaperForm, iso
 
     assert iso("15 January 2024") == iso("January 15, 2024") == iso("2024-01-15") == "2024-01-15"
     assert iso("some day") == "some day"
-    value = {
-        "what": "payment_days",
-        "item": "invoice",
-        "value": "30",
-        "valid_from": "1 May 2025",
-        "quote": "30 days",
-    }
-    paper = Paper(supplier="A", contract="A-1", signed="1 May 2025", values=[value])
-    assert paper.values[0].item == "" and paper.values[0].valid_from == "2025-05-01"
+    value = {"what": "payment_days", "item": "", "value": "30", "valid_from": "1 May 2025", "quote": "30 days"}
+    end = {"what": "end_date", "item": "", "value": "31 May 2025", "valid_from": "1 May 2025", "quote": "31 May 2025"}
+    paper = PaperForm(
+        **boxes({"supplier": "A", "contract": "A-1", "signed": "1 May 2025", "values": [value, end]})
+    ).paper()
+    assert [(v.what, v.value, v.valid_from) for v in paper.values] == [
+        ("payment_days", "30", "2025-05-01"),
+        ("end_date", "2025-05-31", "2025-05-31"),
+    ]
     bill = {"number": "1", "supplier": "A", "contract": "A-1", "date": "1 May 2025", "lines": [], "net": 10,
             "discount": -1, "vat": 1, "total": 10, "due": "2025-06-01", "iban": "X"}  # fmt: skip
     assert Invoice(**bill).discount == 1
@@ -232,3 +247,26 @@ def test_a_wrong_tick_is_corrected_by_the_models_own_words(full):
             return {"parsed": want, "raw": AIMessage("")}
 
     assert ask("How much is a saw blade?", full[1], Ticks(), TODAY)["value"] == 17.6
+
+
+def test_a_value_needs_a_quote_about_the_same_thing():
+    file = "JC-0078_2024-01-20_contract.pdf"
+    form = form_of(file)
+    tax = {"what": "discount_percent", "item": "", "value": "20", "valid_from": "2024-01-20",
+           "quote": "Value added tax of 20 percent is added."}  # fmt: skip
+    out, _ = work([file], Reader({file: [{"values": [*form["values"], tax]}]}))
+    assert out[file]["tries"] == 2 and out[file]["status"] == "filed"
+    assert not any(v["what"] == "discount_percent" for v in out[file]["form"]["values"])
+
+
+def test_the_old_value_is_not_the_new_one():
+    file = "BS-2204_2025-02-10_amendment.pdf"
+    old = form_of(file)["values"][0] | {"value": "48.50", "quote": "costs 52.00 EUR instead of 48.50 EUR."}
+    out, ledger = work([file], Reader({file: [{"values": [old]}]}))
+    assert out[file]["tries"] == 2 and ledger.at("Bergholt Steel", "price", "steel sheet", TODAY).value == 52.0
+
+
+def test_a_rate_is_not_an_amount():
+    for file in ("invoice_020.pdf", "invoice_001.pdf"):  # the second one is dated 20 March
+        out, _ = work([file], Reader({file: [{"vat": 20.0}]}))
+        assert out[file]["tries"] == 2 and not out[file]["problems"]
