@@ -33,11 +33,7 @@ def form_of(file: str) -> dict:
         value = MONEY.get(v["what"], "{:g}").format(v["value"])
         unit = {"payment_days": " days", "notice_months": " month", "discount_percent": " percent"}
         on_page = words(v["value"]) if v["what"] == "end_date" else value + unit.get(v["what"], "")
-        at = (
-            text.index(on_page)
-            if v["what"] != "price"
-            else text.index(on_page, text.lower().index(v["item"]))
-        )
+        at = text.index(on_page) if v["what"] != "price" else text.index(on_page, text.lower().index(v["item"]))
         quote = text[max(0, at - 40) : at + len(on_page) + 12]
         values.append(v | {"value": value, "quote": quote[quote.index(" ") + 1 :].rsplit(" ", 1)[0]})
     return {
@@ -142,12 +138,8 @@ def test_a_person_decides_about_new_values_and_held_invoices():
         desk.invoke(Command(resume=answer), thread)
         assert bool(ledger.suppliers) is filed
         reader.file, thread = bad, {"configurable": {"thread_id": f"bill-{answer}"}}
-        assert desk.invoke({"file": bad}, thread)[
-            "__interrupt__"
-        ]  # no contract with this supplier is known
-        assert desk.invoke(Command(resume=answer), thread)["status"] == (
-            "payable" if answer is True else "held"
-        )
+        assert desk.invoke({"file": bad}, thread)["__interrupt__"]  # no contract with this supplier is known
+        assert desk.invoke(Command(resume=answer), thread)["status"] == ("payable" if answer is True else "held")
 
 
 def test_only_finance_sees_bank_accounts(full):
@@ -156,7 +148,7 @@ def test_only_finance_sees_bank_accounts(full):
             return self
 
         def invoke(self, messages):
-            want = Wanted(supplier="Dorn Logistics", what="iban", item="")
+            want = Wanted(wish="", supplier="Dorn Logistics", what="iban", item="")
             return {"parsed": want, "raw": AIMessage("")}
 
     _, ledger = full
@@ -196,6 +188,31 @@ def test_code_rewrites_what_a_model_likes_to_write_differently():
     assert day_of("What did it cost on 15 March 2025?", TODAY) == "2025-03-15"
     assert day_of("What did it cost in February 2025?", TODAY) == "2025-02-01"
     assert day_of("What does it cost?", TODAY) == TODAY
+
+
+def test_an_article_is_only_its_name_and_an_empty_entry_is_dropped():
+    from doc_desk.forms import article
+
+    for text in ("12 x drill set at 139.00 EUR", "drill set, 12 units, 139.00 EUR each", "drill set"):
+        assert article(text) == "drill set"
+    file = "JC-0078_2024-01-20_contract.pdf"
+    form = form_of(file)
+    empty = form["values"][0] | {"what": "end_date", "item": "", "value": "null", "quote": "null"}
+    out, _ = work([file], Reader({file: [{"values": [*form["values"], empty]}]}))
+    assert out[file]["tries"] == 1 and len(out[file]["form"]["values"]) == len(form["values"])
+
+
+def test_the_model_may_not_answer_about_another_article(full):
+    class Mixes:
+        def with_structured_output(self, schema, include_raw):
+            return self
+
+        def invoke(self, messages):
+            want = Wanted(wish="price", supplier="Bergholt Steel", what="price", item="steel sheet")
+            return {"parsed": want, "raw": AIMessage("")}
+
+    assert ask("How much is a steel tube?", full[1], Mixes(), TODAY)["value"] is None
+    assert ask("How much is a steel sheet?", full[1], Mixes(), TODAY)["value"] == 52.0
 
 
 def test_the_buyer_is_never_the_supplier():

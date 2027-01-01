@@ -30,11 +30,12 @@ def iso(text: str) -> str:
 Day = Annotated[str, AfterValidator(iso)]  # the model copies, the code rewrites
 
 
+NOTHING = {"", "-", "null", "none", "n/a", "not set", "not specified"}  # how models fill in a box that has no value
+
+
 class Value(BaseModel):
     what: What
-    item: str = Field(
-        description="for a price: the name of the article, without its price. Otherwise empty"
-    )
+    item: str = Field(description="for a price: the name of the article, without its price. Otherwise empty")
     value: str = Field(description="only the value, for example 52.00 or 30 or XX12... or 2026-03-31")
     valid_from: Day = Field(description="first day on which it is valid, as YYYY-MM-DD")
     quote: str = Field(description="the sentence or line it stands in, copied exactly")
@@ -54,9 +55,22 @@ class Paper(BaseModel):
     signed: Day = Field(description="day of signature, or the date of the letter, as YYYY-MM-DD")
     values: list[Value]
 
+    @model_validator(mode="after")
+    def an_empty_entry_says_nothing(self):
+        self.values = [v for v in self.values if v.value.strip().lower() not in NOTHING]
+        return self
+
+
+def article(text: str) -> str:
+    """Only the name: '12 x drill set at 139.00 EUR' and 'Drill set, 12 units, 139.00 EUR each' are both a drill set."""
+    text = re.sub(r"^\s*\d+\s*(?:x|×|units? of)\s+", "", text, flags=re.I)
+    return re.split(r",|\s+at\s+\d", text)[0].strip()
+
 
 class Line(BaseModel):
-    item: str
+    item: Annotated[str, AfterValidator(article)] = Field(
+        description="only the name of the article, without count and price"
+    )
     count: float
     price: float
     total: float
@@ -162,8 +176,6 @@ def check_invoice(bill: Invoice, text: str) -> list[str]:
         if flat(line.item) not in page:
             problems.append(f"article '{line.item}' is not in the document")
         problems += [
-            f"{line.item}: {n} is not in the document"
-            for n in (line.count, line.price, line.total)
-            if n not in numbers
+            f"{line.item}: {n} is not in the document" for n in (line.count, line.price, line.total) if n not in numbers
         ]
     return problems

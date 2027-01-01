@@ -25,10 +25,7 @@ REPEAT_TEMPERATURE = 0.7  # seed 0 is the real setting, temperature 0; other see
 
 def same_values(got: list[dict], want: list[dict]) -> dict:
     """Which values of a contract paper were read right: what, article, value and first day."""
-    a = {
-        (v["what"], v["item"].strip().lower(), as_value(v["what"], v["value"]), v["valid_from"])
-        for v in got
-    }
+    a = {(v["what"], v["item"].strip().lower(), as_value(v["what"], v["value"]), v["valid_from"]) for v in got}
     b = {(v["what"], v["item"], v["value"] if isinstance(v["value"], str) else float(v["value"]), v["valid_from"]) for v in want}  # fmt: skip
     return {"right": len(a & b), "wanted": len(b), "extra": len(a - b)}
 
@@ -45,9 +42,7 @@ def says(text: str, value: float | str | None) -> bool:
         return value in text.replace(" ", "")
     for n, word in enumerate(WORDS, start=1):
         text = re.sub(rf"\b{word}\b", str(n), text, flags=re.I)
-    return any(
-        abs(float(n.replace(",", "")) - value) < 1e-6 for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text)
-    )
+    return any(abs(float(n.replace(",", "")) - value) < 1e-6 for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text))
 
 
 def desk(llm, papers: list[str], bills: list[str], questions: list[tuple]) -> dict:
@@ -92,15 +87,11 @@ def desk(llm, papers: list[str], bills: list[str], questions: list[tuple]) -> di
     for q in questions:
         want, got = right_answer(q), ask(q[1], ledger, llm, TODAY)
         w = got["wanted"]
-        entry = (
-            newest.at(q[2], w["what"], w["item"], "9999-12-31") if w and got["value"] is not None else None
-        )
+        entry = newest.at(q[2], w["what"], w["item"], "9999-12-31") if w and got["value"] is not None else None
         out["questions"].append({
             "id": q[0], "question": q[1], "want": want, "ok": got["value"] == want, "answer": got["answer"],
             "wanted": w, "source": got["source"], "newest_wins": entry.value if entry else None, "tokens": got["tokens"]})  # fmt: skip
-        print(
-            q[0], "ok  " if got["value"] == want else "FAIL", got["answer"], "| right:", want, w, flush=True
-        )
+        print(q[0], "ok  " if got["value"] == want else "FAIL", got["answer"], "| right:", want, w, flush=True)
     return out
 
 
@@ -133,9 +124,7 @@ def main() -> None:
     args.add_argument("--seed", type=int, default=0)
     args = args.parse_args()
     temperature = REPEAT_TEMPERATURE if args.seed else 0
-    mine = (
-        (lambda d: d["supplier"] in TRIAL) if args.set == "dev" else (lambda d: d["supplier"] not in TRIAL)
-    )
+    mine = (lambda d: d["supplier"] in TRIAL) if args.set == "dev" else (lambda d: d["supplier"] not in TRIAL)
     papers = sorted(
         (f for f, d in TRUTH["documents"].items() if mine(d)), key=lambda f: TRUTH["documents"][f]["signed"]
     )
@@ -154,9 +143,7 @@ def main() -> None:
         "seed": args.seed,
         "temperature": temperature,
     } | out
-    (folder / f"{args.system}__{args.seed}.json").write_text(
-        json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
-    )
+    (folder / f"{args.system}__{args.seed}.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

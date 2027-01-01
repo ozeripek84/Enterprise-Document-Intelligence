@@ -137,9 +137,7 @@ for n, (name, (ref, signed, items, pay, notice, discount)) in enumerate(S.items(
     if discount:
         pdf.say(f"The buyer receives a discount of {discount} percent on the net amount of every invoice.")
     pdf.say("3. Invoices and payment", bold=True)
-    pdf.say(
-        f"Invoices are due {pay} days after the date of the invoice. The buyer pays to the account {account}."
-    )
+    pdf.say(f"Invoices are due {pay} days after the date of the invoice. The buyer pays to the account {account}.")
     pdf.add_page()
     pdf.say("4. Quality", bold=True)
     pdf.say(
@@ -166,9 +164,7 @@ for n, (name, (ref, signed, items, pay, notice, discount)) in enumerate(S.items(
     for kind, day, start, what, item, value in LATER[name]:
         if what == "iban":
             value = iban(90_000_000 + 7_654_321 * n)
-        before = next(
-            (v["value"] for v in reversed(timeline) if (v["what"], v["item"]) == (what, item)), None
-        )
+        before = next((v["value"] for v in reversed(timeline) if (v["what"], v["item"]) == (what, item)), None)
         pdf = Page("Times" if n % 2 else "Helvetica")
         if kind == "amendment":
             pdf.head(f"Amendment to contract {ref}")
@@ -186,9 +182,7 @@ for n, (name, (ref, signed, items, pay, notice, discount)) in enumerate(S.items(
             pdf.say(
                 f"Dear customer, our costs have risen. We would like to change contract {ref}: from {nice(start)} one unit of {item} should cost {money(value)}."
             )
-            pdf.say(
-                "Please sign the enclosed amendment and send it back to us. We thank you for your understanding."
-            )
+            pdf.say("Please sign the enclosed amendment and send it back to us. We thank you for your understanding.")
             pdf.say(f"{name}, sales department")
         elif kind == "bank letter":
             pdf.head(f"Change of bank account, contract {ref}")
@@ -200,12 +194,8 @@ for n, (name, (ref, signed, items, pay, notice, discount)) in enumerate(S.items(
         else:
             pdf.head(f"Notice of termination, contract {ref}")
             pdf.say(nice(day))
-            pdf.say(
-                f"{US} ends the contract {ref} with {name}. The last day of the contract is {nice(start)}."
-            )
-            pdf.say(
-                "Orders that were made before this day are still delivered and paid. Thank you for the good work."
-            )
+            pdf.say(f"{US} ends the contract {ref} with {name}. The last day of the contract is {nice(start)}.")
+            pdf.say("Orders that were made before this day are still delivered and paid. Thank you for the good work.")
             pdf.say(f"{US}, M. Horak          Received and confirmed: {name}")
         file = save(pdf, f"{ref}_{day}_{kind.replace(' ', '-')}")
         change = {"what": what, "item": item, "value": value, "valid_from": start}
@@ -236,10 +226,7 @@ def invoice(name: str, day: date, fault: str = "", again: dict | None = None) ->
     global number
     number += 1
     ref, items = S[name][0], list(S[name][2])
-    lines = [
-        {"item": i, "count": dice.choice([4, 10, 12, 25, 40]), "price": at(name, "price", i, day)}
-        for i in items
-    ]
+    lines = [{"item": i, "count": dice.choice([4, 10, 12, 25, 40]), "price": at(name, "price", i, day)} for i in items]
     percent, pay, account = (
         at(name, "discount_percent", "", day) or 0,
         at(name, "payment_days", "", day),

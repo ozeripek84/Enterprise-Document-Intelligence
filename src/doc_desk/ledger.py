@@ -35,9 +35,7 @@ class Ledger:
             rows.append(Entry(v.what, v.item.strip().lower(), value, v.valid_from, file, v.quote))
 
     def history(self, supplier: str, what: str, item: str = "") -> list[Entry]:
-        rows = [
-            e for e in self.suppliers.get(supplier, []) if e.what == what and e.item == item.strip().lower()
-        ]
+        rows = [e for e in self.suppliers.get(supplier, []) if e.what == what and e.item == item.strip().lower()]
         return sorted(rows, key=lambda e: e.valid_from)
 
     def at(self, supplier: str, what: str, item: str, day: str) -> Entry | None:

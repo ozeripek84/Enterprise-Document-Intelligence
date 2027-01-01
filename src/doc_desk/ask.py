@@ -6,11 +6,12 @@ from typing import Literal
 from langchain_core.language_models import BaseChatModel
 from pydantic import BaseModel, Field
 
-from doc_desk.forms import MONTHS, dates_in
+from doc_desk.forms import MONTHS, dates_in, flat
 from doc_desk.ledger import Ledger
 
 
 class Wanted(BaseModel):
+    wish: str = Field(description="what the question wants to know, in two or three words")
     supplier: str = Field(description="one name from the list, or empty")
     what: Literal[
         "price",
@@ -30,13 +31,13 @@ Suppliers and their articles
 {suppliers}
 
 what
-price             what one unit of an article costs, now or earlier
+price             how much an article is, what it costs or what we pay for it, now or earlier
 payment_days      how much time we have to pay an invoice
 notice_months     the notice period
 discount_percent  the discount that we get
 iban              the bank account
 end_date          when the contract ends or ended
-something else    anything that is not in this list, for example a guarantee, a penalty or a person"""
+something else    none of these, even if the question names an article: a guarantee, a penalty, a person"""
 
 
 def day_of(question: str, today: str) -> str:
@@ -55,9 +56,7 @@ UNIT = {
     "iban": "account {}",
     "end_date": "ends on {}",
 }
-SECRET = {
-    "iban": {"finance"}
-}  # who may see what; everybody else gets a refusal before anything is looked up
+SECRET = {"iban": {"finance"}}  # who may see what; everybody else gets a refusal before anything is looked up
 
 
 def ask(question: str, ledger: Ledger, model: BaseChatModel, today: str, role: str = "finance") -> dict:
@@ -74,22 +73,17 @@ def ask(question: str, ledger: Ledger, model: BaseChatModel, today: str, role: s
         "source": "",
         "history": [],
     }
-    supplier = next(
-        (s for s in ledger.suppliers if want and s.lower() == want.supplier.strip().lower()), None
-    )
+    supplier = next((s for s in ledger.suppliers if want and s.lower() == want.supplier.strip().lower()), None)
     if not supplier or want.what not in UNIT:
         return result | {"answer": "I cannot find that in the contracts."}
     if role not in SECRET.get(want.what, {role}):
         return result | {"answer": "You are not allowed to see this. Please ask the finance team."}
     day = "9999-12-31" if want.what == "end_date" else day_of(question, today)
     item = want.item if want.what == "price" else ""
-    entry = ledger.at(supplier, want.what, item, day)
+    asked = want.what != "price" or flat(item) in flat(question)  # the model may not choose another article
+    entry = ledger.at(supplier, want.what, item, day) if asked else None
     if not entry:
-        text = (
-            "No end date has been agreed."
-            if want.what == "end_date"
-            else "I cannot find that in the contracts."
-        )
+        text = "No end date has been agreed." if want.what == "end_date" else "I cannot find that in the contracts."
         return result | {"answer": text}
     rows = ledger.history(supplier, want.what, item)
     told = UNIT[want.what].format(entry.value)

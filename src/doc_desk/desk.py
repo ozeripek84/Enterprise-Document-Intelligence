@@ -78,9 +78,7 @@ def build(model: BaseChatModel, ledger: Ledger, ask_person: bool = False, saver=
     """ask_person=False is for measuring: what a person would be asked is written down, but nobody waits."""
 
     def call(schema, system: str, user: str):
-        out = model.with_structured_output(schema, include_raw=True).invoke(
-            [("system", system), ("user", user)]
-        )
+        out = model.with_structured_output(schema, include_raw=True).invoke([("system", system), ("user", user)])
         return out["parsed"], (getattr(out["raw"], "usage_metadata", None) or {}).get("total_tokens", 0)
 
     def read(state: State) -> dict:
@@ -117,10 +115,7 @@ def build(model: BaseChatModel, ledger: Ledger, ask_person: bool = False, saver=
         """A new value changes what will be paid from now on, so a person confirms it."""
         if state["kind"] not in BINDING:
             return {"status": "not binding", "path": ["file"]}
-        if (
-            ask_person
-            and interrupt({"new values": state["form"]["values"], "file": state["file"]}) is not True
-        ):
+        if ask_person and interrupt({"new values": state["form"]["values"], "file": state["file"]}) is not True:
             return {"status": "rejected", "path": ["file"]}
         ledger.add(state["kind"], Paper(**state["form"]), state["file"])
         return {"status": "filed", "path": ["file"]}
@@ -133,9 +128,7 @@ def build(model: BaseChatModel, ledger: Ledger, ask_person: bool = False, saver=
 
     def release(state: State) -> dict:
         """A held invoice is paid only if a person says so."""
-        yes = ask_person and interrupt(
-            {"held": state["file"], "because": [f["text"] for f in state["faults"]]}
-        )
+        yes = ask_person and interrupt({"held": state["file"], "because": [f["text"] for f in state["faults"]]})
         return {"status": "payable" if yes is True else "held", "path": ["release"]}
 
     def person(state: State) -> dict:
@@ -150,16 +143,12 @@ def build(model: BaseChatModel, ledger: Ledger, ask_person: bool = False, saver=
         return "audit" if state["kind"] == "invoice" else "file"
 
     g = StateGraph(State)
-    nodes = dict(
-        read=read, sort=sort, fill=fill, check=check, file=file_it, audit=audit_it, release=release
-    )
+    nodes = dict(read=read, sort=sort, fill=fill, check=check, file=file_it, audit=audit_it, release=release)
     for name, node in (nodes | dict(person=person, other=other)).items():
         g.add_node(name, node)
     g.add_edge(START, "read")
     g.add_edge("read", "sort")
-    g.add_conditional_edges(
-        "sort", lambda s: "other" if s["kind"] == "other" else "fill", ["other", "fill"]
-    )
+    g.add_conditional_edges("sort", lambda s: "other" if s["kind"] == "other" else "fill", ["other", "fill"])
     g.add_edge("fill", "check")
     g.add_conditional_edges("check", after_check, ["fill", "person", "audit", "file"])
     g.add_conditional_edges("audit", lambda s: "release" if s["faults"] else END, ["release", END])
