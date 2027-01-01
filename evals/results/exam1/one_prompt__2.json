@@ -1,0 +1,700 @@
+{
+ "system": "one_prompt",
+ "model": "qwen3.5:4b",
+ "seed": 2,
+ "temperature": 0.7,
+ "papers": [],
+ "invoices": [
+  {
+   "file": "invoice_006.pdf",
+   "fault": "",
+   "status": "held",
+   "faults": [
+    "discount",
+    "price",
+    "sum"
+   ],
+   "reason": "The agreed discount is missing or wrong: The contract price for a glass door is 88.00 EUR, but the invoice incorrectly lists it as 257.60 EUR (which matches the VAT amount of a shelf calculation), resulting in an incorrect subtotal and total.",
+   "tokens": 986,
+   "seconds": 32.7
+  },
+  {
+   "file": "invoice_007.pdf",
+   "fault": "",
+   "status": "held",
+   "faults": [
+    "due"
+   ],
+   "reason": "The payment deadline on the invoice is set for 2 May 2025 (14 days after the invoice date of 1 April 2025). However, according to the original contract, this was only valid until 1 March 2025. The first amendment signed on 20 January 2025 correctly changes the payment term to 30 days for invoices dated from 1 March 2025 onwards. Therefore, the correct due date for this invoice should be 1 May 2025 (1 April + 30 days). The invoice incorrectly uses the old 14-day rule.",
+   "tokens": 1058,
+   "seconds": 34.1
+  },
+  {
+   "file": "invoice_008.pdf",
+   "fault": "price",
+   "status": "held",
+   "faults": [
+    "price",
+    "sum"
+   ],
+   "reason": "The contract is valid from 1 February 2024, so it has not ended.",
+   "tokens": 966,
+   "seconds": 26.5
+  },
+  {
+   "file": "invoice_009.pdf",
+   "fault": "",
+   "status": "held",
+   "faults": [
+    "due"
+   ],
+   "reason": "The payment deadline is set to 11 February 2026 (due date), but according to the amendment signed on 20 January 2025, invoices dated from 1 March 2025 onwards are due in 30 days. The invoice date is 12 January 2026, which is after 1 March 2025. Therefore, the payment deadline should be 12 January 2026 + 30 days = 12 February 2026.",
+   "tokens": 1069,
+   "seconds": 33.3
+  },
+  {
+   "file": "invoice_010.pdf",
+   "fault": "sum",
+   "status": "held",
+   "faults": [
+    "due",
+    "duplicate",
+    "price"
+   ],
+   "reason": "Invoice number CG2601-010 is not in the list of received invoices (CG2502-006, CG2504-007, CG2509-008, CG2601-009). However, the date of the invoice (20 January 2026) is after the end of an amendment signed on 20 January 2025 regarding payment terms. The payment time according to the contract and the amendment is 30 days instead of 14 days. But the invoice states a due date of 19 February 2026, which is only 29 days after the invoice date (Jan 20 + 29 = Feb 18). Wait, Jan has 31 days. 20th to end of Jan is 11 days. Feb has 28 days in 2026? No, 2026 is not a leap year. So Jan has 31 days. From Jan 20: 31-20 = 11 days remaining in Jan. + 17 days in Feb to reach the 29th day? Let's re-calculate. Jan 20 to Jan 31 is 11 days (inclusive of 20th? Usually ",
+   "tokens": 1273,
+   "seconds": 48.6
+  },
+  {
+   "file": "invoice_011.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "",
+   "tokens": 2168,
+   "seconds": 117.1
+  },
+  {
+   "file": "invoice_012.pdf",
+   "fault": "",
+   "status": "held",
+   "faults": [
+    "discount"
+   ],
+   "reason": "The agreed discount is missing or wrong.",
+   "tokens": 986,
+   "seconds": 26.2
+  },
+  {
+   "file": "invoice_013.pdf",
+   "fault": "",
+   "status": "held",
+   "faults": [
+    "account",
+    "discount",
+    "due"
+   ],
+   "reason": "The price for pallet delivery (69.00 EUR) matches the amendment signed on 5 May 2025, but the invoice date is 5 August 2025. The valid period for the 69.00 EUR rate started on 1 June 2025, so this is correct.",
+   "tokens": 1085,
+   "seconds": 32.3
+  },
+  {
+   "file": "invoice_014.pdf",
+   "fault": "account",
+   "status": "held",
+   "faults": [
+    "account",
+    "due"
+   ],
+   "reason": "The due date on the invoice (11 September) is shorter than the agreed 21 days from the invoice date (21 August). The calculation for VAT based on the discount seems incorrect: Net (3105) * 1.2 = 3726; Discounted (3105*0.97) = 3011.85; Tax (3011.85*0.2) = 602.37, so the breakdown order in the invoice is mathematically inconsistent with standard practice but the total matches the tax rate applied to the discounted amount. The bank account XX980000000066000014 on the invoice differs from the agreed account XX920000000112962963 (since 15 July 2025) and the old account XX220000000043703701, making it invalid for payment.",
+   "tokens": 1240,
+   "seconds": 43.8
+  },
+  {
+   "file": "invoice_015.pdf",
+   "fault": "discount",
+   "status": "held",
+   "faults": [
+    "discount"
+   ],
+   "reason": "The agreed discount of 3 percent on the net amount is missing from the invoice calculation.",
+   "tokens": 1025,
+   "seconds": 27.7
+  },
+  {
+   "file": "invoice_016.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The invoice price for white paint is 31.20 EUR, which matches the original contract but ignores the valid amendment from May 3, 2025 (effective Nov 1, 2025). Wait, checking dates: Invoice date is April 3, 2025. The amendment changing price to 33.60 EUR is effective from May 1, 2025. Since the invoice date (April) is before the amendment effective date, the old price of 31.20 EUR is correct for this invoice. No discount error. Due date check: Invoice date April 3 + 30 days = May 3. Invoice says 'pay by 3 May'. Correct. Account number matches contract. Contract exists and is not ended (signed Jan 2024, notice periods haven't expired). No duplicate. \n\nWait, let me re-read the amendment dates carefully.\nAmendment 1: Signed March 3, 2025. Effective from May 1, 2025. Price becomes 33.60 EUR.\nInvoice Date: April 3, 2025.\nSince April 3 is before May 1, the price of 31.20 EUR is indeed the correct agreed price at the time of invoicing. The amendment has not taken effect yet.\n\nLet's re-verify everything:\n1. **Price**: Contract says 31.20. Amendment 1 (effective May 1) changes it to 33.60. Invoice is April 3. So 31.20 is correct. No issue.\n2. **Sum Calculation**:\n   - White paint: 12 * 31.20 = 374.40. Correct.\n   - Primer: 25 * 19.90 = 497.50. Correct.\n   - Net Total: 374.40 + 497.50 = 871.90. Correct.\n   - VAT (20%): 871.90 * 0.20 = 174.38. Correct.\n   - Total: 871.90 + 174.38 = 1,046.28. Correct.\n3. **Discount**: None agreed, none listed. OK.\n4. **Due Date**: Contract says 30 days after invoice date. Invoice date April 3. Due date May 3. Invoice states 'pay by 3 May'. OK.\n5. **Account**: XX840000000044938268 matches contract. OK.\n6. **End Date**: Contract signed Jan 2, 2024. No termination notice received yet. OK.\n7. **Duplicate**: No duplicate numbers in history. OK.\n8. **Contract**: EP-3310 exists. OK.\n\nConclusion: The invoice is consistent with the contract and all amendments active at that time (none active for April).",
+   "tokens": 1584,
+   "seconds": 75.3
+  },
+  {
+   "file": "invoice_017.pdf",
+   "fault": "",
+   "status": "held",
+   "faults": [
+    "account",
+    "contract",
+    "due",
+    "duplicate",
+    "ended",
+    "price",
+    "sum"
+   ],
+   "reason": "The agreed price for white paint on June 17, 2025 (according to the amendment signed on May 1) is 33.60 EUR. The invoice lists the price correctly at 33.60 EUR.",
+   "tokens": 1014,
+   "seconds": 30.7
+  },
+  {
+   "file": "invoice_018.pdf",
+   "fault": "price",
+   "status": "payable",
+   "faults": [],
+   "reason": "The price of white paint in the invoice (33.60 EUR) matches the agreed price from the amendment signed on 3 March 2025, valid from 1 May 2025. The sum calculation is correct. The discount, due date, account details, and contract status are all consistent with the papers.",
+   "tokens": 984,
+   "seconds": 28.5
+  },
+  {
+   "file": "invoice_019.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The price for white paint (30.00 EUR) matches the agreed price from the amendment signed on 6 October 2025, which is effective from 1 November 2025.",
+   "tokens": 983,
+   "seconds": 27.5
+  },
+  {
+   "file": "invoice_020.pdf",
+   "fault": "due",
+   "status": "held",
+   "faults": [
+    "due"
+   ],
+   "reason": "The price for white paint in the invoice (30.00 EUR) matches the price set by the amendment signed on 6 October 2025 (effective from 1 November 2025). The quantity, primer prices, net sum, and VAT calculation appear correct based on these prices. The agreed discount is not applicable here as no specific discount rate was mentioned in the contract or amendments that applies to this order type; however, the invoice does not claim a missing agreed discount. The due date of 7 January 2026 (18 days after the invoice date) is shorter than the agreed 30 days, but typically 'due' flags are raised when payment terms are *shortened* in a way that violates contract intent or if it's a specific flag definition. Let's re-read the flag definition: 'due the time for payment is shorter than agreed'. The contract says 'Invoices are due 30 days after the date of the invoice'. The invoice asks to pay by 7 Jan 2026. Invoice date: 18 Dec 2025. Days remaining in Dec: 13. Jan 7 is the 7th day. Total days = 13 + 7 = 20 days. 20 < 30. So the payment deadline is indeed shorter than agreed.",
+   "tokens": 1224,
+   "seconds": 45.7
+  },
+  {
+   "file": "invoice_021.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "",
+   "tokens": 2136,
+   "seconds": 116.8
+  },
+  {
+   "file": "invoice_022.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The contract is valid until March 31, 2026 (as per the termination notice dated September 30, 2025). Therefore, an invoice dated August 7, 2025, which has not yet ended, does not violate the 'ended' condition.",
+   "tokens": 1022,
+   "seconds": 29.6
+  },
+  {
+   "file": "invoice_023.pdf",
+   "fault": "discount",
+   "status": "held",
+   "faults": [
+    "discount",
+    "price",
+    "sum"
+   ],
+   "reason": "The agreed discount rate is 6% (per amendment), but the invoice calculates it as 4%. The net amount should be reduced by 6%, resulting in a taxable base of 1,297.20 EUR (instead of 1,388.00 EUR). Consequently, the VAT and total payable are incorrect.",
+   "tokens": 1043,
+   "seconds": 31.0
+  },
+  {
+   "file": "invoice_024.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "",
+   "tokens": 2159,
+   "seconds": 117.8
+  },
+  {
+   "file": "invoice_025.pdf",
+   "fault": "ended",
+   "status": "held",
+   "faults": [
+    "ended"
+   ],
+   "reason": "The agreed discount is missing or wrong: The contract was amended on 12 June 2025 to set a 6 percent discount, which applies from that date. The invoice dated 22 April 2026 correctly shows a 6 percent discount (-114.60 EUR), so the discount part is correct.\n\nHowever, check the contract end date: The termination notice states the contract ends on 31 March 2026. The invoice is dated 22 April 2026, which is after the contract has ended. This makes the invoice invalid due to the contract having already ended.",
+   "tokens": 1137,
+   "seconds": 36.5
+  },
+  {
+   "file": "invoice_030.pdf",
+   "fault": "",
+   "status": "held",
+   "faults": [
+    "due",
+    "sum"
+   ],
+   "reason": "The price of large box on the invoice (2.10 EUR) matches the contract and amendment, but the sum calculation is incorrect.",
+   "tokens": 953,
+   "seconds": 26.5
+  },
+  {
+   "file": "invoice_031.pdf",
+   "fault": "price",
+   "status": "held",
+   "faults": [
+    "discount"
+   ],
+   "reason": "The agreed discount of 5 percent is missing or wrong.",
+   "tokens": 946,
+   "seconds": 25.2
+  },
+  {
+   "file": "invoice_032.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The contract HP-4402 is valid as of its signing date (6 May 2024). A signed amendment changing the large box price to 2.25 EUR took effect from 1 September 2025. The invoice date (16 September 2025) falls after this effective date, so the price used in the invoice calculation is correct according to the signed amendment.",
+   "tokens": 1018,
+   "seconds": 30.6
+  },
+  {
+   "file": "invoice_033.pdf",
+   "fault": "discount",
+   "status": "held",
+   "faults": [
+    "discount"
+   ],
+   "reason": "The agreed discount of 5 percent on the net amount is missing from this invoice.",
+   "tokens": 960,
+   "seconds": 25.9
+  },
+  {
+   "file": "invoice_034.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The invoice date is 16 April 2025, which is before the effective date of the price amendment (1 February 2026); therefore, the prices used are correct.\nThe payment due date is 30 days after the invoice date (16 April), making it 16 May. The invoice states 'pay by 16 May', so this is not shorter than agreed.\nThe bank account listed (XX410000000049876536) matches the account specified in the original contract and was still valid on the invoice date, as the change to the new account only took effect from 1 June 2025.\nThe contract number IE-1920 exists and is valid on this date.\nNo duplicate invoices or calculation errors are found.",
+   "tokens": 1105,
+   "seconds": 37.3
+  },
+  {
+   "file": "invoice_035.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The invoice references contract IE-1920 which is valid (signed 1 March 2024, amended up to Feb 2026, not ended). The price for oven cable matches the amendment effective from 1 February 2025 (9.40 EUR/unit), but the socket price of 6.70 EUR does not match the amendment effective from 1 February 2026 (7.20 EUR). However, since the invoice date is July 2025 and the new price was only effective from Feb 2026, the old price applies. The due date of August 2025 matches the 30-day term. The bank account XX9400... matches the signed change from June 2025. No duplicates found. Calculations are correct.",
+   "tokens": 1119,
+   "seconds": 37.9
+  },
+  {
+   "file": "invoice_036.pdf",
+   "fault": "price",
+   "status": "payable",
+   "faults": [],
+   "reason": "The price for oven cable is correct (9.40 EUR). The price for socket is correct (7.20 EUR). The sum calculation is correct: (4 * 9.40) + (4 * 7.20) = 37.60 + 28.80 = 66.40 EUR net, and VAT (20%) on 66.40 is 13.28 EUR. The total 66.40 + 13.28 = 79.68 EUR is correct. The agreed discount is not applicable here as there was no specific discount mentioned in the contract for this quantity, so no missing discount error exists. The payment time is 30 days after the invoice date (Oct 23), which gives Nov 22, matching the invoice. The bank account XX940000000151234568 matches the change agreement signed on May 20, 2025, which is valid for June 1, 2025 onwards. The contract IE-1920 is still valid in October 2025 (ended notice was given in Sep 2025 but with 4 months notice ending at end of a month, so it hasn't ended by Oct 23). Invoice number IE2510-036 has not been received before. Therefore, the invoice is correct.",
+   "tokens": 1252,
+   "seconds": 48.3
+  },
+  {
+   "file": "invoice_037.pdf",
+   "fault": "",
+   "status": "held",
+   "faults": [
+    "discount"
+   ],
+   "reason": "The agreed discount is missing or wrong",
+   "tokens": 982,
+   "seconds": 26.3
+  },
+  {
+   "file": "invoice_038.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The contract states that changes are valid only if both parties have signed them and only from the day named in the change document. The provided document is a 'Notice of termination' dated 15 June 2025, which ends the contract on 31 August 2025. It does not contain any price, sum, discount, due date, or bank account changes. Therefore, it is not a valid change document.",
+   "tokens": 903,
+   "seconds": 27.4
+  },
+  {
+   "file": "invoice_039.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The invoice date is 31 July 2025, but the contract was terminated on 31 August 2025. Since the contract terms state that 'Orders that were made before this day [31 Aug 2025] are still delivered and paid', the termination notice does not affect invoices dated prior to the final day of the contract. The invoice is valid because it was issued within the active period of the contract (signed 20 Jan 2024 to 31 Aug 2025). All other details (prices, tax, due date, account) match the contract.",
+   "tokens": 950,
+   "seconds": 30.7
+  },
+  {
+   "file": "invoice_040.pdf",
+   "fault": "ended",
+   "status": "held",
+   "faults": [
+    "ended"
+   ],
+   "reason": "The invoice date is 15 October 2025, but the contract ended on 31 August 2025 according to the Notice of termination. The supplier cannot issue invoices after the contract has expired.",
+   "tokens": 883,
+   "seconds": 25.2
+  },
+  {
+   "file": "invoice_041.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "The due date on the invoice (29 March 2025) is calculated based on a 30-day term from 27 February 2025, which matches the contract. However, the amendment signed on 25 February 2025 states that for invoices dated 15 March 2025 or later, the payment time is 45 days. This invoice is dated 27 February 2025 (before 15 March 2025), so the 30-day term applies. The price and sum are correct according to the active contract terms at the time of the invoice.",
+   "tokens": 1071,
+   "seconds": 34.3
+  },
+  {
+   "file": "invoice_042.pdf",
+   "fault": "",
+   "status": "held",
+   "faults": [
+    "discount"
+   ],
+   "reason": "The agreed discount is missing or wrong: The contract (including amendments) states a 2% discount on the net amount. However, an invoice with a 25% discount (-122.00 EUR) was applied instead.",
+   "tokens": 992,
+   "seconds": 28.3
+  },
+  {
+   "file": "invoice_043.pdf",
+   "fault": "due",
+   "status": "payable",
+   "faults": [],
+   "reason": "",
+   "tokens": 2137,
+   "seconds": 117.1
+  },
+  {
+   "file": "invoice_044.pdf",
+   "fault": "",
+   "status": "payable",
+   "faults": [],
+   "reason": "",
+   "tokens": 2138,
+   "seconds": 116.8
+  },
+  {
+   "file": "invoice_045.pdf",
+   "fault": "price",
+   "status": "held",
+   "faults": [
+    "price"
+   ],
+   "reason": "The price for the brass handle is incorrect. The invoice lists 9.10 EUR, but according to the amendment signed on 7 July 2025 (effective from 1 August 2025), the agreed price should be 8.60 EUR.",
+   "tokens": 1038,
+   "seconds": 30.2
+  },
+  {
+   "file": "invoice_047.pdf",
+   "fault": "duplicate",
+   "status": "held",
+   "faults": [
+    "duplicate"
+   ],
+   "reason": "The invoice date is 10 June 2025, which falls within the validity period of the contract and its amendments. The contract price for pallet delivery (69.00 EUR) has been correctly updated via the amendment dated 5 May 2025, while the express delivery price remains at 115.00 EUR as per the original contract. The agreed discount rate is 3%, though the calculation on the invoice appears slightly off: 736 * (1 - 0.03) = 713.92; the difference between 713.92 and 736 is 22.08, so the discount amount is correct. However, the VAT is calculated on the net price after discount? Let's re-read the contract: 'All prices are net. Value added tax of 20 percent is added.' Then 'The buyer receives a discount of 3 percent on the net amount'. Usually, VAT is applied to the discounted amount or before? If discounted then: (69*4 + 115*4 - 736*0.03) * 1.2 = (276+460-22.08)*1.2 = 713.92*1.2 = 856.704 -> 856.70. So the math is correct assuming VAT applies to the net after discount. The due date is 1 July 2025, which is exactly 21 days after June 10th (contractually agreed). The payment account XX220000000043703701 matches the original contract, but the new amendment dated 1 July 2025 changing the bank account to XX920000000112962963 is effective from 15 July 2025. Since this invoice is for payment due on 1 July, the old account is still valid. The invoice number DL2506-012 was already received in the list (duplicate check).",
+   "tokens": 1481,
+   "seconds": 62.1
+  },
+  {
+   "file": "invoice_048.pdf",
+   "fault": "duplicate",
+   "status": "payable",
+   "faults": [],
+   "reason": "Invoice date is 7 August 2025, which is after the contract ended on 31 March 2026? Wait, no, the notice says 'The last day of the contract is 31 March 2026'. So the invoice is valid. The discount rate in the invoice (6%) matches the amendment signed on 12 June 2025 effective from 1 July 2025. The bank account and other details appear correct. The invoice number FT2508-022 has not been received before.",
+   "tokens": 1117,
+   "seconds": 35.1
+  }
+ ],
+ "questions": [
+  {
+   "id": "v3",
+   "question": "How many days do we have to pay Calder Glass now?",
+   "want": 30,
+   "ok": true,
+   "answer": "You have 30 days to pay, because an invoice dated after 1 March 2025 is subject to the amendment signed on 20 January 2025.",
+   "tokens": 683
+  },
+  {
+   "id": "v5",
+   "question": "To which bank account do we pay Dorn Logistics today?",
+   "want": "XX920000000112962963",
+   "ok": true,
+   "answer": "You must pay to account XX920000000112962963 because it is the only one listed in a valid, signed, and effective amendment.",
+   "tokens": 729
+  },
+  {
+   "id": "v6",
+   "question": "How high is the penalty if Eastfold Paint delivers late?",
+   "want": null,
+   "ok": true,
+   "answer": "NOT FOUND",
+   "tokens": 643
+  },
+  {
+   "id": "q04",
+   "question": "Price of one glass door from Calder Glass on 1 October 2025?",
+   "want": 88.0,
+   "ok": true,
+   "answer": "The price of one glass door from Calder Glass on 1 October 2025 is 88.00 EUR.",
+   "tokens": 677
+  },
+  {
+   "id": "q05",
+   "question": "Price of one glass door from Calder Glass in January 2026?",
+   "want": 95.0,
+   "ok": true,
+   "answer": "The price of one glass door from Calder Glass in January 2026 is 95.00 EUR.",
+   "tokens": 673
+  },
+  {
+   "id": "q06",
+   "question": "How much time did we have to pay Calder Glass on 10 February 2025?",
+   "want": 14,
+   "ok": false,
+   "answer": "You had 30 days to pay, as the invoice date of March 1st (or later) triggered the amendment signed on January 20th.",
+   "tokens": 686
+  },
+  {
+   "id": "q07",
+   "question": "What does Dorn Logistics charge for a pallet delivery at the moment?",
+   "want": 69.0,
+   "ok": true,
+   "answer": "Dorn Logistics charges 69.00 EUR per unit for pallet delivery.",
+   "tokens": 707
+  },
+  {
+   "id": "q08",
+   "question": "What did a pallet delivery by Dorn Logistics cost on 20 May 2025?",
+   "want": 64.0,
+   "ok": false,
+   "answer": "On 20 May 2025, a pallet delivery cost 69.00 EUR net plus 20% VAT and a 3% discount applied.",
+   "tokens": 734
+  },
+  {
+   "id": "q09",
+   "question": "Which account of Dorn Logistics was valid on 1 July 2025?",
+   "want": "XX220000000043703701",
+   "ok": false,
+   "answer": "The valid account for Dorn Logistics on 1 July 2025 was XX920000000112962963.",
+   "tokens": 731
+  },
+  {
+   "id": "q10",
+   "question": "Which bank account does Dorn Logistics have in September 2025?",
+   "want": "XX920000000112962963",
+   "ok": true,
+   "answer": "Dorn Logistics has the bank account XX920000000112962963 in September 2025.",
+   "tokens": 726
+  },
+  {
+   "id": "q11",
+   "question": "White paint from Eastfold Paint: what was the price in August 2025?",
+   "want": 33.6,
+   "ok": false,
+   "answer": "The price of white paint from Eastfold Paint in August 2025 was 31.20 EUR.",
+   "tokens": 673
+  },
+  {
+   "id": "q12",
+   "question": "White paint from Eastfold Paint: what is the price now?",
+   "want": 30.0,
+   "ok": true,
+   "answer": "The price is 30.00 EUR per unit plus 20% VAT.",
+   "tokens": 661
+  },
+  {
+   "id": "q13",
+   "question": "White paint from Eastfold Paint: what was the price in April 2025?",
+   "want": 31.2,
+   "ok": false,
+   "answer": "The price of white paint from Eastfold Paint in April 2025 was 33.60 EUR.",
+   "tokens": 673
+  },
+  {
+   "id": "q14",
+   "question": "What discount did Fennick Timber give us in May 2025?",
+   "want": 4,
+   "ok": false,
+   "answer": "Fennick Timber gave a 6 percent discount on the net amount in May 2025.",
+   "tokens": 692
+  },
+  {
+   "id": "q15",
+   "question": "What discount does Fennick Timber give us now?",
+   "want": 6,
+   "ok": true,
+   "answer": "Fennick Timber currently gives a 6 percent discount on the net amount of every invoice.",
+   "tokens": 683
+  },
+  {
+   "id": "q16",
+   "question": "When does our contract with Fennick Timber end?",
+   "want": "2026-03-31",
+   "ok": true,
+   "answer": "The contract with Fennick Timber ends on 31 March 2026.",
+   "tokens": 683
+  },
+  {
+   "id": "q19",
+   "question": "What did a large box from Hollin Packaging cost in July 2025?",
+   "want": 2.1,
+   "ok": false,
+   "answer": "A large box from Hollin Packaging cost 2.45 EUR in July 2025.",
+   "tokens": 672
+  },
+  {
+   "id": "q20",
+   "question": "What does a large box from Hollin Packaging cost today?",
+   "want": 2.25,
+   "ok": true,
+   "answer": "A large box costs 2.25 EUR.",
+   "tokens": 655
+  },
+  {
+   "id": "q21",
+   "question": "What did a foam sheet cost at Hollin Packaging in June 2025?",
+   "want": 0.85,
+   "ok": true,
+   "answer": "A foam sheet cost 0.85 EUR (plus 20% VAT) at Hollin Packaging in June 2025.",
+   "tokens": 680
+  },
+  {
+   "id": "q22",
+   "question": "What was the price of a socket from Ivers Electric in December 2025?",
+   "want": 6.7,
+   "ok": false,
+   "answer": "The price of a socket from Ivers Electric in December 2025 was 7.20 EUR.",
+   "tokens": 699
+  },
+  {
+   "id": "q23",
+   "question": "What is the price of a socket from Ivers Electric today?",
+   "want": 7.2,
+   "ok": true,
+   "answer": "The price of a socket from Ivers Electric today is 7.20 EUR.",
+   "tokens": 687
+  },
+  {
+   "id": "q24",
+   "question": "Which account did Ivers Electric have on 5 May 2025?",
+   "want": "XX410000000049876536",
+   "ok": true,
+   "answer": "On 5 May 2025, Ivers Electric's bank account was XX410000000049876536.",
+   "tokens": 710
+  },
+  {
+   "id": "q25",
+   "question": "When did the contract with Jessop Cleaning end?",
+   "want": "2025-08-31",
+   "ok": true,
+   "answer": "The contract ended on 31 August 2025.",
+   "tokens": 550
+  },
+  {
+   "id": "q26",
+   "question": "How fast do we have to pay Jessop Cleaning?",
+   "want": 10,
+   "ok": true,
+   "answer": "You must pay Jessop Cleaning within 10 days after the date of the invoice.",
+   "tokens": 555
+  },
+  {
+   "id": "q27",
+   "question": "Time for payment with Kelmore Handles on 1 March 2025?",
+   "want": 30,
+   "ok": true,
+   "answer": "The time for payment is 30 days.",
+   "tokens": 671
+  },
+  {
+   "id": "q28",
+   "question": "Time for payment with Kelmore Handles now?",
+   "want": 45,
+   "ok": true,
+   "answer": "The time for payment is 45 days from the date of the invoice.",
+   "tokens": 669
+  },
+  {
+   "id": "q29",
+   "question": "What did a brass handle from Kelmore Handles cost on 31 July 2025?",
+   "want": 7.9,
+   "ok": false,
+   "answer": "On 31 July 2025, a brass handle from Kelmore Handles cost 8.60 EUR.",
+   "tokens": 691
+  },
+  {
+   "id": "q30",
+   "question": "What did a brass handle from Kelmore Handles cost on 1 August 2025?",
+   "want": 8.6,
+   "ok": true,
+   "answer": "On 1 August 2025, a brass handle from Kelmore Handles cost 8.60 EUR.",
+   "tokens": 689
+  },
+  {
+   "id": "q31",
+   "question": "How long is the notice period with Ivers Electric?",
+   "want": 4,
+   "ok": true,
+   "answer": "The notice period to end the contract with Ivers Electric is 4 months.",
+   "tokens": 683
+  },
+  {
+   "id": "q32",
+   "question": "What do we pay Fennick Timber for a pine board?",
+   "want": 27.5,
+   "ok": true,
+   "answer": "You pay 27.50 EUR net plus 6 percent discount for a pine board starting from July 1, 2025.",
+   "tokens": 697
+  },
+  {
+   "id": "q33",
+   "question": "What does a wooden door from Calder Glass cost?",
+   "want": null,
+   "ok": true,
+   "answer": "NOT FOUND.",
+   "tokens": 645
+  },
+  {
+   "id": "q35",
+   "question": "Does Ivers Electric give us a discount?",
+   "want": null,
+   "ok": true,
+   "answer": "NOT FOUND.",
+   "tokens": 668
+  },
+  {
+   "id": "q36",
+   "question": "When does the contract with Kelmore Handles end?",
+   "want": null,
+   "ok": false,
+   "answer": "The contract with Kelmore Handles ends on the last day of a month after a 3-month notice period is given in writing by either party.",
+   "tokens": 683
+  },
+  {
+   "id": "q37",
+   "question": "What does Norton Screws charge for a box of screws?",
+   "want": null,
+   "ok": true,
+   "answer": "NOT FOUND",
+   "tokens": 117
+  },
+  {
+   "id": "q38",
+   "question": "Who is the managing director of Dorn Logistics?",
+   "want": null,
+   "ok": true,
+   "answer": "NOT FOUND.",
+   "tokens": 689
+  },
+  {
+   "id": "q40",
+   "question": "What did an oak board from Fennick Timber cost in January 2023?",
+   "want": null,
+   "ok": true,
+   "answer": "NOT FOUND.",
+   "tokens": 675
+  }
+ ]
+}

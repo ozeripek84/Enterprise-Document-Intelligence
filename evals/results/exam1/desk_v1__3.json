@@ -1,0 +1,3128 @@
+{
+ "system": "desk",
+ "model": "qwen3.5:4b",
+ "seed": 3,
+ "temperature": 0.7,
+ "papers": [
+  {
+   "file": "EP-3310_2024-01-02_contract.pdf",
+   "kind": "contract",
+   "kind_read": "contract",
+   "status": "filed",
+   "tries": 2,
+   "problems": [],
+   "form": {
+    "supplier": "Eastfold Paint",
+    "contract": "EP-3310",
+    "signed": "2024-01-02",
+    "values": [
+     {
+      "what": "price",
+      "item": "White paint",
+      "value": "31.20 EUR",
+      "valid_from": "2024-01-02",
+      "quote": "31.20 EUR"
+     },
+     {
+      "what": "price",
+      "item": "Primer",
+      "value": "19.90 EUR",
+      "valid_from": "2024-01-02",
+      "quote": "19.90 EUR"
+     }
+    ]
+   },
+   "right": 2,
+   "wanted": 5,
+   "extra": 0,
+   "tokens": 2072,
+   "seconds": 77.6
+  },
+  {
+   "file": "JC-0078_2024-01-20_contract.pdf",
+   "kind": "contract",
+   "kind_read": "contract",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Jessop Cleaning",
+    "contract": "JC-0078",
+    "signed": "2024-01-20",
+    "values": [
+     {
+      "what": "price",
+      "item": "office cleaning",
+      "value": "210.00 EUR per unit",
+      "valid_from": "2024-01-20",
+      "quote": "210.00 EUR per unit"
+     },
+     {
+      "what": "price",
+      "item": "window cleaning",
+      "value": "145.00 EUR per unit",
+      "valid_from": "2024-01-20",
+      "quote": "145.00 EUR per unit"
+     },
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "10",
+      "valid_from": "2024-01-20",
+      "quote": "10 days after the date of the invoice"
+     },
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX060000000051111103",
+      "valid_from": "2024-01-20",
+      "quote": "XX060000000051111103"
+     },
+     {
+      "what": "notice_months",
+      "item": "",
+      "value": "2",
+      "valid_from": "2024-01-20",
+      "quote": "2 months to the end of a month"
+     }
+    ]
+   },
+   "right": 5,
+   "wanted": 5,
+   "extra": 0,
+   "tokens": 1292,
+   "seconds": 45.3
+  },
+  {
+   "file": "CG-1187_2024-02-01_contract.pdf",
+   "kind": "contract",
+   "kind_read": "contract",
+   "status": "needs a person",
+   "tries": 2,
+   "problems": [
+    "end_date: 2025-08-31 is not a date in the document"
+   ],
+   "form": {
+    "supplier": "Calder Glass",
+    "contract": "CG-1187",
+    "signed": "2024-02-01",
+    "values": [
+     {
+      "what": "price",
+      "item": "glass shelf",
+      "value": "23.40 EUR",
+      "valid_from": "2024-02-01",
+      "quote": "One unit of glass shelf costs 23.40 EUR."
+     },
+     {
+      "what": "price",
+      "item": "glass door",
+      "value": "88.00 EUR",
+      "valid_from": "2024-02-01",
+      "quote": "One unit of glass door costs 88.00 EUR."
+     },
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "14 days",
+      "valid_from": "2024-02-01",
+      "quote": "Invoices are due 14 days after the date of the invoice."
+     },
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX570000000042469134",
+      "valid_from": "2024-02-01",
+      "quote": "The buyer pays to the account XX570000000042469134."
+     },
+     {
+      "what": "notice_months",
+      "item": "",
+      "value": "6 months",
+      "valid_from": "2024-02-01",
+      "quote": "Either side can end the contract in writing with a notice period of 6 months to the end of a month."
+     },
+     {
+      "what": "end_date",
+      "item": "",
+      "value": "2025-08-31",
+      "valid_from": "2024-02-01",
+      "quote": "Either side can end the contract in writing with a notice period of 6 months to the end of a month."
+     }
+    ]
+   },
+   "right": 5,
+   "wanted": 5,
+   "extra": 1,
+   "tokens": 2365,
+   "seconds": 96.1
+  },
+  {
+   "file": "IE-1920_2024-03-01_contract.pdf",
+   "kind": "contract",
+   "kind_read": "contract",
+   "status": "filed",
+   "tries": 2,
+   "problems": [],
+   "form": {
+    "supplier": "Ivers Electric",
+    "contract": "IE-1920",
+    "signed": "2024-03-01",
+    "values": [
+     {
+      "what": "price",
+      "item": "oven cable",
+      "value": "9.40 EUR",
+      "valid_from": "2024-03-01",
+      "quote": "One unit of oven cable costs 9.40 EUR."
+     },
+     {
+      "what": "price",
+      "item": "socket",
+      "value": "6.70 EUR",
+      "valid_from": "2024-03-01",
+      "quote": "One unit of socket costs 6.70 EUR."
+     },
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "30 days",
+      "valid_from": "2024-03-01",
+      "quote": "Invoices are due 30 days after the date of the invoice."
+     },
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX410000000049876536",
+      "valid_from": "2024-03-01",
+      "quote": "The buyer pays to the account XX410000000049876536."
+     },
+     {
+      "what": "notice_months",
+      "item": "",
+      "value": "4 months",
+      "valid_from": "2024-03-01",
+      "quote": "Either side can end the contract in writing with a notice period of 4 months to the end of a month."
+     }
+    ]
+   },
+   "right": 5,
+   "wanted": 5,
+   "extra": 0,
+   "tokens": 2286,
+   "seconds": 90.6
+  },
+  {
+   "file": "DL-0932_2024-03-10_contract.pdf",
+   "kind": "contract",
+   "kind_read": "contract",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Dorn Logistics",
+    "contract": "DL-0932",
+    "signed": "2024-03-10",
+    "values": [
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "21 days",
+      "valid_from": "2024-03-10",
+      "quote": "21 days"
+     },
+     {
+      "what": "discount_percent",
+      "item": "",
+      "value": "3 percent",
+      "valid_from": "2024-03-10",
+      "quote": "3 percent"
+     },
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX220000000043703701",
+      "valid_from": "2024-03-10",
+      "quote": "XX220000000043703701"
+     },
+     {
+      "what": "price",
+      "item": "pallet delivery",
+      "value": "64.00 EUR",
+      "valid_from": "2024-03-10",
+      "quote": "64.00 EUR per unit"
+     },
+     {
+      "what": "price",
+      "item": "express delivery",
+      "value": "115.00 EUR",
+      "valid_from": "2024-03-10",
+      "quote": "115.00 EUR per unit"
+     },
+     {
+      "what": "notice_months",
+      "item": "",
+      "value": "2 months",
+      "valid_from": "2024-03-10",
+      "quote": "2 months"
+     }
+    ]
+   },
+   "right": 6,
+   "wanted": 6,
+   "extra": 0,
+   "tokens": 1371,
+   "seconds": 49.5
+  },
+  {
+   "file": "FT-2750_2024-04-01_contract.pdf",
+   "kind": "contract",
+   "kind_read": "contract",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Fennick Timber",
+    "contract": "FT-2750",
+    "signed": "2024-04-01",
+    "values": [
+     {
+      "what": "price",
+      "item": "oak board",
+      "value": "72.00 EUR",
+      "valid_from": "2024-04-01",
+      "quote": "One unit of oak board costs 72.00 EUR."
+     },
+     {
+      "what": "price",
+      "item": "pine board",
+      "value": "27.50 EUR",
+      "valid_from": "2024-04-01",
+      "quote": "One unit of pine board costs 27.50 EUR."
+     },
+     {
+      "what": "discount_percent",
+      "item": "",
+      "value": "4 percent",
+      "valid_from": "2024-04-01",
+      "quote": "The buyer receives a discount of 4 percent on the net amount of every invoice."
+     },
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "45 days",
+      "valid_from": "2024-04-01",
+      "quote": "Invoices are due 45 days after the date of the invoice."
+     },
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX490000000046172835",
+      "valid_from": "2024-04-01",
+      "quote": "The buyer pays to the account XX490000000046172835."
+     },
+     {
+      "what": "notice_months",
+      "item": "",
+      "value": "6 months",
+      "valid_from": "2024-04-01",
+      "quote": "Either side can end the contract in writing with a notice period of 6 months to the end of a month."
+     }
+    ]
+   },
+   "right": 6,
+   "wanted": 6,
+   "extra": 0,
+   "tokens": 1436,
+   "seconds": 53.4
+  },
+  {
+   "file": "HP-4402_2024-05-06_contract.pdf",
+   "kind": "contract",
+   "kind_read": "contract",
+   "status": "needs a person",
+   "tries": 2,
+   "problems": [
+    "contract number 'Supply Contract' is not in the document"
+   ],
+   "form": {
+    "supplier": "Hollin Packaging",
+    "contract": "Supply Contract",
+    "signed": "2024-05-06",
+    "values": [
+     {
+      "what": "price",
+      "item": "Large box",
+      "value": "2.10 EUR",
+      "valid_from": "2024-05-06",
+      "quote": "2.10 EUR"
+     },
+     {
+      "what": "price",
+      "item": "Foam sheet",
+      "value": "0.85 EUR",
+      "valid_from": "2024-05-06",
+      "quote": "0.85 EUR"
+     },
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "14",
+      "valid_from": "2024-05-06",
+      "quote": "14 days"
+     },
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX760000000048641969",
+      "valid_from": "2024-05-06",
+      "quote": "XX760000000048641969"
+     },
+     {
+      "what": "discount_percent",
+      "item": "",
+      "value": "5",
+      "valid_from": "2024-05-06",
+      "quote": "5 percent"
+     },
+     {
+      "what": "notice_months",
+      "item": "",
+      "value": "3",
+      "valid_from": "2024-05-06",
+      "quote": "3 months"
+     },
+     {
+      "what": "end_date",
+      "item": "",
+      "value": "2024-05-06",
+      "valid_from": "2024-05-06",
+      "quote": "Signed on 6 May 2024"
+     }
+    ]
+   },
+   "right": 6,
+   "wanted": 6,
+   "extra": 1,
+   "tokens": 2362,
+   "seconds": 94.5
+  },
+  {
+   "file": "KH-5561_2024-06-03_contract.pdf",
+   "kind": "contract",
+   "kind_read": "contract",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Kelmore Handles",
+    "contract": "KH-5561",
+    "signed": "2024-06-03",
+    "values": [
+     {
+      "what": "price",
+      "item": "Steel handle",
+      "value": "4.30 EUR",
+      "valid_from": "2024-06-03",
+      "quote": "4.30 EUR"
+     },
+     {
+      "what": "price",
+      "item": "Brass handle",
+      "value": "7.90 EUR",
+      "valid_from": "2024-06-03",
+      "quote": "7.90 EUR"
+     },
+     {
+      "what": "discount_percent",
+      "item": "",
+      "value": "2",
+      "valid_from": "2024-06-03",
+      "quote": "2 percent"
+     }
+    ]
+   },
+   "right": 3,
+   "wanted": 6,
+   "extra": 0,
+   "tokens": 1192,
+   "seconds": 36.5
+  },
+  {
+   "file": "CG-1187_2025-01-20_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Calder Glass",
+    "contract": "CG-1187",
+    "signed": "2025-01-20",
+    "values": [
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "30",
+      "valid_from": "2025-01-20",
+      "quote": "For invoices dated 1 March 2025 or later, the time for payment is 30 days instead of 14 days."
+     }
+    ]
+   },
+   "right": 0,
+   "wanted": 1,
+   "extra": 1,
+   "tokens": 643,
+   "seconds": 20.1
+  },
+  {
+   "file": "KH-5561_2025-02-25_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Kelmore Handles",
+    "contract": "KH-5561",
+    "signed": "2025-02-25",
+    "values": [
+     {
+      "what": "payment_days",
+      "item": "",
+      "value": "45",
+      "valid_from": "2025-03-15",
+      "quote": "45 days instead of 30 days"
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 640,
+   "seconds": 19.6
+  },
+  {
+   "file": "EP-3310_2025-03-03_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Eastfold Paint",
+    "contract": "EP-3310",
+    "signed": "2025-03-03",
+    "values": [
+     {
+      "what": "price",
+      "item": "white paint",
+      "value": "data: 33.60 EUR",
+      "valid_from": "2025-05-01",
+      "quote": "From 1 May 2025 one unit of white paint costs 33.60 EUR instead of 31.20 EUR."
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 658,
+   "seconds": 21.0
+  },
+  {
+   "file": "HP-4402_2025-04-20_offer.pdf",
+   "kind": "offer",
+   "kind_read": "offer",
+   "status": "not binding",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Hollin Packaging",
+    "contract": "HP-4402",
+    "signed": "2025-04-20",
+    "values": [
+     {
+      "what": "price",
+      "item": "large box",
+      "value": "2.45 EUR",
+      "valid_from": "2025-06-01",
+      "quote": "from 1 June 2025 one unit of large box should cost 2.45 EUR."
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 621,
+   "seconds": 19.6
+  },
+  {
+   "file": "DL-0932_2025-05-05_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "needs a person",
+   "tries": 2,
+   "problems": [
+    "price payment_days: 69.00 EUR is not in its quote"
+   ],
+   "form": {
+    "supplier": "Dorn Logistics",
+    "contract": "DL-0932",
+    "signed": "2025-05-05",
+    "values": [
+     {
+      "what": "price",
+      "item": "payment_days",
+      "value": "69.00 EUR",
+      "valid_from": "2025-06-01",
+      "quote": "From 1 June 2025"
+     }
+    ]
+   },
+   "right": 0,
+   "wanted": 1,
+   "extra": 1,
+   "tokens": 1243,
+   "seconds": 47.8
+  },
+  {
+   "file": "IE-1920_2025-05-20_bank-letter.pdf",
+   "kind": "bank letter",
+   "kind_read": "amendment",
+   "status": "needs a person",
+   "tries": 2,
+   "problems": [
+    "iban: the quote is not in the document"
+   ],
+   "form": {
+    "supplier": "Ivers Electric",
+    "contract": "IE-1920",
+    "signed": "2025-05-20",
+    "values": [
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX940000000151234568",
+      "valid_from": "2025-05-20",
+      "quote": "goes to the account XX940000000151234568"
+     }
+    ]
+   },
+   "right": 0,
+   "wanted": 1,
+   "extra": 1,
+   "tokens": 1342,
+   "seconds": 49.8
+  },
+  {
+   "file": "FT-2750_2025-06-12_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "needs a person",
+   "tries": 2,
+   "problems": [
+    "discount_percent: the quote is not in the document"
+   ],
+   "form": {
+    "supplier": "Fennick Timber",
+    "contract": "FT-2750",
+    "signed": "2025-06-12",
+    "values": [
+     {
+      "what": "discount_percent",
+      "item": "",
+      "value": "6",
+      "valid_from": "2025-07-01",
+      "quote": "\"From 1 July 2025 the discount on the net amount is 6 percent instead of 4 percent\""
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 1125,
+   "seconds": 38.9
+  },
+  {
+   "file": "JC-0078_2025-06-15_termination.pdf",
+   "kind": "termination",
+   "kind_read": "termination",
+   "status": "needs a person",
+   "tries": 2,
+   "problems": [
+    "notice_months: the quote is not in the document"
+   ],
+   "form": {
+    "supplier": "Jessop Cleaning",
+    "contract": "JC-0078",
+    "signed": "2025-06-15",
+    "values": [
+     {
+      "what": "end_date",
+      "item": "",
+      "value": "2025-08-31",
+      "valid_from": "2025-06-15",
+      "quote": "31 August 2025"
+     },
+     {
+      "what": "notice_months",
+      "item": "",
+      "value": "3",
+      "valid_from": "2025-06-15",
+      "quote": "3"
+     }
+    ]
+   },
+   "right": 0,
+   "wanted": 1,
+   "extra": 2,
+   "tokens": 1188,
+   "seconds": 43.6
+  },
+  {
+   "file": "DL-0932_2025-07-01_bank-letter.pdf",
+   "kind": "bank letter",
+   "kind_read": "amendment",
+   "status": "filed",
+   "tries": 2,
+   "problems": [],
+   "form": {
+    "supplier": "Dorn Logistics",
+    "contract": "DL-0932",
+    "signed": "2025-07-01",
+    "values": [
+     {
+      "what": "iban",
+      "item": "",
+      "value": "XX920000000112962963",
+      "valid_from": "2025-07-15",
+      "quote": "the account XX920000000112962963"
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 1360,
+   "seconds": 48.9
+  },
+  {
+   "file": "KH-5561_2025-07-07_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Kelmore Handles",
+    "contract": "KH-5561",
+    "signed": "2025-07-07",
+    "values": [
+     {
+      "what": "price",
+      "item": "brass handle",
+      "value": "8.60 EUR",
+      "valid_from": "2025-08-01",
+      "quote": "From 1 August 2025 one unit of brass handle costs 8.60 EUR instead of 7.90 EUR."
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 649,
+   "seconds": 20.5
+  },
+  {
+   "file": "HP-4402_2025-08-01_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "filed",
+   "tries": 2,
+   "problems": [],
+   "form": {
+    "supplier": "Hollin Packaging",
+    "contract": "HP-4402",
+    "signed": "2025-08-01",
+    "values": [
+     {
+      "what": "price",
+      "item": "large box",
+      "value": "2.25 EUR",
+      "valid_from": "2025-09-01",
+      "quote": "2.25 EUR instead of 2.10 EUR"
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 1125,
+   "seconds": 37.3
+  },
+  {
+   "file": "CG-1187_2025-08-15_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "needs a person",
+   "tries": 2,
+   "problems": [
+    "price glass door: On 1 January 2026 one unit of glass door costs 95.00 EUR instead of 88.00 EUR. is not in its quote"
+   ],
+   "form": {
+    "supplier": "Calder Glass",
+    "contract": "CG-1187",
+    "signed": "2025-08-15",
+    "values": [
+     {
+      "what": "price",
+      "item": "glass door",
+      "value": "On 1 January 2026 one unit of glass door costs 95.00 EUR instead of 88.00 EUR.",
+      "valid_from": "2026-01-01",
+      "quote": "95.00 EUR"
+     }
+    ]
+   },
+   "right": 0,
+   "wanted": 1,
+   "extra": 1,
+   "tokens": 1149,
+   "seconds": 39.8
+  },
+  {
+   "file": "IE-1920_2025-09-09_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "filed",
+   "tries": 2,
+   "problems": [],
+   "form": {
+    "supplier": "Ivers Electric",
+    "contract": "IE-1920",
+    "signed": "2025-09-09",
+    "values": [
+     {
+      "what": "price",
+      "item": "socket",
+      "value": "7.20 EUR",
+      "valid_from": "2026-02-01",
+      "quote": "one unit of socket costs 7.20 EUR instead of 6.70 EUR"
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 1030,
+   "seconds": 32.7
+  },
+  {
+   "file": "FT-2750_2025-09-30_termination.pdf",
+   "kind": "termination",
+   "kind_read": "termination",
+   "status": "needs a person",
+   "tries": 2,
+   "problems": [
+    "end_date: the quote is not in the document"
+   ],
+   "form": {
+    "supplier": "Fennick Timber",
+    "contract": "FT-2750",
+    "signed": "2025-09-30",
+    "values": [
+     {
+      "what": "end_date",
+      "item": "",
+      "value": "2026-03-31",
+      "valid_from": "2026-03-31",
+      "quote": "-12 months."
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 1135,
+   "seconds": 39.9
+  },
+  {
+   "file": "EP-3310_2025-10-06_amendment.pdf",
+   "kind": "amendment",
+   "kind_read": "amendment",
+   "status": "filed",
+   "tries": 1,
+   "problems": [],
+   "form": {
+    "supplier": "Eastfold Paint",
+    "contract": "EP-3310",
+    "signed": "2025-10-06",
+    "values": [
+     {
+      "what": "price",
+      "item": "white paint",
+      "value": "EUR 30.00",
+      "valid_from": "2025-11-01",
+      "quote": "From 1 November 2025 one unit of white paint costs 30.00 EUR instead of 33.60 EUR."
+     }
+    ]
+   },
+   "right": 1,
+   "wanted": 1,
+   "extra": 0,
+   "tokens": 658,
+   "seconds": 21.1
+  }
+ ],
+ "invoices": [
+  {
+   "file": "invoice_006.pdf",
+   "fault": "",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "due",
+    "price"
+   ],
+   "why": [
+    "There is no agreed price for glass shelf.",
+    "There is no agreed price for glass door.",
+    "It is due on 2025-03-13, the invoice says 2025-02-25."
+   ],
+   "newest_wins": [
+    "due",
+    "price"
+   ],
+   "problems": [],
+   "form": {
+    "number": "CG2502-006",
+    "supplier": "Calder Glass",
+    "contract": "CG-1187",
+    "date": "2025-02-11",
+    "lines": [
+     {
+      "item": "glass shelf",
+      "count": 40.0,
+      "price": 23.4,
+      "total": 936.0
+     },
+     {
+      "item": "glass door",
+      "count": 4.0,
+      "price": 88.0,
+      "total": 352.0
+     }
+    ],
+    "net": 1288.0,
+    "discount": 0.0,
+    "vat": 257.6,
+    "total": 1545.6,
+    "due": "2025-02-25",
+    "iban": "XX570000000042469134"
+   },
+   "tokens": 754,
+   "seconds": 27.2
+  },
+  {
+   "file": "invoice_007.pdf",
+   "fault": "",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "price"
+   ],
+   "why": [
+    "There is no agreed price for Glass shelf.",
+    "There is no agreed price for Glass door."
+   ],
+   "newest_wins": [
+    "price"
+   ],
+   "problems": [],
+   "form": {
+    "number": "CG2504-007",
+    "supplier": "Calder Glass",
+    "contract": "CG-1187",
+    "date": "2025-04-02",
+    "lines": [
+     {
+      "item": "Glass shelf",
+      "count": 10.0,
+      "price": 23.4,
+      "total": 234.0
+     },
+     {
+      "item": "Glass door",
+      "count": 4.0,
+      "price": 88.0,
+      "total": 352.0
+     }
+    ],
+    "net": 586.0,
+    "discount": 0.0,
+    "vat": 117.2,
+    "total": 703.2,
+    "due": "2025-05-02",
+    "iban": "XX570000000042469134"
+   },
+   "tokens": 778,
+   "seconds": 28.9
+  },
+  {
+   "file": "invoice_008.pdf",
+   "fault": "price",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "price",
+    "sum"
+   ],
+   "why": [
+    "There is no agreed price for glass shelf.",
+    "There is no agreed price for glass door.",
+    "The tax should be 307.00, it is 20.00.",
+    "The amount to pay should be 1555.00, it is 1842.00."
+   ],
+   "newest_wins": [
+    "price",
+    "sum"
+   ],
+   "problems": [],
+   "form": {
+    "number": "CG2509-008",
+    "supplier": "Calder Glass",
+    "contract": "CG-1187",
+    "date": "2025-09-18",
+    "lines": [
+     {
+      "item": "glass shelf",
+      "count": 25.0,
+      "price": 23.4,
+      "total": 585.0
+     },
+     {
+      "item": "glass door",
+      "count": 10.0,
+      "price": 95.0,
+      "total": 950.0
+     }
+    ],
+    "net": 1535.0,
+    "discount": 0.0,
+    "vat": 20.0,
+    "total": 1842.0,
+    "due": "2025-10-18",
+    "iban": "XX570000000042469134"
+   },
+   "tokens": 784,
+   "seconds": 29.3
+  },
+  {
+   "file": "invoice_009.pdf",
+   "fault": "",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "price"
+   ],
+   "why": [
+    "There is no agreed price for Glass shelf.",
+    "There is no agreed price for Glass door."
+   ],
+   "newest_wins": [
+    "price"
+   ],
+   "problems": [],
+   "form": {
+    "number": "CG2601-009",
+    "supplier": "Calder Glass",
+    "contract": "CG-1187",
+    "date": "2026-01-12",
+    "lines": [
+     {
+      "item": "Glass shelf",
+      "count": 10.0,
+      "price": 23.4,
+      "total": 234.0
+     },
+     {
+      "item": "Glass door",
+      "count": 12.0,
+      "price": 95.0,
+      "total": 1140.0
+     }
+    ],
+    "net": 1374.0,
+    "discount": 0.0,
+    "vat": 274.8,
+    "total": 1648.8,
+    "due": "2026-02-11",
+    "iban": "XX570000000042469134"
+   },
+   "tokens": 795,
+   "seconds": 29.7
+  },
+  {
+   "file": "invoice_010.pdf",
+   "fault": "sum",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "price",
+    "sum"
+   ],
+   "why": [
+    "There is no agreed price for glass shelf.",
+    "There is no agreed price for glass door.",
+    "The tax should be 274.80, it is 20.00.",
+    "The amount to pay should be 1394.00, it is 1748.80."
+   ],
+   "newest_wins": [
+    "price",
+    "sum"
+   ],
+   "problems": [],
+   "form": {
+    "number": "CG2601-010",
+    "supplier": "Calder Glass",
+    "contract": "CG-1187",
+    "date": "2026-01-20",
+    "lines": [
+     {
+      "item": "glass shelf",
+      "count": 10.0,
+      "price": 23.4,
+      "total": 234.0
+     },
+     {
+      "item": "glass door",
+      "count": 12.0,
+      "price": 95.0,
+      "total": 1140.0
+     }
+    ],
+    "net": 1374.0,
+    "discount": 0.0,
+    "vat": 20.0,
+    "total": 1748.8,
+    "due": "2026-02-19",
+    "iban": "XX570000000042469134"
+   },
+   "tokens": 758,
+   "seconds": 27.4
+  },
+  {
+   "file": "invoice_011.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "DL2505-011",
+    "supplier": "Dorn Logistics",
+    "contract": "DL-0932",
+    "date": "2025-05-20",
+    "lines": [
+     {
+      "item": "Pallet delivery",
+      "count": 40.0,
+      "price": 64.0,
+      "total": 2560.0
+     },
+     {
+      "item": "Express delivery",
+      "count": 40.0,
+      "price": 115.0,
+      "total": 4600.0
+     }
+    ],
+    "net": 7160.0,
+    "discount": 214.8,
+    "vat": 1389.04,
+    "total": 8334.24,
+    "due": "2025-06-10",
+    "iban": "XX220000000043703701"
+   },
+   "tokens": 909,
+   "seconds": 36.0
+  },
+  {
+   "file": "invoice_012.pdf",
+   "fault": "",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "price"
+   ],
+   "why": [
+    "pallet delivery: 69.00 was charged, 64.00 is agreed since 2024-03-10."
+   ],
+   "newest_wins": [
+    "price"
+   ],
+   "problems": [],
+   "form": {
+    "number": "DL2506-012",
+    "supplier": "Dorn Logistics",
+    "contract": "DL-0932",
+    "date": "2025-06-10",
+    "lines": [
+     {
+      "item": "pallet delivery",
+      "count": 4.0,
+      "price": 69.0,
+      "total": 276.0
+     },
+     {
+      "item": "express delivery",
+      "count": 4.0,
+      "price": 115.0,
+      "total": 460.0
+     }
+    ],
+    "net": 736.0,
+    "discount": 22.08,
+    "vat": 142.78,
+    "total": 856.7,
+    "due": "2025-07-01",
+    "iban": "XX220000000043703701"
+   },
+   "tokens": 823,
+   "seconds": 31.8
+  },
+  {
+   "file": "invoice_013.pdf",
+   "fault": "",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "price"
+   ],
+   "why": [
+    "Pallet delivery: 69.00 was charged, 64.00 is agreed since 2024-03-10."
+   ],
+   "newest_wins": [
+    "price"
+   ],
+   "problems": [],
+   "form": {
+    "number": "DL2508-013",
+    "supplier": "Dorn Logistics",
+    "contract": "DL-0932",
+    "date": "2025-08-05",
+    "lines": [
+     {
+      "item": "Pallet delivery",
+      "count": 40.0,
+      "price": 69.0,
+      "total": 2760.0
+     },
+     {
+      "item": "Express delivery",
+      "count": 4.0,
+      "price": 115.0,
+      "total": 460.0
+     }
+    ],
+    "net": 3220.0,
+    "discount": 96.6,
+    "vat": 624.68,
+    "total": 3748.08,
+    "due": "2025-08-26",
+    "iban": "XX920000000112962963"
+   },
+   "tokens": 886,
+   "seconds": 34.8
+  },
+  {
+   "file": "invoice_014.pdf",
+   "fault": "account",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "account",
+    "price"
+   ],
+   "why": [
+    "pallet delivery: 69.00 was charged, 64.00 is agreed since 2024-03-10.",
+    "XX980000000066000014 is not the agreed account XX920000000112962963. Call the supplier before paying."
+   ],
+   "newest_wins": [
+    "account",
+    "price"
+   ],
+   "problems": [],
+   "form": {
+    "number": "DL2508-014",
+    "supplier": "Dorn Logistics",
+    "contract": "DL-0932",
+    "date": "2025-08-21",
+    "lines": [
+     {
+      "item": "pallet delivery",
+      "count": 25.0,
+      "price": 69.0,
+      "total": 1725.0
+     },
+     {
+      "item": "express delivery",
+      "count": 12.0,
+      "price": 115.0,
+      "total": 1380.0
+     }
+    ],
+    "net": 3105.0,
+    "discount": 93.15,
+    "vat": 602.37,
+    "total": 3614.22,
+    "due": "2025-09-11",
+    "iban": "XX980000000066000014"
+   },
+   "tokens": 865,
+   "seconds": 33.3
+  },
+  {
+   "file": "invoice_015.pdf",
+   "fault": "discount",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "discount",
+    "price"
+   ],
+   "why": [
+    "Pallet delivery: 69.00 was charged, 64.00 is agreed since 2024-03-10.",
+    "The discount should be 34.50, it is 0.00."
+   ],
+   "newest_wins": [
+    "discount",
+    "price"
+   ],
+   "problems": [],
+   "form": {
+    "number": "DL2509-015",
+    "supplier": "Dorn Logistics",
+    "contract": "DL-0932",
+    "date": "2025-09-02",
+    "lines": [
+     {
+      "item": "Pallet delivery",
+      "count": 10.0,
+      "price": 69.0,
+      "total": 690.0
+     },
+     {
+      "item": "Express delivery",
+      "count": 4.0,
+      "price": 115.0,
+      "total": 460.0
+     }
+    ],
+    "net": 1150.0,
+    "discount": 0.0,
+    "vat": 230.0,
+    "total": 1380.0,
+    "due": "2025-09-23",
+    "iban": "XX920000000112962963"
+   },
+   "tokens": 830,
+   "seconds": 32.4
+  },
+  {
+   "file": "invoice_016.pdf",
+   "fault": "",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "sum"
+   ],
+   "why": [
+    "The tax should be 174.38, it is 20.00.",
+    "The amount to pay should be 891.90, it is 1046.28."
+   ],
+   "newest_wins": [
+    "price",
+    "sum"
+   ],
+   "problems": [],
+   "form": {
+    "number": "EP2504-016",
+    "supplier": "Eastfold Paint",
+    "contract": "EP-3310",
+    "date": "2025-04-03",
+    "lines": [
+     {
+      "item": "white paint",
+      "count": 12.0,
+      "price": 31.2,
+      "total": 374.4
+     },
+     {
+      "item": "primer",
+      "count": 25.0,
+      "price": 19.9,
+      "total": 497.5
+     }
+    ],
+    "net": 871.9,
+    "discount": 0.0,
+    "vat": 20.0,
+    "total": 1046.28,
+    "due": "2025-05-03",
+    "iban": "XX840000000044938268"
+   },
+   "tokens": 742,
+   "seconds": 26.8
+  },
+  {
+   "file": "invoice_017.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "EP2506-017",
+    "supplier": "Eastfold Paint",
+    "contract": "EP-3310",
+    "date": "2025-06-17",
+    "lines": [
+     {
+      "item": "White paint",
+      "count": 10.0,
+      "price": 33.6,
+      "total": 336.0
+     },
+     {
+      "item": "Primer",
+      "count": 40.0,
+      "price": 19.9,
+      "total": 796.0
+     }
+    ],
+    "net": 1132.0,
+    "discount": 0.0,
+    "vat": 226.4,
+    "total": 1358.4,
+    "due": "2025-07-17",
+    "iban": "XX840000000044938268"
+   },
+   "tokens": 1318,
+   "seconds": 53.6
+  },
+  {
+   "file": "invoice_018.pdf",
+   "fault": "price",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "price",
+    "sum"
+   ],
+   "why": [
+    "white paint: 33.60 was charged, 30.00 is agreed since 2025-11-01.",
+    "The tax should be 42.80, it is 214.00.",
+    "The amount to pay should be 428.00, it is 256.80."
+   ],
+   "newest_wins": [
+    "price",
+    "sum"
+   ],
+   "problems": [],
+   "form": {
+    "number": "EP2512-018",
+    "supplier": "Eastfold Paint",
+    "contract": "EP-3310",
+    "date": "2025-12-01",
+    "lines": [
+     {
+      "item": "white paint",
+      "count": 4.0,
+      "price": 33.6,
+      "total": 134.4
+     },
+     {
+      "item": "primer",
+      "count": 4.0,
+      "price": 19.9,
+      "total": 79.6
+     }
+    ],
+    "net": 214.0,
+    "discount": 0.0,
+    "vat": 214.0,
+    "total": 256.8,
+    "due": "2025-12-31",
+    "iban": "XX840000000044938268"
+   },
+   "tokens": 728,
+   "seconds": 26.3
+  },
+  {
+   "file": "invoice_019.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "EP2512-019",
+    "supplier": "Eastfold Paint",
+    "contract": "EP-3310",
+    "date": "2025-12-09",
+    "lines": [
+     {
+      "item": "White paint",
+      "count": 4.0,
+      "price": 30.0,
+      "total": 120.0
+     },
+     {
+      "item": "Primer",
+      "count": 10.0,
+      "price": 19.9,
+      "total": 199.0
+     }
+    ],
+    "net": 319.0,
+    "discount": 0.0,
+    "vat": 63.8,
+    "total": 382.8,
+    "due": "2026-01-08",
+    "iban": "XX840000000044938268"
+   },
+   "tokens": 775,
+   "seconds": 28.6
+  },
+  {
+   "file": "invoice_020.pdf",
+   "fault": "due",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "sum"
+   ],
+   "why": [
+    "The tax should be 75.92, it is 20.00.",
+    "The amount to pay should be 399.60, it is 455.52."
+   ],
+   "newest_wins": [
+    "sum"
+   ],
+   "problems": [],
+   "form": {
+    "number": "EP2512-020",
+    "supplier": "Eastfold Paint",
+    "contract": "EP-3310",
+    "date": "2025-12-18",
+    "lines": [
+     {
+      "item": "white paint",
+      "count": 10.0,
+      "price": 30.0,
+      "total": 300.0
+     },
+     {
+      "item": "primer",
+      "count": 4.0,
+      "price": 19.9,
+      "total": 79.6
+     }
+    ],
+    "net": 379.6,
+    "discount": 0.0,
+    "vat": 20.0,
+    "total": 455.52,
+    "due": "2026-01-07",
+    "iban": "XX840000000044938268"
+   },
+   "tokens": 784,
+   "seconds": 30.8
+  },
+  {
+   "file": "invoice_021.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "FT2505-021",
+    "supplier": "Fennick Timber",
+    "contract": "FT-2750",
+    "date": "2025-05-14",
+    "lines": [
+     {
+      "item": "Oak board",
+      "count": 12.0,
+      "price": 72.0,
+      "total": 864.0
+     },
+     {
+      "item": "Pine board",
+      "count": 12.0,
+      "price": 27.5,
+      "total": 330.0
+     }
+    ],
+    "net": 1194.0,
+    "discount": 47.76,
+    "vat": 229.25,
+    "total": 1375.49,
+    "due": "2025-06-28",
+    "iban": "XX490000000046172835"
+   },
+   "tokens": 883,
+   "seconds": 34.7
+  },
+  {
+   "file": "invoice_022.pdf",
+   "fault": "",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "discount"
+   ],
+   "why": [
+    "The discount should be 72.80, it is 109.20."
+   ],
+   "newest_wins": [
+    "discount"
+   ],
+   "problems": [],
+   "form": {
+    "number": "FT2508-022",
+    "supplier": "Fennick Timber",
+    "contract": "FT-2750",
+    "date": "2025-08-07",
+    "lines": [
+     {
+      "item": "oak board",
+      "count": 10.0,
+      "price": 72.0,
+      "total": 720.0
+     },
+     {
+      "item": "pine board",
+      "count": 40.0,
+      "price": 27.5,
+      "total": 1100.0
+     }
+    ],
+    "net": 1820.0,
+    "discount": 109.2,
+    "vat": 342.16,
+    "total": 2052.96,
+    "due": "2025-09-21",
+    "iban": "XX490000000046172835"
+   },
+   "tokens": 857,
+   "seconds": 32.2
+  },
+  {
+   "file": "invoice_023.pdf",
+   "fault": "discount",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "discount"
+   ],
+   "why": [
+    "The discount should be 55.52, it is 0.00."
+   ],
+   "newest_wins": [
+    "discount"
+   ],
+   "problems": [],
+   "form": {
+    "number": "FT2508-023",
+    "supplier": "Fennick Timber",
+    "contract": "FT-2750",
+    "date": "2025-08-19",
+    "lines": [
+     {
+      "item": "Oak board",
+      "count": 4.0,
+      "price": 72.0,
+      "total": 288.0
+     },
+     {
+      "item": "Pine board",
+      "count": 40.0,
+      "price": 27.5,
+      "total": 1100.0
+     }
+    ],
+    "net": 1388.0,
+    "discount": 0.0,
+    "vat": 277.6,
+    "total": 1665.6,
+    "due": "2025-10-03",
+    "iban": "XX490000000046172835"
+   },
+   "tokens": 844,
+   "seconds": 32.3
+  },
+  {
+   "file": "invoice_024.pdf",
+   "fault": "",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "discount"
+   ],
+   "why": [
+    "The discount should be 126.20, it is 189.30."
+   ],
+   "newest_wins": [
+    "discount"
+   ],
+   "problems": [],
+   "form": {
+    "number": "FT2602-024",
+    "supplier": "Fennick Timber",
+    "contract": "FT-2750",
+    "date": "2026-02-03",
+    "lines": [
+     {
+      "item": "oak board",
+      "count": 40.0,
+      "price": 72.0,
+      "total": 2880.0
+     },
+     {
+      "item": "pine board",
+      "count": 10.0,
+      "price": 27.5,
+      "total": 275.0
+     }
+    ],
+    "net": 3155.0,
+    "discount": 189.3,
+    "vat": 593.14,
+    "total": 3558.84,
+    "due": "2026-03-20",
+    "iban": "XX490000000046172835"
+   },
+   "tokens": 857,
+   "seconds": 32.6
+  },
+  {
+   "file": "invoice_025.pdf",
+   "fault": "ended",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "discount",
+    "sum"
+   ],
+   "why": [
+    "The discount should be 76.40, it is 6.00.",
+    "The tax should be 380.80, it is 20.00.",
+    "The amount to pay should be 1924.00, it is 2154.48."
+   ],
+   "newest_wins": [
+    "discount",
+    "sum"
+   ],
+   "problems": [],
+   "form": {
+    "number": "FT2604-025",
+    "supplier": "Fennick Timber",
+    "contract": "FT-2750",
+    "date": "2026-04-22",
+    "lines": [
+     {
+      "item": "Oak board",
+      "count": 25.0,
+      "price": 72.0,
+      "total": 1800.0
+     },
+     {
+      "item": "Pine board",
+      "count": 4.0,
+      "price": 27.5,
+      "total": 110.0
+     }
+    ],
+    "net": 1910.0,
+    "discount": 6.0,
+    "vat": 20.0,
+    "total": 2154.48,
+    "due": "2026-06-06",
+    "iban": "XX490000000046172835"
+   },
+   "tokens": 885,
+   "seconds": 34.2
+  },
+  {
+   "file": "invoice_030.pdf",
+   "fault": "",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "discount",
+    "price",
+    "sum"
+   ],
+   "why": [
+    "There is no agreed price for large box.",
+    "There is no agreed price for foam sheet.",
+    "The discount should be 0.00, it is 5.00.",
+    "The tax should be 11.20, it is 20.00.",
+    "The amount to pay should be 76.00, it is 69.54."
+   ],
+   "newest_wins": [
+    "discount",
+    "price",
+    "sum"
+   ],
+   "problems": [],
+   "form": {
+    "number": "HP2505-030",
+    "supplier": "Hollin Packaging",
+    "contract": "HP-4402",
+    "date": "2025-05-28",
+    "lines": [
+     {
+      "item": "large box",
+      "count": 25.0,
+      "price": 2.1,
+      "total": 52.5
+     },
+     {
+      "item": "foam sheet",
+      "count": 10.0,
+      "price": 0.85,
+      "total": 8.5
+     }
+    ],
+    "net": 61.0,
+    "discount": 5.0,
+    "vat": 20.0,
+    "total": 69.54,
+    "due": "2025-06-11",
+    "iban": "XX760000000048641969"
+   },
+   "tokens": 816,
+   "seconds": 31.2
+  },
+  {
+   "file": "invoice_031.pdf",
+   "fault": "price",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "discount",
+    "price"
+   ],
+   "why": [
+    "There is no agreed price for Large box.",
+    "There is no agreed price for Foam sheet.",
+    "The discount should be 0.00, it is 0.66."
+   ],
+   "newest_wins": [
+    "discount",
+    "price"
+   ],
+   "problems": [],
+   "form": {
+    "number": "HP2506-031",
+    "supplier": "Hollin Packaging",
+    "contract": "HP-4402",
+    "date": "2025-06-26",
+    "lines": [
+     {
+      "item": "Large box",
+      "count": 4.0,
+      "price": 2.45,
+      "total": 9.8
+     },
+     {
+      "item": "Foam sheet",
+      "count": 4.0,
+      "price": 0.85,
+      "total": 3.4
+     }
+    ],
+    "net": 13.2,
+    "discount": 0.66,
+    "vat": 2.51,
+    "total": 15.05,
+    "due": "2025-07-10",
+    "iban": "XX760000000048641969"
+   },
+   "tokens": 839,
+   "seconds": 32.7
+  },
+  {
+   "file": "invoice_032.pdf",
+   "fault": "",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "discount",
+    "price"
+   ],
+   "why": [
+    "There is no agreed price for foam sheet.",
+    "The discount should be 0.00, it is 1.29."
+   ],
+   "newest_wins": [
+    "discount",
+    "price"
+   ],
+   "problems": [],
+   "form": {
+    "number": "HP2509-032",
+    "supplier": "Hollin Packaging",
+    "contract": "HP-4402",
+    "date": "2025-09-16",
+    "lines": [
+     {
+      "item": "large box",
+      "count": 10.0,
+      "price": 2.25,
+      "total": 22.5
+     },
+     {
+      "item": "foam sheet",
+      "count": 4.0,
+      "price": 0.85,
+      "total": 3.4
+     }
+    ],
+    "net": 25.9,
+    "discount": 1.29,
+    "vat": 4.92,
+    "total": 29.53,
+    "due": "2025-09-30",
+    "iban": "XX760000000048641969"
+   },
+   "tokens": 809,
+   "seconds": 31.2
+  },
+  {
+   "file": "invoice_033.pdf",
+   "fault": "discount",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "price"
+   ],
+   "why": [
+    "There is no agreed price for Foam sheet."
+   ],
+   "newest_wins": [
+    "price"
+   ],
+   "problems": [],
+   "form": {
+    "number": "HP2510-033",
+    "supplier": "Hollin Packaging",
+    "contract": "HP-4402",
+    "date": "2025-10-02",
+    "lines": [
+     {
+      "item": "Large box",
+      "count": 25.0,
+      "price": 2.25,
+      "total": 56.25
+     },
+     {
+      "item": "Foam sheet",
+      "count": 25.0,
+      "price": 0.85,
+      "total": 21.25
+     }
+    ],
+    "net": 77.5,
+    "discount": 0.0,
+    "vat": 15.5,
+    "total": 93.0,
+    "due": "2025-10-16",
+    "iban": "XX760000000048641969"
+   },
+   "tokens": 818,
+   "seconds": 32.1
+  },
+  {
+   "file": "invoice_034.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "IE2504-034",
+    "supplier": "Ivers Electric",
+    "contract": "IE-1920",
+    "date": "2025-04-16",
+    "lines": [
+     {
+      "item": "oven cable",
+      "count": 25.0,
+      "price": 9.4,
+      "total": 235.0
+     },
+     {
+      "item": "socket",
+      "count": 40.0,
+      "price": 6.7,
+      "total": 268.0
+     }
+    ],
+    "net": 503.0,
+    "discount": 0.0,
+    "vat": 100.6,
+    "total": 603.6,
+    "due": "2025-05-16",
+    "iban": "XX410000000049876536"
+   },
+   "tokens": 784,
+   "seconds": 30.0
+  },
+  {
+   "file": "invoice_035.pdf",
+   "fault": "",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "account",
+    "sum"
+   ],
+   "why": [
+    "The tax should be 76.16, it is 20.00.",
+    "The amount to pay should be 400.80, it is 456.96.",
+    "XX940000000151234568 is not the agreed account XX410000000049876536. Call the supplier before paying."
+   ],
+   "newest_wins": [
+    "account",
+    "sum"
+   ],
+   "problems": [],
+   "form": {
+    "number": "IE2507-035",
+    "supplier": "Ivers Electric",
+    "contract": "IE-1920",
+    "date": "2025-07-03",
+    "lines": [
+     {
+      "item": "Oven cable",
+      "count": 12.0,
+      "price": 9.4,
+      "total": 112.8
+     },
+     {
+      "item": "Socket",
+      "count": 40.0,
+      "price": 6.7,
+      "total": 268.0
+     }
+    ],
+    "net": 380.8,
+    "discount": 0.0,
+    "vat": 20.0,
+    "total": 456.96,
+    "due": "2025-08-02",
+    "iban": "XX940000000151234568"
+   },
+   "tokens": 821,
+   "seconds": 32.0
+  },
+  {
+   "file": "invoice_036.pdf",
+   "fault": "price",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "account",
+    "price"
+   ],
+   "why": [
+    "socket: 7.20 was charged, 6.70 is agreed since 2024-03-01.",
+    "XX940000000151234568 is not the agreed account XX410000000049876536. Call the supplier before paying."
+   ],
+   "newest_wins": [
+    "account"
+   ],
+   "problems": [],
+   "form": {
+    "number": "IE2510-036",
+    "supplier": "Ivers Electric",
+    "contract": "IE-1920",
+    "date": "2025-10-23",
+    "lines": [
+     {
+      "item": "oven cable",
+      "count": 4.0,
+      "price": 9.4,
+      "total": 37.6
+     },
+     {
+      "item": "socket",
+      "count": 4.0,
+      "price": 7.2,
+      "total": 28.8
+     }
+    ],
+    "net": 66.4,
+    "discount": 0.0,
+    "vat": 13.28,
+    "total": 79.68,
+    "due": "2025-11-22",
+    "iban": "XX940000000151234568"
+   },
+   "tokens": 714,
+   "seconds": 25.8
+  },
+  {
+   "file": "invoice_037.pdf",
+   "fault": "",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "account",
+    "sum"
+   ],
+   "why": [
+    "The tax should be 64.28, it is 20.00.",
+    "The amount to pay should be 341.40, it is 385.68.",
+    "XX940000000151234568 is not the agreed account XX410000000049876536. Call the supplier before paying."
+   ],
+   "newest_wins": [
+    "account",
+    "sum"
+   ],
+   "problems": [],
+   "form": {
+    "number": "IE2602-037",
+    "supplier": "Ivers Electric",
+    "contract": "IE-1920",
+    "date": "2026-02-17",
+    "lines": [
+     {
+      "item": "Oven cable",
+      "count": 25.0,
+      "price": 9.4,
+      "total": 235.0
+     },
+     {
+      "item": "Socket",
+      "count": 12.0,
+      "price": 7.2,
+      "total": 86.4
+     }
+    ],
+    "net": 321.4,
+    "discount": 0.0,
+    "vat": 20.0,
+    "total": 385.68,
+    "due": "2026-03-19",
+    "iban": "XX940000000151234568"
+   },
+   "tokens": 824,
+   "seconds": 31.9
+  },
+  {
+   "file": "invoice_038.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "JC2504-038",
+    "supplier": "Jessop Cleaning",
+    "contract": "JC-0078",
+    "date": "2025-04-30",
+    "lines": [
+     {
+      "item": "office cleaning",
+      "count": 10.0,
+      "price": 210.0,
+      "total": 2100.0
+     },
+     {
+      "item": "window cleaning",
+      "count": 10.0,
+      "price": 145.0,
+      "total": 1450.0
+     }
+    ],
+    "net": 3550.0,
+    "discount": 0.0,
+    "vat": 710.0,
+    "total": 4260.0,
+    "due": "2025-05-10",
+    "iban": "XX060000000051111103"
+   },
+   "tokens": 833,
+   "seconds": 32.1
+  },
+  {
+   "file": "invoice_039.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "JC2507-039",
+    "supplier": "Jessop Cleaning",
+    "contract": "JC-0078",
+    "date": "2025-07-31",
+    "lines": [
+     {
+      "item": "Office cleaning",
+      "count": 4.0,
+      "price": 210.0,
+      "total": 840.0
+     },
+     {
+      "item": "Window cleaning",
+      "count": 4.0,
+      "price": 145.0,
+      "total": 580.0
+     }
+    ],
+    "net": 1420.0,
+    "discount": 0.0,
+    "vat": 284.0,
+    "total": 1704.0,
+    "due": "2025-08-10",
+    "iban": "XX060000000051111103"
+   },
+   "tokens": 853,
+   "seconds": 34.3
+  },
+  {
+   "file": "invoice_040.pdf",
+   "fault": "ended",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "JC2510-040",
+    "supplier": "Jessop Cleaning",
+    "contract": "JC-0078",
+    "date": "2025-10-15",
+    "lines": [
+     {
+      "item": "office cleaning",
+      "count": 4.0,
+      "price": 210.0,
+      "total": 840.0
+     },
+     {
+      "item": "window cleaning",
+      "count": 10.0,
+      "price": 145.0,
+      "total": 1450.0
+     }
+    ],
+    "net": 2290.0,
+    "discount": 0.0,
+    "vat": 458.0,
+    "total": 2748.0,
+    "due": "2025-10-25",
+    "iban": "XX060000000051111103"
+   },
+   "tokens": 829,
+   "seconds": 32.9
+  },
+  {
+   "file": "invoice_041.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [
+    "due"
+   ],
+   "problems": [],
+   "form": {
+    "number": "KH2502-041",
+    "supplier": "Kelmore Handles",
+    "contract": "KH-5561",
+    "date": "2025-02-27",
+    "lines": [
+     {
+      "item": "Steel handle",
+      "count": 25.0,
+      "price": 4.3,
+      "total": 107.5
+     },
+     {
+      "item": "Brass handle",
+      "count": 4.0,
+      "price": 7.9,
+      "total": 31.6
+     }
+    ],
+    "net": 139.1,
+    "discount": 2.78,
+    "vat": 27.26,
+    "total": 163.58,
+    "due": "2025-03-29",
+    "iban": "XX680000000052345670"
+   },
+   "tokens": 853,
+   "seconds": 33.9
+  },
+  {
+   "file": "invoice_042.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "KH2505-042",
+    "supplier": "Kelmore Handles",
+    "contract": "KH-5561",
+    "date": "2025-05-09",
+    "lines": [
+     {
+      "item": "steel handle",
+      "count": 40.0,
+      "price": 4.3,
+      "total": 172.0
+     },
+     {
+      "item": "brass handle",
+      "count": 40.0,
+      "price": 7.9,
+      "total": 316.0
+     }
+    ],
+    "net": 488.0,
+    "discount": 9.76,
+    "vat": 95.65,
+    "total": 573.89,
+    "due": "2025-06-23",
+    "iban": "XX680000000052345670"
+   },
+   "tokens": 836,
+   "seconds": 32.9
+  },
+  {
+   "file": "invoice_043.pdf",
+   "fault": "due",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "due"
+   ],
+   "why": [
+    "It is due on 2025-07-18, the invoice says 2025-07-08."
+   ],
+   "newest_wins": [
+    "due"
+   ],
+   "problems": [],
+   "form": {
+    "number": "KH2506-043",
+    "supplier": "Kelmore Handles",
+    "contract": "KH-5561",
+    "date": "2025-06-03",
+    "lines": [
+     {
+      "item": "Steel handle",
+      "count": 25.0,
+      "price": 4.3,
+      "total": 107.5
+     },
+     {
+      "item": "Brass handle",
+      "count": 40.0,
+      "price": 7.9,
+      "total": 316.0
+     }
+    ],
+    "net": 423.5,
+    "discount": 8.47,
+    "vat": 83.01,
+    "total": 498.04,
+    "due": "2025-07-08",
+    "iban": "XX680000000052345670"
+   },
+   "tokens": 861,
+   "seconds": 34.2
+  },
+  {
+   "file": "invoice_044.pdf",
+   "fault": "",
+   "status": "payable",
+   "kind_read": "invoice",
+   "faults": [],
+   "why": [],
+   "newest_wins": [],
+   "problems": [],
+   "form": {
+    "number": "KH2509-044",
+    "supplier": "Kelmore Handles",
+    "contract": "KH-5561",
+    "date": "2025-09-11",
+    "lines": [
+     {
+      "item": "steel handle",
+      "count": 4.0,
+      "price": 4.3,
+      "total": 17.2
+     },
+     {
+      "item": "brass handle",
+      "count": 10.0,
+      "price": 8.6,
+      "total": 86.0
+     }
+    ],
+    "net": 103.2,
+    "discount": 2.06,
+    "vat": 20.23,
+    "total": 121.37,
+    "due": "2025-10-26",
+    "iban": "XX680000000052345670"
+   },
+   "tokens": 805,
+   "seconds": 31.0
+  },
+  {
+   "file": "invoice_045.pdf",
+   "fault": "price",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "price"
+   ],
+   "why": [
+    "Brass handle: 9.10 was charged, 8.60 is agreed since 2025-08-01."
+   ],
+   "newest_wins": [
+    "price"
+   ],
+   "problems": [],
+   "form": {
+    "number": "KH2511-045",
+    "supplier": "Kelmore Handles",
+    "contract": "KH-5561",
+    "date": "2025-11-27",
+    "lines": [
+     {
+      "item": "Steel handle",
+      "count": 10.0,
+      "price": 4.3,
+      "total": 43.0
+     },
+     {
+      "item": "Brass handle",
+      "count": 25.0,
+      "price": 9.1,
+      "total": 227.5
+     }
+    ],
+    "net": 270.5,
+    "discount": 5.41,
+    "vat": 53.02,
+    "total": 318.11,
+    "due": "2026-01-11",
+    "iban": "XX680000000052345670"
+   },
+   "tokens": 856,
+   "seconds": 34.1
+  },
+  {
+   "file": "invoice_047.pdf",
+   "fault": "duplicate",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "duplicate",
+    "price"
+   ],
+   "why": [
+    "Invoice DL2506-012 was already received as invoice_012.pdf.",
+    "Pallet delivery: 69.00 was charged, 64.00 is agreed since 2024-03-10."
+   ],
+   "newest_wins": [
+    "duplicate",
+    "price"
+   ],
+   "problems": [],
+   "form": {
+    "number": "DL2506-012",
+    "supplier": "Dorn Logistics",
+    "contract": "DL-0932",
+    "date": "2025-06-10",
+    "lines": [
+     {
+      "item": "Pallet delivery",
+      "count": 4.0,
+      "price": 69.0,
+      "total": 276.0
+     },
+     {
+      "item": "Express delivery",
+      "count": 4.0,
+      "price": 115.0,
+      "total": 460.0
+     }
+    ],
+    "net": 736.0,
+    "discount": 22.08,
+    "vat": 142.78,
+    "total": 856.7,
+    "due": "2025-07-01",
+    "iban": "XX220000000043703701"
+   },
+   "tokens": 873,
+   "seconds": 34.8
+  },
+  {
+   "file": "invoice_048.pdf",
+   "fault": "duplicate",
+   "status": "held",
+   "kind_read": "invoice",
+   "faults": [
+    "discount",
+    "duplicate"
+   ],
+   "why": [
+    "Invoice FT2508-022 was already received as invoice_022.pdf.",
+    "The discount should be 72.80, it is 109.20."
+   ],
+   "newest_wins": [
+    "discount",
+    "duplicate"
+   ],
+   "problems": [],
+   "form": {
+    "number": "FT2508-022",
+    "supplier": "Fennick Timber",
+    "contract": "FT-2750",
+    "date": "2025-08-07",
+    "lines": [
+     {
+      "item": "oak board",
+      "count": 10.0,
+      "price": 72.0,
+      "total": 720.0
+     },
+     {
+      "item": "pine board",
+      "count": 40.0,
+      "price": 27.5,
+      "total": 1100.0
+     }
+    ],
+    "net": 1820.0,
+    "discount": 109.2,
+    "vat": 342.16,
+    "total": 2052.96,
+    "due": "2025-09-21",
+    "iban": "XX490000000046172835"
+   },
+   "tokens": 843,
+   "seconds": 32.2
+  }
+ ],
+ "questions": [
+  {
+   "id": "v3",
+   "question": "How many days do we have to pay Calder Glass now?",
+   "want": 30,
+   "ok": false,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "payment_days",
+    "supplier": "Calder Glass",
+    "what": "price",
+    "item": "none"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 254
+  },
+  {
+   "id": "v5",
+   "question": "To which bank account do we pay Dorn Logistics today?",
+   "want": "XX920000000112962963",
+   "ok": false,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Dorn Logistics",
+    "what": "price",
+    "item": "express delivery, pallet delivery"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 256
+  },
+  {
+   "id": "v6",
+   "question": "How high is the penalty if Eastfold Paint delivers late?",
+   "want": null,
+   "ok": true,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "penalty",
+    "supplier": "Eastfold Paint",
+    "what": "something else",
+    "item": "none of these"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 256
+  },
+  {
+   "id": "q04",
+   "question": "Price of one glass door from Calder Glass on 1 October 2025?",
+   "want": 88.0,
+   "ok": false,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Calder Glass",
+    "what": "price",
+    "item": "glass door"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 266
+  },
+  {
+   "id": "q05",
+   "question": "Price of one glass door from Calder Glass in January 2026?",
+   "want": 95.0,
+   "ok": false,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Calder Glass",
+    "what": "price",
+    "item": "glass door"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 257
+  },
+  {
+   "id": "q06",
+   "question": "How much time did we have to pay Calder Glass on 10 February 2025?",
+   "want": 14,
+   "ok": false,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "payment_days",
+    "supplier": "Calder Glass",
+    "what": "price",
+    "item": "none"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 263
+  },
+  {
+   "id": "q07",
+   "question": "What does Dorn Logistics charge for a pallet delivery at the moment?",
+   "want": 69.0,
+   "ok": false,
+   "answer": "Dorn Logistics: 21 days to pay, valid since 2024-03-10 [DL-0932_2024-03-10_contract.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Dorn Logistics",
+    "what": "payment_days",
+    "item": "pallet delivery"
+   },
+   "source": "DL-0932_2024-03-10_contract.pdf",
+   "newest_wins": null,
+   "tokens": 258
+  },
+  {
+   "id": "q08",
+   "question": "What did a pallet delivery by Dorn Logistics cost on 20 May 2025?",
+   "want": 64.0,
+   "ok": false,
+   "answer": "Dorn Logistics: on 2025-05-20 21 days to pay, valid since 2024-03-10 [DL-0932_2024-03-10_contract.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Dorn Logistics",
+    "what": "payment_days",
+    "item": "express delivery, pallet delivery"
+   },
+   "source": "DL-0932_2024-03-10_contract.pdf",
+   "newest_wins": null,
+   "tokens": 275
+  },
+  {
+   "id": "q09",
+   "question": "Which account of Dorn Logistics was valid on 1 July 2025?",
+   "want": "XX220000000043703701",
+   "ok": false,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "iban",
+    "supplier": "Dorn Logistics",
+    "what": "price",
+    "item": "none"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 271
+  },
+  {
+   "id": "q10",
+   "question": "Which bank account does Dorn Logistics have in September 2025?",
+   "want": "XX920000000112962963",
+   "ok": true,
+   "answer": "Dorn Logistics: on 2025-09-01 account XX920000000112962963, valid since 2025-07-15 [DL-0932_2025-07-01_bank-letter.pdf].",
+   "wanted": {
+    "wish": "Find out what this question about supplier contracts asks for. Do not answer it.",
+    "supplier": "Dorn Logistics",
+    "what": "iban",
+    "item": "none of these"
+   },
+   "source": "DL-0932_2025-07-01_bank-letter.pdf",
+   "newest_wins": null,
+   "tokens": 284
+  },
+  {
+   "id": "q11",
+   "question": "White paint from Eastfold Paint: what was the price in August 2025?",
+   "want": 33.6,
+   "ok": true,
+   "answer": "Eastfold Paint: on 2025-08-01 33.60 EUR per unit, valid since 2025-05-01 [EP-3310_2025-03-03_amendment.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Eastfold Paint",
+    "what": "price",
+    "item": "white paint"
+   },
+   "source": "EP-3310_2025-03-03_amendment.pdf",
+   "newest_wins": 30.0,
+   "tokens": 267
+  },
+  {
+   "id": "q12",
+   "question": "White paint from Eastfold Paint: what is the price now?",
+   "want": 30.0,
+   "ok": true,
+   "answer": "Eastfold Paint: 30.00 EUR per unit, valid since 2025-11-01 [EP-3310_2025-10-06_amendment.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Eastfold Paint",
+    "what": "price",
+    "item": "white paint"
+   },
+   "source": "EP-3310_2025-10-06_amendment.pdf",
+   "newest_wins": 30.0,
+   "tokens": 261
+  },
+  {
+   "id": "q13",
+   "question": "White paint from Eastfold Paint: what was the price in April 2025?",
+   "want": 31.2,
+   "ok": true,
+   "answer": "Eastfold Paint: on 2025-04-01 31.20 EUR per unit, valid since 2024-01-02 [EP-3310_2024-01-02_contract.pdf].",
+   "wanted": {
+    "wish": "what",
+    "supplier": "Eastfold Paint",
+    "what": "price",
+    "item": "white paint"
+   },
+   "source": "EP-3310_2024-01-02_contract.pdf",
+   "newest_wins": 30.0,
+   "tokens": 269
+  },
+  {
+   "id": "q14",
+   "question": "What discount did Fennick Timber give us in May 2025?",
+   "want": 4,
+   "ok": true,
+   "answer": "Fennick Timber: on 2025-05-01 4 percent discount, valid since 2024-04-01 [FT-2750_2024-04-01_contract.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Fennick Timber",
+    "what": "discount_percent",
+    "item": "none of these"
+   },
+   "source": "FT-2750_2024-04-01_contract.pdf",
+   "newest_wins": null,
+   "tokens": 273
+  },
+  {
+   "id": "q15",
+   "question": "What discount does Fennick Timber give us now?",
+   "want": 6,
+   "ok": false,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "discount_percent",
+    "supplier": "Fennick Timber",
+    "what": "price",
+    "item": "oak board"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 254
+  },
+  {
+   "id": "q16",
+   "question": "When does our contract with Fennick Timber end?",
+   "want": "2026-03-31",
+   "ok": false,
+   "answer": "No end date has been agreed.",
+   "wanted": {
+    "wish": "end_date",
+    "supplier": "Fennick Timber",
+    "what": "end_date",
+    "item": "none of these"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 265
+  },
+  {
+   "id": "q19",
+   "question": "What did a large box from Hollin Packaging cost in July 2025?",
+   "want": 2.1,
+   "ok": false,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Hollin Packaging",
+    "what": "something else",
+    "item": "large box"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 261
+  },
+  {
+   "id": "q20",
+   "question": "What does a large box from Hollin Packaging cost today?",
+   "want": 2.25,
+   "ok": true,
+   "answer": "Hollin Packaging: 2.25 EUR per unit, valid since 2025-09-01 [HP-4402_2025-08-01_amendment.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Hollin Packaging",
+    "what": "something else",
+    "item": "large box"
+   },
+   "source": "HP-4402_2025-08-01_amendment.pdf",
+   "newest_wins": null,
+   "tokens": 262
+  },
+  {
+   "id": "q21",
+   "question": "What did a foam sheet cost at Hollin Packaging in June 2025?",
+   "want": 0.85,
+   "ok": false,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Hollin Packaging",
+    "what": "something else",
+    "item": "foam sheet"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 263
+  },
+  {
+   "id": "q22",
+   "question": "What was the price of a socket from Ivers Electric in December 2025?",
+   "want": 6.7,
+   "ok": true,
+   "answer": "Ivers Electric: on 2025-12-01 6.70 EUR per unit, valid since 2024-03-01 [IE-1920_2024-03-01_contract.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Ivers Electric",
+    "what": "something else",
+    "item": "socket"
+   },
+   "source": "IE-1920_2024-03-01_contract.pdf",
+   "newest_wins": null,
+   "tokens": 271
+  },
+  {
+   "id": "q23",
+   "question": "What is the price of a socket from Ivers Electric today?",
+   "want": 7.2,
+   "ok": true,
+   "answer": "Ivers Electric: 7.20 EUR per unit, valid since 2026-02-01 [IE-1920_2025-09-09_amendment.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Ivers Electric",
+    "what": "something else",
+    "item": "socket"
+   },
+   "source": "IE-1920_2025-09-09_amendment.pdf",
+   "newest_wins": null,
+   "tokens": 261
+  },
+  {
+   "id": "q24",
+   "question": "Which account did Ivers Electric have on 5 May 2025?",
+   "want": "XX410000000049876536",
+   "ok": false,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "iban",
+    "supplier": "Ivers Electric",
+    "what": "price",
+    "item": "oven cable, socket"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 260
+  },
+  {
+   "id": "q25",
+   "question": "When did the contract with Jessop Cleaning end?",
+   "want": "2025-08-31",
+   "ok": false,
+   "answer": "No end date has been agreed.",
+   "wanted": {
+    "wish": "end_date",
+    "supplier": "Jessop Cleaning",
+    "what": "end_date",
+    "item": "office cleaning, window cleaning"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 261
+  },
+  {
+   "id": "q26",
+   "question": "How fast do we have to pay Jessop Cleaning?",
+   "want": 10,
+   "ok": false,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "payment_days",
+    "supplier": "Jessop Cleaning",
+    "what": "price",
+    "item": "office cleaning, window cleaning"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 257
+  },
+  {
+   "id": "q27",
+   "question": "Time for payment with Kelmore Handles on 1 March 2025?",
+   "want": 30,
+   "ok": false,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Kelmore Handles",
+    "what": "payment_days",
+    "item": "oven cable, socket"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 262
+  },
+  {
+   "id": "q28",
+   "question": "Time for payment with Kelmore Handles now?",
+   "want": 45,
+   "ok": false,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Kelmore Handles",
+    "what": "price",
+    "item": "brass handle"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 252
+  },
+  {
+   "id": "q29",
+   "question": "What did a brass handle from Kelmore Handles cost on 31 July 2025?",
+   "want": 7.9,
+   "ok": true,
+   "answer": "Kelmore Handles: on 2025-07-31 7.90 EUR per unit, valid since 2024-06-03 [KH-5561_2024-06-03_contract.pdf].",
+   "wanted": {
+    "wish": "Find out what this question about supplier contracts asks for. Do not answer it.",
+    "supplier": "Kelmore Handles",
+    "what": "price",
+    "item": "brass handle"
+   },
+   "source": "KH-5561_2024-06-03_contract.pdf",
+   "newest_wins": 8.6,
+   "tokens": 289
+  },
+  {
+   "id": "q30",
+   "question": "What did a brass handle from Kelmore Handles cost on 1 August 2025?",
+   "want": 8.6,
+   "ok": true,
+   "answer": "Kelmore Handles: on 2025-08-01 8.60 EUR per unit, valid since 2025-08-01 [KH-5561_2025-07-07_amendment.pdf].",
+   "wanted": {
+    "wish": "Find out what this question about supplier contracts asks for. Do not answer it.",
+    "supplier": "Kelmore Handles",
+    "what": "price",
+    "item": "brass handle"
+   },
+   "source": "KH-5561_2025-07-07_amendment.pdf",
+   "newest_wins": 8.6,
+   "tokens": 288
+  },
+  {
+   "id": "q31",
+   "question": "How long is the notice period with Ivers Electric?",
+   "want": 4,
+   "ok": false,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "notice_months",
+    "supplier": "Ivers Electric",
+    "what": "price",
+    "item": "oven cable"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 254
+  },
+  {
+   "id": "q32",
+   "question": "What do we pay Fennick Timber for a pine board?",
+   "want": 27.5,
+   "ok": true,
+   "answer": "Fennick Timber: 27.50 EUR per unit, valid since 2024-04-01 [FT-2750_2024-04-01_contract.pdf].",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Fennick Timber",
+    "what": "price",
+    "item": "pine board"
+   },
+   "source": "FT-2750_2024-04-01_contract.pdf",
+   "newest_wins": 27.5,
+   "tokens": 259
+  },
+  {
+   "id": "q33",
+   "question": "What does a wooden door from Calder Glass cost?",
+   "want": null,
+   "ok": true,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Calder Glass",
+    "what": "price",
+    "item": "wooden door"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 258
+  },
+  {
+   "id": "q35",
+   "question": "Does Ivers Electric give us a discount?",
+   "want": null,
+   "ok": true,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "discount_percent",
+    "supplier": "Ivers Electric",
+    "what": "price",
+    "item": "oven cable, socket"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 252
+  },
+  {
+   "id": "q36",
+   "question": "When does the contract with Kelmore Handles end?",
+   "want": null,
+   "ok": true,
+   "answer": "No end date has been agreed.",
+   "wanted": {
+    "wish": "end_date",
+    "supplier": "Kelmore Handles",
+    "what": "end_date",
+    "item": "brass handle, steel handle"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 261
+  },
+  {
+   "id": "q37",
+   "question": "What does Norton Screws charge for a box of screws?",
+   "want": null,
+   "ok": true,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Norton Screws",
+    "what": "price",
+    "item": "box of screws"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 255
+  },
+  {
+   "id": "q38",
+   "question": "Who is the managing director of Dorn Logistics?",
+   "want": null,
+   "ok": true,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "The managing director",
+    "supplier": "Dorn Logistics",
+    "what": "something else",
+    "item": "none"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 254
+  },
+  {
+   "id": "q40",
+   "question": "What did an oak board from Fennick Timber cost in January 2023?",
+   "want": null,
+   "ok": true,
+   "answer": "I cannot find that in the contracts.",
+   "wanted": {
+    "wish": "price",
+    "supplier": "Fennick Timber",
+    "what": "price",
+    "item": "oak board"
+   },
+   "source": "",
+   "newest_wins": null,
+   "tokens": 262
+  }
+ ]
+}

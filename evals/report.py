@@ -1,4 +1,4 @@
-"""Fills the tables in README.md from evals/results/test. With --check it only says whether they are current.
+"""Fills the tables in README.md from evals/results. With --check it only says whether they are current.
 
 uv run python evals/report.py
 """
@@ -13,6 +13,11 @@ from pathlib import Path
 HERE = Path(__file__).parent
 README = HERE.parent / "README.md"
 NAMES = {"desk": "**The desk**", "one_prompt": "One prompt with all papers"}
+FIRST = {
+    "desk_v1": "The desk, first version",
+    "desk": "The desk as it is now",
+    "one_prompt": "One prompt with all papers",
+}
 REPEATS = (1, 2, 3)
 FAULTS = {
     "price": "a price that was not agreed for that day",
@@ -25,8 +30,8 @@ FAULTS = {
 }
 
 
-def load(system: str, seed: int) -> dict | None:
-    path = HERE / "results" / "test" / f"{system}__{seed}.json"
+def load(system: str, seed: int, exam: str = "exam2") -> dict | None:
+    path = HERE / "results" / exam / f"{system}__{seed}.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
@@ -110,6 +115,27 @@ def reading() -> str:
     )
 
 
+def first_table() -> str:
+    """The exam that showed the faults of the first version."""
+    some = load("desk_v1", 0, "exam1")
+    bills, asked = some["invoices"], some["questions"]
+    out = [
+        f"| System | Invoices judged right, of {len(bills)} | In the repeats | Wrong invoices stopped, of "
+        f"{sum(bool(b['fault']) for b in bills)} | Questions right, of {len(asked)} | In the repeats |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for system, name in FIRST.items():
+        if run := load(system, 0, "exam1"):
+            again = [x for s in REPEATS if (x := load(system, s, "exam1"))]
+            judged = ", ".join(str(sum(map(good, x["invoices"]))) for x in again) or "not run"
+            answered = ", ".join(str(sum(q["ok"] for q in x["questions"])) for x in again) or "not run"
+            out.append(
+                f"| {name} | {sum(map(good, run['invoices']))} | {judged} | {caught(run)} "
+                f"| {sum(q['ok'] for q in run['questions'])} | {answered} |"
+            )
+    return "\n".join(out)
+
+
 def failures() -> str:
     run, out = load("desk", 0), ["| What | Right | What the desk said |", "|---|---|---|"]
     for p in run["papers"]:
@@ -135,6 +161,7 @@ def main() -> None:
         "faults": fault_table,
         "reading": reading,
         "failures": failures,
+        "first": first_table,
     }
     for name, make in blocks.items():
         text = re.sub(
