@@ -10,7 +10,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
 from questions import DEV, TEST, TEST2, TODAY, TRUTH, right_answer
 
-from doc_desk.ask import Wanted, ask
+from doc_desk.ask import Wanted, ask, asked_for
 from doc_desk.desk import Sorted, build, read_pdf
 from doc_desk.forms import QUESTION, Box, Head, Invoice, Prices, bare, questions_for
 from doc_desk.ledger import Ledger
@@ -225,7 +225,8 @@ def test_the_model_may_not_answer_about_another_article(full):
             want = Wanted(wish="price", supplier="Bergholt Steel", what="price", item="steel sheet")
             return {"parsed": want, "raw": AIMessage("")}
 
-    assert ask("How much is a steel tube?", full[1], Mixes(), TODAY)["value"] is None
+    assert ask("How much is a steel tube?", full[1], Mixes(), TODAY)["value"] == 12.8
+    assert ask("How much is a steel door?", full[1], Mixes(), TODAY)["value"] is None
     assert ask("How much is a steel sheet?", full[1], Mixes(), TODAY)["value"] == 52.0
 
 
@@ -236,7 +237,7 @@ def test_the_buyer_is_never_the_supplier():
     assert out[file]["form"]["supplier"] == "Garrow Tools"
 
 
-def test_a_wrong_tick_is_corrected_by_the_models_own_words(full):
+def test_a_wrong_tick_is_corrected_by_the_words_of_the_question(full):
     class Ticks:
         def with_structured_output(self, schema, include_raw):
             return self
@@ -245,7 +246,15 @@ def test_a_wrong_tick_is_corrected_by_the_models_own_words(full):
             want = Wanted(wish="price", supplier="Garrow Tools", what="something else", item="saw blade")
             return {"parsed": want, "raw": AIMessage("")}
 
-    assert ask("How much is a saw blade?", full[1], Ticks(), TODAY)["value"] == 17.6
+    assert ask("What does a saw blade cost?", full[1], Ticks(), TODAY)["value"] == 17.6
+    assert asked_for("How long is the guarantee on the drill set?", "something else") == "something else"
+    assert asked_for("Does the price change if we give notice?", "price") == "price"  # two boxes fit: the model decides
+
+
+def test_an_empty_box_for_the_signature_is_filled_from_the_page():
+    for file in ("JC-0078_2025-06-15_termination.pdf", "CG-1187_2024-02-01_contract.pdf"):
+        out, _ = work([file], Reader({file: [{"signed": ""}]}))
+        assert out[file]["tries"] == 1 and out[file]["form"]["signed"] == file.split("_")[1]
 
 
 TAX = {"what": "discount_percent", "item": "", "value": "20", "quote": "Value added tax of 20 percent is added."}
@@ -300,7 +309,7 @@ def test_the_old_value_is_not_the_new_one():
 def test_a_rate_is_not_an_amount():
     for file in ("invoice_020.pdf", "invoice_001.pdf"):  # the second one is dated 20 March
         out, _ = work([file], Reader({file: [{"vat": 20.0}]}))
-        assert out[file]["tries"] == 2 and not out[file]["problems"]
+        assert out[file]["tries"] == 1 and not out[file]["problems"]  # code copies the amount behind the rate
 
 
 def test_a_longer_name_means_the_article_of_the_contract():

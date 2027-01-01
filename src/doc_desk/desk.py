@@ -31,6 +31,7 @@ from doc_desk.forms import (
     check_invoice,
     flat,
     mend,
+    mend_invoice,
     missing,
     problem_of,
     questions_for,
@@ -150,7 +151,8 @@ def build(model: BaseChatModel, ledger: Ledger, ask_person: bool = False, saver=
         if not state["form"]:
             problems = ["the form is empty"]
         elif state["kind"] == "invoice":
-            problems = check_invoice(Invoice(**state["form"]), state["text"])
+            bill = mend_invoice(Invoice(**state["form"]), state["text"])
+            return {"form": bill.model_dump(), "problems": check_invoice(bill, state["text"]), "path": ["check"]}
         else:
             return check_paper(state)
         return {"problems": problems, "path": ["check"]}

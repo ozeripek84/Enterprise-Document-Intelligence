@@ -210,12 +210,27 @@ def old_value(value: str, quote: str) -> bool:
     return bool(re.search(rf"(instead of|old account) {re.escape(flat(value))}", flat(quote)))
 
 
+def signed_on(text: str) -> set[str]:
+    """The day after the words "signed on", or the date that has a line of its own, as in a letter."""
+    return dates_in(" ".join(re.findall(r"signed on (.{8,20})", " ".join(text.split()), re.I))) or {
+        day for line in text.splitlines() if len(line.split()) == 3 for day in dates_in(line)
+    }
+
+
+def mend_invoice(bill: Invoice, text: str) -> Invoice:
+    """If the rate of the tax landed in the box for its amount, code copies the amount that is printed behind it."""
+    printed = re.findall(rf"\b{bill.vat:g}\s*(?:%|percent)\D{{0,5}}(\d[\d,]*\.\d\d)", text)
+    return bill.model_copy(update={"vat": float(printed[0].replace(",", ""))}) if len(printed) == 1 else bill
+
+
 def mend(paper: Paper, text: str) -> Paper:
     """Repairs what a small model gets wrong although the page leaves no doubt. Every repair reads the page."""
     page, days, values = flat(text), dates_in(text), []
     told = set(re.findall(NUMBER, text))
     if not re.search(r"\d", paper.contract) and len(told) == 1:
         paper = paper.model_copy(update={"contract": told.pop()})  # the title of the paper landed in this box
+    if paper.signed not in days and len(found := signed_on(text)) == 1:
+        paper = paper.model_copy(update={"signed": found.pop()})  # the model left the box empty
     for v in paper.values:
         if not any(word in page for word in ABOUT.get(v.what, ("",))):
             continue  # the page never speaks about a discount, so this box is the tax or an invention

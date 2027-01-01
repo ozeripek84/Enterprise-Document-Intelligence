@@ -57,12 +57,21 @@ UNIT = {
     "end_date": "ends on {}",
 }
 SAYS = {  # words of a question that leave no doubt
-    "payment_days": r"time to pay|days to pay|payment term|pay (an|the|its|their) invoice",
-    "notice_months": r"notice",
+    "payment_days": r"\b(days?|time|fast|soon|long)\b.*\b(pay|payment)\b|payment term",
+    "notice_months": r"\bnotice\b",
     "discount_percent": r"discount|rebate",
-    "iban": r"bank account|account number|iban",
-    "price": r"how much (is|are|was|were|does|do|did)|price|cost",
+    "iban": r"\baccount\b|\biban\b",
+    "end_date": r"contract\b.*\b(end|ends|ended|expires?|expired)\b",
+    "price": r"\b(price|costs?|charges?)\b",
 }
+
+
+def asked_for(question: str, told: str) -> str:
+    """What the question is about: its own words if they leave no doubt, otherwise what the model says."""
+    sure = [what for what, words in SAYS.items() if re.search(words, question, re.I)]
+    return sure[0] if len(sure) == 1 else told
+
+
 SECRET = {"iban": {"finance"}}  # who may see what; everybody else gets a refusal before anything is looked up
 
 
@@ -80,19 +89,18 @@ def ask(question: str, ledger: Ledger, model: BaseChatModel, today: str, role: s
         "source": "",
         "history": [],
     }
-    if want and (named := want.wish.strip().lower().replace(" ", "_")) in UNIT:
-        want.what = named  # its own words name a box of the list, and sometimes it ticks another one
-    elif want and want.what == "something else":
-        want.what = next((what for what, words in SAYS.items() if re.search(words, question, re.I)), want.what)
+    if want:
+        want.what = asked_for(question, want.what)
     supplier = next((s for s in ledger.suppliers if want and s.lower() == want.supplier.strip().lower()), None)
     if not supplier or want.what not in UNIT:
         return result | {"answer": "I cannot find that in the contracts."}
     if role not in SECRET.get(want.what, {role}):
         return result | {"answer": "You are not allowed to see this. Please ask the finance team."}
     day = "9999-12-31" if want.what == "end_date" else day_of(question, today)
-    item = want.item if want.what == "price" else ""
-    asked = want.what != "price" or flat(item) in flat(question)  # the model may not choose another article
-    entry = ledger.at(supplier, want.what, item, day) if asked else None
+    # the article has to stand in the question: nobody may answer about another one
+    named = [i for i in ledger.items(supplier) if flat(i) in flat(question)]
+    item = max(named, key=len, default="no such article") if want.what == "price" else ""
+    entry = ledger.at(supplier, want.what, item, day)
     if not entry:
         text = "No end date has been agreed." if want.what == "end_date" else "I cannot find that in the contracts."
         return result | {"answer": text}
