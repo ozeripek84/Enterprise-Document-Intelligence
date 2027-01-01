@@ -19,7 +19,7 @@ from doc_desk.ledger import Ledger, audit
 from doc_desk.llm import model
 
 RESULTS = Path(__file__).parent / "results"
-WORDS = "one two three four five six seven eight nine ten eleven twelve".split()
+WORDS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
 REPEAT_TEMPERATURE = 0.7  # seed 0 is the real setting, temperature 0; other seeds are repeats with dice
 
 
