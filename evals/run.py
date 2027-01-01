@@ -19,6 +19,7 @@ from doc_desk.ledger import Ledger, audit
 from doc_desk.llm import model
 
 RESULTS = Path(__file__).parent / "results"
+WORDS = "one two three four five six seven eight nine ten eleven twelve".split()
 REPEAT_TEMPERATURE = 0.7  # seed 0 is the real setting, temperature 0; other seeds are repeats with dice
 
 
@@ -42,6 +43,8 @@ def says(text: str, value: float | str | None) -> bool:
         return value in text or f"{int(d)} {month} {y}" in text or f"{month} {int(d)}, {y}" in text
     if isinstance(value, str):
         return value in text.replace(" ", "")
+    for n, word in enumerate(WORDS, start=1):
+        text = re.sub(rf"\b{word}\b", str(n), text, flags=re.I)
     return any(
         abs(float(n.replace(",", "")) - value) < 1e-6 for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text)
     )

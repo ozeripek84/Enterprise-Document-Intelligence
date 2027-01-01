@@ -162,3 +162,14 @@ def test_only_finance_sees_bank_accounts(full):
     _, ledger = full
     assert ask("?", ledger, Understands(), TODAY, role="buyer")["value"] is None
     assert ask("?", ledger, Understands(), TODAY, role="finance")["value"].startswith("XX")
+
+
+def test_the_grader_reads_free_text_as_a_person_would():
+    from run import says
+
+    assert says("The notice period was one month.", 1)
+    assert says("It ended on 31 May 2025.", "2025-05-31")
+    assert says("It costs 1,250.00 EUR [NOT FOUND]", 1250.0)
+    assert says("NOT FOUND", None)
+    assert not says("It costs 52.00 EUR.", 48.5)
+    assert not says("It costs 148.5 EUR.", 48.5)
