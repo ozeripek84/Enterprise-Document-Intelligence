@@ -247,6 +247,7 @@ def test_a_wrong_tick_is_corrected_by_the_words_of_the_question(full):
             return {"parsed": want, "raw": AIMessage("")}
 
     assert ask("What does a saw blade cost?", full[1], Ticks(), TODAY)["value"] == 17.6
+    assert asked_for("How much is a saw blade from Garrow Tools?", "something else") == "price"
     assert asked_for("How long is the guarantee on the drill set?", "something else") == "something else"
     assert asked_for("Does the price change if we give notice?", "price") == "price"  # two boxes fit: the model decides
 

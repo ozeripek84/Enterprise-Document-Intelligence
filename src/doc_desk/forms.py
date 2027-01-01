@@ -47,7 +47,9 @@ class Box(BaseModel):
 
 def article(text: str) -> str:
     """Only the name: '12 x drill set at 139.00 EUR' and 'Drill set, 12 units, 139.00 EUR each' are both a drill set."""
-    text = re.sub(r"^\s*(?:\d+|one|an?)\s*(?:x|×|units? of|pieces? of)\s+", "", text, flags=re.I)
+    text = re.sub(
+        r"^\s*(?:(?:\d+|one|an?)\s*(?:x|×)|(?:(?:\d+|one|an?)\s+)?(?:units?|pieces?) of)\s+", "", text, flags=re.I
+    )
     return re.split(r",|\s+at\s+\d", text)[0].strip()
 
 

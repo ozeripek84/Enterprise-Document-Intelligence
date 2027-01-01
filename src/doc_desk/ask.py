@@ -62,7 +62,7 @@ SAYS = {  # words of a question that leave no doubt
     "discount_percent": r"discount|rebate",
     "iban": r"\baccount\b|\biban\b",
     "end_date": r"contract\b.*\b(end|ends|ended|expires?|expired)\b",
-    "price": r"\b(price|costs?|charges?)\b",
+    "price": r"\b(price|costs?|charges?)\b|how much (is|are|was|were)\b",
 }
 
 
