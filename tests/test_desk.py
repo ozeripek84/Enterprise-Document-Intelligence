@@ -156,7 +156,7 @@ def test_only_finance_sees_bank_accounts(full):
             return self
 
         def invoke(self, messages):
-            want = Wanted(supplier="Dorn Logistics", what="iban", item="", day=TODAY)
+            want = Wanted(supplier="Dorn Logistics", what="iban", item="")
             return {"parsed": want, "raw": AIMessage("")}
 
     _, ledger = full
@@ -173,3 +173,33 @@ def test_the_grader_reads_free_text_as_a_person_would():
     assert says("NOT FOUND", None)
     assert not says("It costs 52.00 EUR.", 48.5)
     assert not says("It costs 148.5 EUR.", 48.5)
+
+
+def test_code_rewrites_what_a_model_likes_to_write_differently():
+    from doc_desk.ask import day_of
+    from doc_desk.forms import Invoice, Paper, iso
+
+    assert iso("15 January 2024") == iso("January 15, 2024") == iso("2024-01-15") == "2024-01-15"
+    assert iso("some day") == "some day"
+    value = {
+        "what": "payment_days",
+        "item": "invoice",
+        "value": "30",
+        "valid_from": "1 May 2025",
+        "quote": "30 days",
+    }
+    paper = Paper(supplier="A", contract="A-1", signed="1 May 2025", values=[value])
+    assert paper.values[0].item == "" and paper.values[0].valid_from == "2025-05-01"
+    bill = {"number": "1", "supplier": "A", "contract": "A-1", "date": "1 May 2025", "lines": [], "net": 10, "discount": -1,
+            "vat": 1, "total": 10, "due": "2025-06-01", "iban": "X"}  # fmt: skip
+    assert Invoice(**bill).discount == 1
+    assert day_of("What did it cost on 15 March 2025?", TODAY) == "2025-03-15"
+    assert day_of("What did it cost in February 2025?", TODAY) == "2025-02-01"
+    assert day_of("What does it cost?", TODAY) == TODAY
+
+
+def test_the_buyer_is_never_the_supplier():
+    file = "GT-0615_2025-04-14_amendment.pdf"
+    out, _ = work([file], Reader({file: [{"supplier": "Ostrava Kitchens Ltd"}]}))
+    assert out[file]["tries"] == 2 and out[file]["status"] == "filed"
+    assert out[file]["form"]["supplier"] == "Garrow Tools"

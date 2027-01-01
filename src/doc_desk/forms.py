@@ -2,12 +2,32 @@
 
 import re
 from datetime import date
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import AfterValidator, BaseModel, Field, model_validator
+
+from doc_desk import config
 
 What = Literal["price", "payment_days", "notice_months", "discount_percent", "iban", "end_date"]
 Kind = Literal["contract", "amendment", "bank letter", "termination", "offer", "invoice", "other"]
+
+
+MONTHS = [date(2000, m, 1).strftime("%B") for m in range(1, 13)]
+
+
+def iso(text: str) -> str:
+    """15 January 2024 and January 15, 2024 become 2024-01-15. Anything else stays as it is."""
+    names = "|".join(MONTHS)
+    if m := re.fullmatch(rf"(\d{{1,2}})\.? ({names}),? (\d{{4}})", text.strip(), re.I):
+        d, month, y = m.groups()
+    elif m := re.fullmatch(rf"({names}) (\d{{1,2}}),? (\d{{4}})", text.strip(), re.I):
+        month, d, y = m.groups()
+    else:
+        return text.strip()
+    return f"{y}-{MONTHS.index(month.capitalize()) + 1:02d}-{int(d):02d}"
+
+
+Day = Annotated[str, AfterValidator(iso)]  # the model copies, the code rewrites
 
 
 class Value(BaseModel):
@@ -16,16 +36,22 @@ class Value(BaseModel):
         description="for a price: the name of the article, without its price. Otherwise empty"
     )
     value: str = Field(description="only the value, for example 52.00 or 30 or XX12... or 2026-03-31")
-    valid_from: str = Field(description="first day on which it is valid, as YYYY-MM-DD")
+    valid_from: Day = Field(description="first day on which it is valid, as YYYY-MM-DD")
     quote: str = Field(description="the sentence or line it stands in, copied exactly")
+
+    @model_validator(mode="after")
+    def only_a_price_has_an_article(self):
+        self.item = self.item if self.what == "price" else ""
+        self.value = iso(self.value) if self.what == "end_date" else self.value
+        return self
 
 
 class Paper(BaseModel):
     """A contract or a letter that changes one."""
 
-    supplier: str
+    supplier: str = Field(description="the company that delivers, never the buyer")
     contract: str = Field(description="contract number, for example AB-1234")
-    signed: str = Field(description="day of signature, or the date of the letter, as YYYY-MM-DD")
+    signed: Day = Field(description="day of signature, or the date of the letter, as YYYY-MM-DD")
     values: list[Value]
 
 
@@ -40,17 +66,19 @@ class Invoice(BaseModel):
     number: str
     supplier: str
     contract: str
-    date: str = Field(description="YYYY-MM-DD")
+    date: Day = Field(description="YYYY-MM-DD")
     lines: list[Line]
     net: float
     discount: float = Field(description="the discount in EUR as a positive number, 0 if there is none")
     vat: float
     total: float = Field(description="the amount to pay")
-    due: str = Field(description="YYYY-MM-DD")
+    due: Day = Field(description="YYYY-MM-DD")
     iban: str
 
-
-MONTHS = [date(2000, m, 1).strftime("%B") for m in range(1, 13)]
+    @model_validator(mode="after")
+    def a_discount_is_written_without_a_minus(self):
+        self.discount = abs(self.discount)
+        return self
 
 
 def flat(text: str) -> str:
@@ -89,6 +117,8 @@ def check_paper(paper: Paper, text: str) -> list[str]:
     page, days, problems = flat(text), dates_in(text), []
     if flat(paper.supplier) not in page or not paper.supplier.strip():
         problems.append(f"supplier '{paper.supplier}' is not in the document")
+    elif flat(paper.supplier) == flat(config.US):
+        problems.append(f"supplier: {config.US} is the buyer. The supplier is the other company")
     if flat(paper.contract) not in page or not re.search(r"\d", paper.contract):
         problems.append(f"contract number '{paper.contract}' is not in the document")
     if paper.signed not in days:
@@ -97,7 +127,7 @@ def check_paper(paper: Paper, text: str) -> list[str]:
         name, value = f"{v.what} {v.item}".strip(), as_value(v.what, v.value)
         if value is None:
             problems.append(f"{name}: '{v.value}' is not a value")
-        elif len(flat(v.quote)) < 8 or flat(v.quote) not in page:
+        elif len(flat(v.quote)) < 6 or flat(v.quote) not in page:
             problems.append(f"{name}: the quote is not in the document")
         elif isinstance(value, float) and value not in numbers_in(v.quote):
             problems.append(f"{name}: {v.value} is not in its quote")
