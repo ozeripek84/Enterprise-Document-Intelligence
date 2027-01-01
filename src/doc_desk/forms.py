@@ -94,11 +94,18 @@ def questions_for(kind: str, text: str) -> list[str]:
     return [what for what in QUESTION if what in ALWAYS.get(kind, []) or re.search(CUE.get(what, "$^"), flat(text))]
 
 
+def bare(what: str, value: str) -> str:
+    """Only the value: 'XX12 3456 ... .' is an account with a full stop behind it."""
+    if what == "iban" and (found := re.search(r"[A-Z]{2}\d{2}[\d ]{9,}\d", value)):
+        return found[0]
+    return value.strip().rstrip(".,;")
+
+
 def values_of(what: str, answer: Box | Prices | None) -> list[dict]:
     """The answer to one question as entries for the ledger, without the empty ones."""
     boxes = answer.prices if isinstance(answer, Prices) else [answer] if answer else []
     return [
-        {"what": what, "item": getattr(box, "item", "")} | box.model_dump(include={"value", "valid_from", "quote"})
+        box.model_dump() | {"what": what, "item": getattr(box, "item", ""), "value": bare(what, box.value)}
         for box in boxes
         if box.value.strip().lower() not in NOTHING
     ]
@@ -217,7 +224,7 @@ def mend(paper: Paper, text: str) -> Paper:
         if v.valid_from not in days:
             told = dates_in(v.quote) or days  # the date in its own sentence, or the only one of the whole page
             v.valid_from = next(iter(told)) if len(told) == 1 else v.valid_from
-        values.append(v)
+        values.append(with_proof(v, text))
     return paper.model_copy(update={"values": values})
 
 
@@ -250,6 +257,16 @@ def problem_of(v: Value, text: str) -> str:
     if v.valid_from not in days:
         return f"{name}: valid_from {v.valid_from} is not a date in the document"
     return ""
+
+
+def with_proof(v: Value, text: str) -> Value:
+    """If the model copied its proof badly, code looks for the sentence or the line that does prove the value."""
+    if problem_of(v, text):
+        places = text.splitlines() + re.split(r"(?<=\.)\s+(?=[A-Z])", " ".join(text.split()))
+        for place in sorted(places, key=len):
+            if not problem_of(better := v.model_copy(update={"quote": place.strip()}), text):
+                return better
+    return v
 
 
 def check_head(paper: Paper, text: str) -> list[str]:

@@ -12,7 +12,7 @@ from questions import DEV, TEST, TEST2, TODAY, TRUTH, right_answer
 
 from doc_desk.ask import Wanted, ask
 from doc_desk.desk import Sorted, build, read_pdf
-from doc_desk.forms import QUESTION, Box, Head, Invoice, Prices, questions_for
+from doc_desk.forms import QUESTION, Box, Head, Invoice, Prices, bare, questions_for
 from doc_desk.ledger import Ledger
 
 ARCHIVE = Path(__file__).parents[1] / "data" / "archive"
@@ -128,7 +128,7 @@ def test_a_misread_form_goes_back_with_the_reason():
     for change in (
         {"value": "53.00"},
         {"valid_from": "2025-04-11", "quote": "costs 52.00 EUR instead of 48.50 EUR"},
-        {"quote": "steel sheet costs 99.00 EUR"},
+        {"quote": "steel sheet costs 99.00 EUR", "value": "99.00"},
         {"item": "gold"},
     ):
         reader = Reader({file: [{"values": [wrong | change]}]})
@@ -322,3 +322,17 @@ def test_the_second_time_only_what_is_open_is_asked():
     reader = Reader({file: [{"values": rest}]})
     work([file], reader)
     assert [q for (_, q), n in reader.asked.items() if n == 2] == [QUESTION["payment_days"]]
+
+
+def test_code_finds_the_proof_that_was_copied_badly():
+    file = "BS-2204_2025-02-10_amendment.pdf"
+    wrong = form_of(file)["values"][0]
+    out, _ = work([file], Reader({file: [{"values": [wrong | {"quote": "one unit", "value": "52.00 EUR."}]}]}))
+    assert out[file]["tries"] == 1 and "52.00" in out[file]["form"]["values"][0]["quote"]
+    out, _ = work([file], Reader({file: [{"values": [wrong | {"quote": "one unit", "value": "48.50"}]}]}))
+    assert out[file]["tries"] == 2  # the old price has no proof, however long you look
+
+
+def test_an_account_is_only_the_account():
+    assert bare("iban", "The account is XX920000000041234567.") == "XX920000000041234567"
+    assert bare("payment_days", "30 days.") == "30 days"
