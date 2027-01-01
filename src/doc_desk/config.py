@@ -9,4 +9,4 @@ US = os.getenv("OUR_COMPANY", "Ostrava Kitchens Ltd")  # the buyer in every cont
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "ollama")
 LLM_MODEL = os.getenv("LLM_MODEL", "qwen3.5:4b")
 LLM_TIMEOUT = 300  # seconds
-MAX_TRIES = 2  # a form that does not pass the checks is filled in once more, then a person looks at it
+MAX_TRIES = 2  # an answer that does not pass the checks is asked for once more, then a person looks at it

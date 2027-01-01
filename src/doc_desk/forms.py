@@ -2,7 +2,7 @@
 
 import re
 from datetime import date
-from typing import Annotated, Literal, get_args
+from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, Field, model_validator
 
@@ -36,11 +36,13 @@ NOTHING = {"", "-", "null", "none", "n/a", "not set", "not specified"}  # how mo
 
 
 class Box(BaseModel):
-    """One thing that a contract can settle. Empty if the document does not say it."""
+    """The answer to one question about a contract paper. First the proof, then the value."""
 
-    value: str = Field(description="only the value. Empty if the document does not say it")
+    quote: str = Field(
+        description="the sentence or line that answers the question, copied exactly. Empty if there is none"
+    )
+    value: str = Field(description="only the value itself. Empty if the document does not say it")
     valid_from: Day = Field(description="first day on which it is valid, as YYYY-MM-DD. Empty if there is no value")
-    quote: str = Field(description="the sentence or line it stands in, copied exactly. Empty if there is no value")
 
 
 def article(text: str) -> str:
@@ -53,39 +55,53 @@ class Price(Box):
     item: Annotated[str, AfterValidator(article)] = Field(description="the name of the article, without its price")
 
 
-class PaperForm(BaseModel):
-    """What the model fills in: a box of its own for every thing, so that nothing can land in the wrong one."""
+class Prices(BaseModel):
+    prices: list[Price] = Field(description="one entry for each article whose price is set here")
 
+
+class Head(BaseModel):
     supplier: str = Field(description="the company that delivers, never the buyer")
     contract: str = Field(description="contract number, for example AB-1234")
     signed: Day = Field(description="day of signature, or the date of the letter, as YYYY-MM-DD")
-    prices: list[Price] = Field(description="one entry for each article whose price is set here")
-    payment_days: Box | None = Field(
-        description="how many days the buyer has to pay an invoice, for example 30. null if it is not said"
-    )
-    notice_months: Box | None = Field(
-        description="the notice period in months, for example 3. null if the document does not say it"
-    )
-    discount_percent: Box | None = Field(
-        description="the discount in percent, for example 2. The tax is no discount. null if it is not said"
-    )
-    iban: Box | None = Field(
-        description="the bank account to which the buyer pays. null if the document does not say it"
-    )
-    end_date: Box | None = Field(
-        description="the last day of a contract that was ended, as YYYY-MM-DD. null if the document does not say it"
-    )
 
-    def paper(self) -> "Paper":
-        """The same as a list of values, without the empty boxes."""
-        rows = [("price", p.item, p) for p in self.prices]
-        rows += [(w, "", box) for w in get_args(What) if w != "price" and (box := getattr(self, w))]
-        values = [
-            Value(what=what, item=item, value=box.value, valid_from=box.valid_from, quote=box.quote)
-            for what, item, box in rows
-            if box.value.strip().lower() not in NOTHING
-        ]
-        return Paper(supplier=self.supplier, contract=self.contract, signed=self.signed, values=values)
+
+QUESTION = {
+    "price": "Which price does each article have?",
+    "payment_days": "How many days does the buyer have to pay an invoice?",
+    "notice_months": "How many months is the notice period?",
+    "discount_percent": "How many percent discount does the buyer get? The tax is no discount.",
+    "iban": "To which bank account does the buyer pay?",
+    "end_date": "What is the last day of the contract?",
+}
+CUE = {  # a page that does not show this says nothing about the question
+    "price": r"\d eur",
+    "payment_days": r"\d days?\b",
+    "notice_months": r"\d months?\b",
+    "discount_percent": r"discount|rebate",
+    "iban": r"\b[a-z]{2}\d{2}[\d ]{10,}",
+}
+ALWAYS = {  # what a paper of this kind settles
+    "contract": ["price", "payment_days", "notice_months", "iban"],
+    "termination": ["end_date"],
+    "bank letter": ["iban"],
+}
+
+
+def questions_for(kind: str, text: str) -> list[str]:
+    """Code decides what the model is asked: one question at a time, and none that the page cannot answer."""
+    if kind in ("termination", "bank letter"):
+        return ALWAYS[kind]
+    return [what for what in QUESTION if what in ALWAYS.get(kind, []) or re.search(CUE.get(what, "$^"), flat(text))]
+
+
+def values_of(what: str, answer: Box | Prices | None) -> list[dict]:
+    """The answer to one question as entries for the ledger, without the empty ones."""
+    boxes = answer.prices if isinstance(answer, Prices) else [answer] if answer else []
+    return [
+        {"what": what, "item": getattr(box, "item", "")} | box.model_dump(include={"value", "valid_from", "quote"})
+        for box in boxes
+        if box.value.strip().lower() not in NOTHING
+    ]
 
 
 class Value(BaseModel):
@@ -254,16 +270,17 @@ def missing(kind: str, paper: Paper, text: str) -> list[str]:
     """What the page must still say: a contract settles at least four things, every other paper changes one."""
     there = {v.what for v in paper.values}
     if kind == "contract":
-        needed = ["price", "payment_days", "notice_months", "iban"]
-        needed += ["discount_percent"] if re.search("discount|rebate", flat(text)) else []
-        gaps = [f"{what}: the box is empty, but the contract says it" for what in needed if what not in there]
+        asked = questions_for(kind, text)
+        gaps = [f"{what}: you left it empty, but the contract says it" for what in asked if what not in there]
         filled = {as_value("price", v.value) for v in paper.values if v.what == "price"}
         sums = {float(n.replace(",", "")) for n in re.findall(r"(\d[\d,]*(?:\.\d+)?) EUR", text)}
-        return gaps + [f"price: {n:.2f} EUR stands in the contract, but not in the form" for n in sorted(sums - filled)]
+        return gaps + [
+            f"price: {n:.2f} EUR stands in the contract, but you did not write it down" for n in sorted(sums - filled)
+        ]
     needed = {"termination": ("end_date", "the last day"), "bank letter": ("iban", "the new account")}
     if kind in needed and needed[kind][0] not in there:
-        return [f"{needed[kind][0]}: the box is empty, but this paper says {needed[kind][1]}"]
-    return [] if there else ["no value was filled in, but this paper changes at least one. Which box is it about?"]
+        return [f"{needed[kind][0]}: you left it empty, but this paper says {needed[kind][1]}"]
+    return [] if there else ["no value was filled in, but this paper changes at least one thing"]
 
 
 def check_invoice(bill: Invoice, text: str) -> list[str]:
