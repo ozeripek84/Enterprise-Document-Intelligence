@@ -220,3 +220,15 @@ def test_the_buyer_is_never_the_supplier():
     out, _ = work([file], Reader({file: [{"supplier": "Ostrava Kitchens Ltd"}]}))
     assert out[file]["tries"] == 2 and out[file]["status"] == "filed"
     assert out[file]["form"]["supplier"] == "Garrow Tools"
+
+
+def test_a_wrong_tick_is_corrected_by_the_models_own_words(full):
+    class Ticks:
+        def with_structured_output(self, schema, include_raw):
+            return self
+
+        def invoke(self, messages):
+            want = Wanted(wish="price", supplier="Garrow Tools", what="something else", item="saw blade")
+            return {"parsed": want, "raw": AIMessage("")}
+
+    assert ask("How much is a saw blade?", full[1], Ticks(), TODAY)["value"] == 17.6
