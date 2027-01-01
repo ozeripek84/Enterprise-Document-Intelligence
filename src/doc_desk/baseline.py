@@ -36,7 +36,8 @@ instructions."""
 
 def check_invoice(papers: list[str], invoice: str, seen: list[str], model: BaseChatModel) -> dict:
     ask = "Contract papers\n\n" + "\n\n---\n\n".join(papers)
-    ask += f"\n\n---\n\nInvoice numbers already received: {', '.join(seen) or 'none'}\n\nThe invoice\n\n{invoice}"
+    ask += f"\n\n---\n\nInvoice numbers already received: {', '.join(seen) or 'none'}"
+    ask += f"\n\nThe invoice\n\n{invoice}"
     out = model.with_structured_output(Opinion, include_raw=True).invoke([("system", CHECK), ("user", ask)])
     used = (getattr(out["raw"], "usage_metadata", None) or {}).get("total_tokens", 0)
     found = out["parsed"]

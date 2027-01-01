@@ -103,11 +103,9 @@ def audit(bill: Invoice, file: str, ledger: Ledger) -> list[dict]:
         wrong("discount", f"The discount should be {off:.2f}, it is {bill.discount:.2f}.", percent)
     if not _close((bill.net - bill.discount) * VAT, bill.vat):
         wrong("sum", f"The tax should be {(bill.net - bill.discount) * VAT:.2f}, it is {bill.vat:.2f}.")
-    if not _close(bill.net - bill.discount + bill.vat, bill.total):
-        wrong(
-            "sum",
-            f"The amount to pay should be {bill.net - bill.discount + bill.vat:.2f}, it is {bill.total:.2f}.",
-        )
+    right = bill.net - bill.discount + bill.vat
+    if not _close(right, bill.total):
+        wrong("sum", f"The amount to pay should be {right:.2f}, it is {bill.total:.2f}.")
     days = ledger.at(supplier, "payment_days", "", bill.date)
     if days:
         due = (date.fromisoformat(bill.date) + timedelta(days=int(days.value))).isoformat()
